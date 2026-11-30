@@ -1,4 +1,5 @@
 // POST /api/checkout { plan, email } -> { clientSecret } for Stripe Embedded Checkout
+// Beehiiv's own Premium prices (Stripe account connected to Beehiiv: acct_1UfMMPGU8ylAlJdE)
 const PRICES = {
   monthly: 'price_1UfNXXGU8ylAlJdEaqIopqQo', // Founderscrowd Premium $100/mo
   annual: 'price_1UgoCDGU8ylAlJdEsf4IoKMF',  // Founderscrowd Premium $1,000/yr
