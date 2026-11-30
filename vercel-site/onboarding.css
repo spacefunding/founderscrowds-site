@@ -96,3 +96,18 @@
 .pl-addon input{margin-top:3px;accent-color:#fea757}
 .pl-addon small{display:block;color:rgba(255,255,255,.5)}
 @media(max-width:720px){.pl-grid,.ob-opts.grid{grid-template-columns:1fr}.ob-main{align-items:flex-start;padding-top:28px}}
+
+.ob-x{width:auto!important;padding:0 14px 0 12px;gap:6px;border:1.5px solid #d9d9de!important;background:#fff!important;color:#0f0e09!important;font-size:13.5px!important;font-weight:600;border-radius:100px!important}
+.ob-x::after{content:'Close'}
+.ob-x:hover{background:#0f0e09!important;color:#fff!important;border-color:#0f0e09!important}
+.ob-leave{display:block;margin:26px auto 8px;background:none;border:none;font:inherit;font-size:14px;font-weight:600;color:#6e6e73;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ob-leave:hover{color:#0f0e09}
+
+/* modal card: site stays visible behind, click outside to close */
+.ob{background:rgba(15,14,9,.6)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden!important;align-items:center;justify-content:center;padding:4vh 16px}
+.ob.show{animation:obIn .25s ease}
+@keyframes obIn{from{opacity:0}to{opacity:1}}
+.ob-card{position:relative;background:#fff;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:obUp .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+@keyframes obUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.ob-card .ob-top{border-radius:24px 24px 0 0}
+@media(max-width:600px){.ob{padding:0;align-items:flex-end}.ob-card{max-height:94vh;border-radius:20px 20px 0 0}.ob-card .ob-top{border-radius:20px 20px 0 0}}

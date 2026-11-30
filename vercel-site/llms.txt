@@ -1,0 +1,17 @@
+# Founderscrowds
+
+> Founderscrowds is a free daily newsletter and research platform on private markets and alternative investments: pre-IPO companies, venture rounds, secondary-market pricing and the Private Markets Index of the top 1,000 private companies by valuation. Written by Jose Ruiz. Read by 60,000+ investors and founders.
+
+Founderscrowds is a media and research company. It does not offer investment advice, broker securities or manage money.
+
+## Main pages
+- [Home](https://www.founderscrowds.com/): the free daily newsletter and sign-up
+- [Private Markets Index](https://www.founderscrowds.com/#valuations): the most valuable private companies with current valuations
+- [Premium](https://www.founderscrowds.com/#premium): the Founderscrowds app, Friday Investment Memo and members community ($100/month or $1,000/year)
+- [Articles](https://www.founderscrowds.com/#articles): newsletters, news and guides
+- [Investor Database](https://www.founderscrowds.com/#investors): lists of verified early-stage investors for founders
+- [Advertise](https://www.founderscrowds.com/media-kit): media kit and sponsorships
+- [Newsletter archive](https://founderscrowd.beehiiv.com/): every past issue
+
+## Contact
+hello@founderscrowds.com

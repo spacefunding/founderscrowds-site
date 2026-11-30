@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Founderscrowd — Private Market Intelligence in 5 Minutes a Day</title>
+<meta name="description" content="Founderscrowd is the free daily newsletter on private markets: pre-IPO companies, venture rounds and alternative investments, explained in 5 minutes. Read by 60,000+ investors.">
+<link rel="canonical" href="https://www.founderscrowds.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Founderscrowd"><meta property="og:url" content="https://www.founderscrowds.com/">
+<meta property="og:title" content="Founderscrowd — Private Market Intelligence in 5 Minutes a Day">
+<meta property="og:description" content="The free daily on pre-IPO deals, venture rounds and where the smart money is moving. Read by 60,000+ investors and founders.">
+<meta property="og:image" content="https://www.founderscrowds.com/hero-skyline.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Founderscrowd — Private Market Intelligence in 5 Minutes a Day"><meta name="twitter:description" content="The free daily on pre-IPO deals, venture rounds and where the smart money is moving."><meta name="twitter:image" content="https://www.founderscrowds.com/hero-skyline.jpg">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Founderscrowd","url":"https://www.founderscrowds.com/","logo":"https://www.founderscrowds.com/logo.svg","email":"hello@founderscrowds.com","founder":{"@type":"Person","name":"Jose Ruiz"}},{"@type":"WebSite","name":"Founderscrowd","url":"https://www.founderscrowds.com/"},{"@type":"Periodical","name":"Founderscrowd Daily","description":"Daily newsletter on private markets, pre-IPO companies and alternative investments.","publisher":{"@type":"Organization","name":"Founderscrowd"},"author":{"@type":"Person","name":"Jose Ruiz"}}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,7 +118,7 @@ main{padding-top:62px}
 .hero-micro{font-size:13px;color:rgba(255,255,255,.7);margin-top:14px;font-weight:500;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
 .hero .proof-txt{color:rgba(255,255,255,.8)}
 .hero .proof-txt b{color:#fff}
-.hero .ava{border-color:rgba(255,255,255,.9)}
+.hero .ava{position:relative;overflow:hidden;border-color:rgba(255,255,255,.9)}
 /* how it works */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 .step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
@@ -119,7 +128,7 @@ main{padding-top:62px}
 .hero .capture{margin:0 auto}
 .hero-proof{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
 .avatars{display:flex}
-.ava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;border:2.5px solid #fff;margin-left:-10px}
+.ava{position:relative;overflow:hidden;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;border:2.5px solid #fff;margin-left:-10px}
 .ava:first-child{margin-left:0}
 .stars{color:var(--brand);letter-spacing:2px;font-size:14px}
 .proof-txt{text-align:left;font-size:13.5px;color:var(--k3);font-weight:500}
@@ -665,8 +674,119 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
 </style>
 <link rel="stylesheet" href="premium.css">
 <link rel="stylesheet" href="onboarding.css">
+<style>
+.hl-sec{padding:56px 0 24px;background:#fff}
+.hl-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.hl-head h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-1px;color:var(--ink)}
+.hl-all{font-size:14px;font-weight:600;color:var(--bdk);cursor:pointer;text-decoration:none}
+.hl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hl-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.hl-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,14,9,.1)}
+.hl-thumb{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.hl-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.hl-tag{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--bdk)}
+.hl-card h3{font-size:16px;line-height:1.3;font-weight:700;color:var(--ink);text-wrap:pretty}
+.hl-meta{font-size:12px;color:var(--k3)}
+@media(max-width:940px){.hl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hl-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.nav-plat{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:100px;border:1.5px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer;text-decoration:none;transition:background .16s,color .16s}
+.nav-plat:hover{background:var(--ink);color:#fff}
+@media(max-width:1180px){.nav-cta{display:none}}
+@media(max-width:940px){.nav-plat{padding:8px 14px;font-size:13px}}
+@media(max-width:560px){.nav-plat .np-l{display:none}.logo{font-size:19px}}
+.bl-sec{padding-top:56px}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bl-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.bl-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,14,9,.1)}
+.bl-thumb{aspect-ratio:16/9;position:relative;background-size:cover;background-position:center}
+.bl-t0{background-color:#1b1a20;background-image:radial-gradient(circle at 80% 20%,rgba(254,167,87,.55),transparent 55%)}
+.bl-t1{background-color:#fff4e8;background-image:radial-gradient(circle at 20% 80%,rgba(254,167,87,.6),transparent 60%)}
+.bl-t2{background-color:#0f0e09;background-image:linear-gradient(135deg,rgba(254,167,87,.35),transparent 60%)}
+.bl-tag{position:absolute;left:14px;top:14px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px}
+.bl-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bl-body h3{font-size:16.5px;line-height:1.35;font-weight:700;color:var(--ink);text-wrap:pretty}
+.bl-meta{margin-top:auto;font-size:12.5px;color:var(--k3)}
+@media(max-width:940px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bl-grid{grid-template-columns:1fr}}
+.pv-sec{background:#fff}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:44px}
+.pv-card{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--bg3)}
+.pv-k{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bdk);margin-bottom:18px}
+.pv-l{display:flex;justify-content:space-between;font-size:14px;color:var(--k2);font-weight:500;margin:6px 0 10px}
+.pv-l b{color:var(--ink);font-weight:700}
+.pv-calc input[type=range]{width:100%;accent-color:#fea757;margin-bottom:18px}
+.pv-bars{display:flex;flex-direction:column;gap:12px;margin:6px 0 18px}
+.pv-row{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;align-items:center;gap:12px;font-size:13px;color:var(--k3)}
+.pv-row b{text-align:right;color:var(--ink);font-size:14px}
+.pv-track{height:12px;border-radius:12px;background:var(--line);overflow:hidden}
+.pv-track i{display:block;height:100%;border-radius:12px;background:var(--ink);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.pv-track i.hot{background:linear-gradient(90deg,#fea757,#d4803a)}
+.pv-out{font-size:15px;line-height:1.6;color:var(--k2);background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pv-out b{color:var(--bdkr)}
+.pv-year{background:var(--dark);border-color:var(--dark);color:#fff}
+.pv-year .pv-k{color:var(--brand)}
+.pv-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pv-stats b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:38px;font-weight:900;letter-spacing:-1px;color:#fff;line-height:1}
+.pv-stats span{display:block;font-size:13px;color:rgba(255,255,255,.66);margin-top:6px}
+.pv-stack{display:flex;gap:4px;height:44px;border-radius:12px;overflow:hidden}
+.pv-stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;text-align:center;padding:0 6px;line-height:1.2}
+.pv-table{margin-top:22px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.pv-tr{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px;align-items:center;padding:14px 24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--k2)}
+.pv-tr:first-child{border-top:none}
+.pv-th{background:var(--bg2);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--k3)}
+.pv-tr span:not(:first-child){text-align:center}
+.pv-th span:last-child{color:var(--bdkr)}
+.pv-tr .y{color:var(--grn);font-weight:800}.pv-tr .n{color:var(--k4)}
+.pv-tr span:last-child{background:rgba(254,167,87,.08);margin:-14px 0;padding:14px 0}
+.pv-fine{font-size:12.5px;color:var(--k3);margin-top:12px}
+@media(max-width:940px){.pv-grid{grid-template-columns:1fr}.pv-row{grid-template-columns:110px minmax(0,1fr) 74px}.pv-tr{grid-template-columns:minmax(0,1fr) 64px 76px;padding:12px 16px;font-size:13.5px}}
+</style>
+<style>.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}</style>
+<style>
+.fcpay{position:fixed;inset:0;z-index:2000;background:rgba(15,14,9,.55);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px}
+.fcpay.show{display:flex}
+.fcp-box{position:relative;width:100%;max-width:560px;background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.3);padding:26px 22px 18px}
+.fcp-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:15px}
+.fcp-k{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bdk)}
+.fcp-t{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:700;color:var(--ink);margin:4px 0 14px}
+.fcp-mount{min-height:420px}
+.fcp-load{padding:60px 0;text-align:center;color:var(--k3);font-size:14px}
+.fcp-foot{font-size:12px;color:var(--k3);text-align:center;margin-top:12px}
+.ob-pay{min-height:420px;margin-top:6px}
+.fcpd{position:fixed;inset:0;z-index:2100;background:rgba(15,14,9,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.fcpd.show{display:flex}
+.fcpd-box{background:#fff;border-radius:22px;padding:34px 30px;max-width:420px;text-align:center}
+.fcpd-ic{width:56px;height:56px;border-radius:50%;background:var(--grn);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.fcpd-box h3{font-family:'Playfair Display',Georgia,serif;font-size:26px;margin-bottom:8px;color:var(--ink)}
+.fcpd-box p{color:var(--k3);font-size:15px;margin-bottom:20px}
+</style>
 </head>
 <body>
+<div id="fcIntro" aria-hidden="true"><div class="fi-in"><svg viewBox="0 0 100 100" class="fi-sun"><defs><clipPath id="fiB0"><rect x="0" y="0" width="100" height="58.6"></rect></clipPath><clipPath id="fiB1"><rect x="0" y="65.5" width="100" height="13.6"></rect></clipPath><clipPath id="fiB2"><rect x="0" y="85.5" width="100" height="14.5"></rect></clipPath></defs><g class="fi-band" clip-path="url(#fiB0)"><circle cx="50" cy="50" r="50" fill="#fea757"></circle></g><g class="fi-band" clip-path="url(#fiB1)"><circle cx="50" cy="50" r="50" fill="#fea757"></circle></g><g class="fi-band" clip-path="url(#fiB2)"><circle cx="50" cy="50" r="50" fill="#fea757"></circle></g></svg><span class="fi-word">Founders<span class="o">crowds</span></span></div></div>
+<style>
+#fcIntro{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
+#fcIntro.out{opacity:0;visibility:hidden}
+#fcIntro.gone{display:none}
+#fcIntro .fi-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+#fcIntro .fi-sun{width:84px;height:84px;overflow:visible}
+#fcIntro .fi-band{opacity:0;transform:translateX(-26px);animation:fiBand .6s cubic-bezier(.2,.8,.2,1) forwards}
+#fcIntro .fi-band:nth-child(2){animation-delay:.12s}
+#fcIntro .fi-band:nth-child(3){animation-delay:.24s}
+#fcIntro .fi-band:nth-child(4){animation-delay:.36s}
+#fcIntro .fi-word{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;letter-spacing:-.5px;color:#0f0e09;opacity:0;transform:translateY(10px);animation:fiWord .6s ease .55s forwards}
+#fcIntro .fi-word .o{color:#fea757}
+@keyframes fiBand{to{opacity:1;transform:none}}
+@keyframes fiWord{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#fcIntro *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script>
+(function(){var el=document.getElementById('fcIntro');
+function done(){if(el.classList.contains('out'))return;el.classList.add('out');setTimeout(function(){el.classList.add('gone');},650);}
+setTimeout(done,1600);el.addEventListener('click',done);
+})();
+</script>
 
 <!-- ============ NAV ============ -->
 <nav id="nav">
@@ -681,7 +801,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
       <li><a data-nav="advertise">Advertise</a></li>
     </ul>
     <div class="nav-right">
-      <div class="nav-cta" data-scroll-sub>Get it free</div>
+      <a class="nav-plat" data-nav="premium"><span class="np-l">Founderscrowds </span>Platform <span aria-hidden="true">→</span></a>
       <div class="burger" id="burger"><span></span><span></span><span></span></div>
     </div>
   </div>
@@ -706,11 +826,11 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
       <div class="hero-micro"><span>✓ Free forever</span><span>✓ No spam</span><span>✓ Unsubscribe in one click</span></div>
       <div class="hero-proof">
         <div class="avatars">
-          <div class="ava" style="background:#e8915a">AR</div>
-          <div class="ava" style="background:#5a7de8">JM</div>
-          <div class="ava" style="background:#4caf78">SK</div>
-          <div class="ava" style="background:#c95ad0">LT</div>
-          <div class="ava" style="background:#5ac9c0">DP</div>
+          <div class="ava" style="background:#e8915a"><img src="avatars/reader-1.png" alt="" loading="lazy" onerror="this.remove()">AR</div>
+          <div class="ava" style="background:#5a7de8"><img src="avatars/reader-2.png" alt="" loading="lazy" onerror="this.remove()">JM</div>
+          <div class="ava" style="background:#4caf78"><img src="avatars/reader-3.png" alt="" loading="lazy" onerror="this.remove()">SK</div>
+          <div class="ava" style="background:#c95ad0"><img src="avatars/reader-4.png" alt="" loading="lazy" onerror="this.remove()">LT</div>
+          <div class="ava" style="background:#5ac9c0"><img src="avatars/reader-5.png" alt="" loading="lazy" onerror="this.remove()">DP</div>
         </div>
         <div class="proof-txt"><span class="stars">★★★★★</span><br>Read by <b>60,000+</b> investors &amp; founders</div>
       </div>
@@ -732,6 +852,14 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
   <div class="ticker">
     <div class="ticker-track" id="tickerTrack"></div>
   </div>
+
+  <!-- LATEST ARTICLES (SEO) -->
+  <section class="hl-sec" aria-labelledby="hlTitle">
+    <div class="wrap">
+      <div class="hl-head"><h2 id="hlTitle">Latest from Founderscrowd</h2><a class="hl-all" data-nav="articles">See all articles →</a></div>
+      <div class="hl-grid" id="homeLatest"></div>
+    </div>
+  </section>
 
   <!-- HOW IT WORKS -->
   <div class="sec">
@@ -969,6 +1097,46 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
 <div class="pp-card"><div class="pp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></div><h3>AI analyst</h3><p>Ask questions, compare companies and break down any opportunity in seconds.</p></div>
 </div>
 </div></div>
+<div class="sec pv-sec"><div class="wrap">
+<div style="text-align:center"><div class="lbl sec-head">Why it's worth it</div><h2 class="h2">One bad deal costs more than <em>ten years</em> of Premium.</h2><p class="sub" style="margin:16px auto 0">Private market checks are big and hard to undo. Premium is built to help you say no to the wrong ones and yes to the right ones.</p></div>
+<div class="pv-grid">
+<div class="pv-card pv-calc">
+<div class="pv-k">The math</div>
+<label class="pv-l" for="pvCheck">Your typical check size <b id="pvCheckV">$10,000</b></label>
+<input type="range" id="pvCheck" min="1000" max="100000" step="1000" value="10000">
+<label class="pv-l" for="pvDeals">Deals you look at per year <b id="pvDealsV">6</b></label>
+<input type="range" id="pvDeals" min="1" max="30" step="1" value="6">
+<div class="pv-bars">
+<div class="pv-row"><span>Premium, one year</span><div class="pv-track"><i id="pvBarCost"></i></div><b>$1,000</b></div>
+<div class="pv-row"><span>Capital you'll put at risk</span><div class="pv-track"><i id="pvBarRisk" class="hot"></i></div><b id="pvRiskV">$60,000</b></div>
+</div>
+<p class="pv-out">Premium costs <b id="pvPct">1.7%</b> of the capital you'll put to work this year. If our research helps you skip one bad deal, it pays for itself <b id="pvX">10×</b>.</p>
+</div>
+<div class="pv-card pv-year">
+<div class="pv-k">A year of Premium</div>
+<div class="pv-stats">
+<div><b data-count="52">52</b><span>Friday Investment Memos</span></div>
+<div><b data-count="1000">1,000</b><span>Companies tracked in the Index</span></div>
+<div><b data-count="250">250+</b><span>Live transactions logged</span></div>
+<div><b>24/7</b><span>AI analyst on every deal</span></div>
+</div>
+<div class="pv-k" style="margin-top:26px">What's inside every memo</div>
+<div class="pv-stack"><i style="flex:3;background:#fea757">Buy / pass view</i><i style="flex:2.4;background:#d4803a">Financials</i><i style="flex:2;background:#a85e1e">Team &amp; market</i><i style="flex:1.6;background:#1d1d1f">Risks &amp; terms</i></div>
+</div>
+</div>
+<div class="pv-table">
+<div class="pv-tr pv-th"><span></span><span>Free</span><span>Premium</span></div>
+<div class="pv-tr"><span>Daily 5-minute newsletter</span><span class="y">✓</span><span class="y">✓</span></div>
+<div class="pv-tr"><span>Thursday investment opportunity</span><span class="y">✓</span><span class="y">✓</span></div>
+<div class="pv-tr"><span>Friday Investment Memo with buy / pass view</span><span class="n">—</span><span class="y">✓</span></div>
+<div class="pv-tr"><span>Full pitch decks and financials</span><span class="n">—</span><span class="y">✓</span></div>
+<div class="pv-tr"><span>Private Markets Index, 1,000 companies</span><span class="n">—</span><span class="y">✓</span></div>
+<div class="pv-tr"><span>Live transactions and watchlist alerts</span><span class="n">—</span><span class="y">✓</span></div>
+<div class="pv-tr"><span>AI analyst</span><span class="n">—</span><span class="y">✓</span></div>
+<div class="pv-tr"><span>Members-only community</span><span class="n">—</span><span class="y">✓</span></div>
+</div>
+<div style="text-align:center;margin-top:34px"><a class="btn btn-brand btn-lg" href="#premium" data-checkout>Become a Founding Member · $100/mo</a><p class="pv-fine">14-day money-back guarantee. After 14 days, payments are non-refundable. Cancel anytime. Secure checkout by Stripe.</p></div>
+</div></div>
 <div class="sec" id="pp-pricing"><div class="wrap">
 <div style="text-align:center"><div class="lbl sec-head">Founding pricing</div><h2 class="h2">Lock in <em>$100/mo</em>. Forever.</h2><p class="sub" style="margin:14px auto 0;text-align:center">Both plans include the app, the Friday Investment Memo and the members community.</p></div>
 <div class="price-row">
@@ -1036,6 +1204,14 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
     </div>
   </div>
 
+
+  <section class="nw-sec bl-sec" aria-labelledby="blTitle">
+    <div class="wrap">
+      <div class="nw-head"><div><h2 id="blTitle">From the blog</h2><p>The latest from the Founderscrowds daily, written by Jose Ruiz.</p></div><a class="nw-all" href="https://founderscrowd.beehiiv.com/" target="_blank" rel="noopener">View all posts →</a></div>
+      <div class="bl-grid" id="blogGrid"><a class="bl-card" href="https://founderscrowd.beehiiv.com/p/stripe-200-billion-tender-offer-amazon-decart-anthropic-ipo-week-nov-29-2026" target="_blank" rel="noopener"><div class="bl-thumb bl-t0"><span class="bl-tag">Weekly Recap</span></div><div class="bl-body"><h3>📡 Stripe Could Top $200 Billion, Amazon’s $7.5 Billion Buy and Anthropic’s First Full Week</h3><div class="bl-meta">Jose Ruiz · <time datetime="2026-11-29">Nov 29, 2026</time></div></div></a><a class="bl-card" href="https://founderscrowd.beehiiv.com/p/spacex-1-million-satellites-pce-inflation-palantir-week-nov-28-2026" target="_blank" rel="noopener"><div class="bl-thumb bl-t1"><span class="bl-tag">Weekly Recap</span></div><div class="bl-body"><h3>🎯 SpaceX Gets the OK for 1 Million Satellites, Inflation Hits 3.8% and Palantir Jumps 20%</h3><div class="bl-meta">Jose Ruiz · <time datetime="2026-11-28">Nov 28, 2026</time></div></div></a><a class="bl-card" href="https://founderscrowd.beehiiv.com/p/market-on-sale-black-friday-2026-epic-games-discord-bitcoin-nasdaq-secondary-discounts-founderscrowd" target="_blank" rel="noopener"><div class="bl-thumb bl-t2"><span class="bl-tag">Secondary Market</span></div><div class="bl-body"><h3>🏷️ The Market Is on Sale: Epic Games 56% Off, Bitcoin Down 31% and the Nasdaq Down 10%</h3><div class="bl-meta">Jose Ruiz · <time datetime="2026-11-27">Nov 27, 2026</time></div></div></a><a class="bl-card" href="https://founderscrowd.beehiiv.com/p/pilgrims-were-a-startup-mayflower-investors-franksgiving-tv-dinner-private-markets-lessons-thanksgiv" target="_blank" rel="noopener"><div class="bl-thumb bl-t0"><span class="bl-tag">History</span></div><div class="bl-body"><h3>🦃 The Pilgrims Were a Startup: What the Mayflower’s Investors Teach About Private Markets</h3><div class="bl-meta">Jose Ruiz · <time datetime="2026-11-26">Nov 26, 2026</time></div></div></a><a class="bl-card" href="https://founderscrowd.beehiiv.com/p/black-friday-2026-12-9-billion-forecast-ai-shopping-traffic-sanofi-insmed-41-billion-sierra-30-billi" target="_blank" rel="noopener"><div class="bl-thumb bl-t1"><span class="bl-tag">M&amp;A</span></div><div class="bl-body"><h3>🛍️ Black Friday 2026: $12.9 Billion Online Forecast, Sanofi Buys Insmed for $41 Billion and Sierra Hits $30 Billion</h3><div class="bl-meta">Jose Ruiz · <time datetime="2026-11-25">Nov 25, 2026</time></div></div></a><a class="bl-card" href="https://founderscrowd.beehiiv.com/p/jensen-huang-returns-nvidia-ceo-stock-jumps-crowdstrike-zscaler-43-9-billion-palo-alto-applied-compu" target="_blank" rel="noopener"><div class="bl-thumb bl-t2"><span class="bl-tag">AI</span></div><div class="bl-body"><h3>🟢 Jensen Huang Returns as Nvidia CEO, CrowdStrike Buys Zscaler for $43.9 Billion</h3><div class="bl-meta">Jose Ruiz · <time datetime="2026-11-24">Nov 24, 2026</time></div></div></a></div>
+    </div>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Founderscrowds blog","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"BlogPosting","headline":"Stripe Could Top $200 Billion, Amazon’s $7.5 Billion Buy and Anthropic’s First Full Week","url":"https://founderscrowd.beehiiv.com/p/stripe-200-billion-tender-offer-amazon-decart-anthropic-ipo-week-nov-29-2026","datePublished":"2026-11-29","author":{"@type":"Person","name":"Jose Ruiz"},"publisher":{"@type":"Organization","name":"Founderscrowds"}}},{"@type":"ListItem","position":2,"item":{"@type":"BlogPosting","headline":"SpaceX Gets the OK for 1 Million Satellites, Inflation Hits 3.8% and Palantir Jumps 20%","url":"https://founderscrowd.beehiiv.com/p/spacex-1-million-satellites-pce-inflation-palantir-week-nov-28-2026","datePublished":"2026-11-28","author":{"@type":"Person","name":"Jose Ruiz"},"publisher":{"@type":"Organization","name":"Founderscrowds"}}},{"@type":"ListItem","position":3,"item":{"@type":"BlogPosting","headline":"The Market Is on Sale: Epic Games 56% Off, Bitcoin Down 31% and the Nasdaq Down 10%","url":"https://founderscrowd.beehiiv.com/p/market-on-sale-black-friday-2026-epic-games-discord-bitcoin-nasdaq-secondary-discounts-founderscrowd","datePublished":"2026-11-27","author":{"@type":"Person","name":"Jose Ruiz"},"publisher":{"@type":"Organization","name":"Founderscrowds"}}},{"@type":"ListItem","position":4,"item":{"@type":"BlogPosting","headline":"The Pilgrims Were a Startup: What the Mayflower’s Investors Teach About Private Markets","url":"https://founderscrowd.beehiiv.com/p/pilgrims-were-a-startup-mayflower-investors-franksgiving-tv-dinner-private-markets-lessons-thanksgiv","datePublished":"2026-11-26","author":{"@type":"Person","name":"Jose Ruiz"},"publisher":{"@type":"Organization","name":"Founderscrowds"}}},{"@type":"ListItem","position":5,"item":{"@type":"BlogPosting","headline":"Black Friday 2026: $12.9 Billion Online Forecast, Sanofi Buys Insmed for $41 Billion and Sierra Hits $30 Billion","url":"https://founderscrowd.beehiiv.com/p/black-friday-2026-12-9-billion-forecast-ai-shopping-traffic-sanofi-insmed-41-billion-sierra-30-billi","datePublished":"2026-11-25","author":{"@type":"Person","name":"Jose Ruiz"},"publisher":{"@type":"Organization","name":"Founderscrowds"}}},{"@type":"ListItem","position":6,"item":{"@type":"BlogPosting","headline":"Jensen Huang Returns as Nvidia CEO, CrowdStrike Buys Zscaler for $43.9 Billion","url":"https://founderscrowd.beehiiv.com/p/jensen-huang-returns-nvidia-ceo-stock-jumps-crowdstrike-zscaler-43-9-billion-palo-alto-applied-compu","datePublished":"2026-11-24","author":{"@type":"Person","name":"Jose Ruiz"},"publisher":{"@type":"Organization","name":"Founderscrowds"}}}]}</script>
+  </section>
   <div class="nw-sec">
     <div class="wrap">
       <div class="nw-head"><div><h2>Latest Newsletters</h2><p>The latest editions of the Founderscrowd daily.</p></div><a class="nw-all" data-arch="Newsletter">View all newsletters →</a></div>
@@ -1128,7 +1304,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
           <div class="cd-box"><div class="cd-num" data-cd="s">00</div><div class="cd-lab">S</div></div>
         </div>
       </div>
-      <span class="spots"><span class="spot-dot"></span> Regular price restores July 11th</span>
+      <span class="spots"><span class="spot-dot"></span> Ends Sunday at midnight</span>
     </div>
   </div>
   <div class="sec" style="padding-top:48px">
@@ -1140,7 +1316,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
           <div class="product-price"><span class="amt">$250</span><span class="product-was">$500</span></div>
           <div class="off-pill">50% OFF · Save $250</div>
           <ul><li>3,000+ verified early investors with capital ready to deploy</li><li>Focus areas &amp; check sizes</li><li>Email + LinkedIn</li><li>CSV download</li></ul>
-          <a class="btn btn-outline btn-block" href="#">Get the Starter List</a>
+          <a class="btn btn-outline btn-block" href="#" data-buy="starter">Get the Starter List</a>
         </div>
         <div class="product feat">
           <div class="product-badge">MOST POPULAR</div>
@@ -1149,7 +1325,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
           <div class="product-price"><span class="amt">$650</span><span class="product-was">$1,299</span></div>
           <div class="off-pill">50% OFF · Save $649</div>
           <ul><li>70,000+ investors, angels, VCs, family offices &amp; investment contacts</li><li>Focus areas, check sizes &amp; stage</li><li>Message &amp; follow-up templates</li><li>Quarterly refresh included</li><li>CSV + Notion</li></ul>
-          <a class="btn btn-brand btn-block" href="#">Get the Full Database</a>
+          <a class="btn btn-brand btn-block" href="#" data-buy="full">Get the Full Database</a>
         </div>
         <div class="product dk">
           <h3>VC Ready</h3>
@@ -1157,12 +1333,12 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
           <div class="product-price"><span class="amt">$1,050</span><span class="product-was">$2,100</span></div>
           <div class="off-pill">50% OFF · Save $1,050</div>
           <ul><li>Full 70,000+ database access</li><li>Fundraising platform access</li><li>Financial model template</li><li>Pitch deck &amp; investor outreach templates</li><li>Data room checklist</li></ul>
-          <a class="btn btn-ghost btn-block" href="#">Get VC Ready</a>
+          <a class="btn btn-ghost btn-block" href="#" data-buy="vcready">Get VC Ready</a>
         </div>
       </div>
     </div>
   </div>
-  <div class="inv-reminder">⏳ 50% founder's pricing ends July 11th — then it's full price.</div>
+  <div class="inv-reminder">⏳ 50% founder's pricing ends this Sunday at midnight. One-time payment, secure checkout by Stripe. 14-day money-back guarantee.</div>
   <div class="sec">
     <div class="wrap">
       <div class="lbl sec-head">A sample of who's inside</div>
@@ -1276,7 +1452,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
       <div class="test-grid">
         <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"Best-performing newsletter placement we ran all year. The audience is exactly who we want — and they actually click."</p><div class="test-who"><div class="test-ava" style="background:#5a7de8">RP</div><div><div class="test-name">Republic</div><div class="test-role">Investment platform</div></div></div></div>
         <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"We've sponsored a dozen finance newsletters. Founderscrowd's open rate and reply quality are in a different league."</p><div class="test-who"><div class="test-ava" style="background:#4caf78">DM</div><div><div class="test-name">DealMaker</div><div class="test-role">Capital raising</div></div></div></div>
-        <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"Alberto writes the placement himself and it shows. It reads like the newsletter, so people read it."</p><div class="test-who"><div class="test-ava" style="background:#e8915a">SE</div><div><div class="test-name">StartEngine</div><div class="test-role">Equity crowdfunding</div></div></div></div>
+        <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"Jose writes the placement himself and it shows. It reads like the newsletter, so people read it."</p><div class="test-who"><div class="test-ava" style="background:#e8915a">SE</div><div><div class="test-name">StartEngine</div><div class="test-role">Equity crowdfunding</div></div></div></div>
       </div>
     </div>
   </div>
@@ -1328,11 +1504,11 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
     <div class="foot-top">
       <div>
         <div class="foot-logo"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fcSun"><rect x="0" y="0" width="100" height="58.6"></rect><rect x="0" y="65.5" width="100" height="13.6"></rect><rect x="0" y="85.5" width="100" height="14.5"></rect></clipPath></defs><circle cx="50" cy="50" r="50" fill="#fea757" clip-path="url(#fcSun)"></circle></svg><span>Founders<span class="o">crowd</span></span></div>
-        <p class="foot-blurb">Private Market Intelligence in 5 Minutes a Day. Written by Alberto Rosado for 60,000+ investors and founders. ☕</p>
+        <p class="foot-blurb">Private Market Intelligence in 5 Minutes a Day. Written by Jose Ruiz for 60,000+ investors and founders. ☕</p>
       </div>
       <div class="foot-col"><h4>Newsletter</h4><a data-nav="home">The daily</a><a data-nav="premium">Premium</a><a data-nav="articles">Articles</a><a data-nav="valuations">Valuations index</a><a data-scroll-sub>Subscribe</a></div>
       <div class="foot-col"><h4>For you</h4><a data-nav="investors">Investor List</a><a data-nav="advertise">Advertise</a><a data-nav="premium">Founding Member</a></div>
-      <div class="foot-col"><h4>Company</h4><a>About Alberto</a><a>Contact</a><a>Privacy</a><a>Terms</a></div>
+      <div class="foot-col"><h4>Company</h4><a>About Jose</a><a>Contact</a><a>Privacy</a><a>Terms</a></div>
     </div>
     <div class="foot-legal">
       <p><b>Founderscrowd is a media company.</b> We publish a newsletter and website for educational and informational purposes only. Founderscrowd is not a broker-dealer, funding portal, investment adviser or financial planner, and is not registered with the SEC, FINRA or any state securities regulator.</p>
@@ -1342,7 +1518,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
     </div>
     <div class="foot-bot">
       <span>© 2026 Founderscrowd. All rights reserved.</span>
-      <span>Made with ☕ by Alberto Rosado</span>
+      <span>Made with ☕ by Jose Ruiz</span>
     </div>
   </div>
 </footer>
@@ -1355,7 +1531,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
     <div class="up-check">✓</div>
     <div class="lbl" style="color:var(--grn)">You're subscribed</div>
     <h2 class="h2" style="margin-top:10px">You're on the free list. Go <em>all in?</em></h2>
-    <p class="sub" style="margin:14px auto 0;text-align:center">Founding pricing is open to the next <b id="upSpots" style="color:var(--ink)">47</b> members — then Premium goes to $220/mo on July 11th.</p>
+    <p class="sub" style="margin:14px auto 0;text-align:center">Founding pricing is open to the next <b id="upSpots" style="color:var(--ink)">47</b> members — then Premium goes to $220/mo. This round closes Sunday at midnight.</p>
     <div class="up-compare">
       <div class="plan plan-free">
         <div class="plan-tier">Free</div>
@@ -1378,10 +1554,13 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
         <button class="btn btn-brand btn-block" style="margin-top:18px" data-checkout onclick="closeUpsell()">Become a Founding Member</button>
       </div>
     </div>
-    <div class="upsell-foot">No commitment. Cancel anytime. ☕ — Alberto</div>
+    <div class="upsell-foot">No commitment. Cancel anytime. ☕ — Jose</div>
   </div>
 </div>
 
+<div id="fcPay" class="fcpay" aria-hidden="true"><div class="fcp-box"><button class="fcp-x" type="button" aria-label="Close" onclick="fcPayClose()">✕</button><div class="fcp-head"><div class="fcp-k">Secure checkout</div><div class="fcp-t" id="fcpTitle">Founderscrowd Premium</div></div><div id="fcpMount" class="fcp-mount"><div class="fcp-load">Loading secure checkout…</div></div><div class="fcp-foot">🔒 Payments processed securely by Stripe. 14-day money-back guarantee. After 14 days, payments are non-refundable. Cancel anytime.</div></div></div>
+<div id="fcPaid" class="fcpd"><div class="fcpd-box"><div class="fcpd-ic">✓</div><h3>Payment received</h3><p>Welcome to Founderscrowds. Check your inbox for your receipt and next steps.</p><button class="btn btn-brand" type="button" onclick="document.getElementById('fcPaid').classList.remove('show')">Continue</button></div></div>
+<script src="https://js.stripe.com/v3/"></script>
 <script>
 /* ============ ROUTING ============ */
 function go(page){
@@ -1600,13 +1779,10 @@ function renderCalc(){
 }
 
 /* ============ COUNTDOWN (shared 7-day target) ============ */
-const TARGET=(function(){
-  let t=localStorage.getItem('fc_target');
-  if(!t){t=Date.now()+7*864e5;localStorage.setItem('fc_target',t);}
-  return +t;
-})();
+function fcDeadline(){const n=new Date(),d=new Date(n);d.setHours(23,59,59,999);d.setDate(d.getDate()+((7-d.getDay())%7));if(d<=n)d.setDate(d.getDate()+7);return d.getTime();}
+window.fcDeadline=fcDeadline;
 function tick(){
-  let d=Math.max(0,TARGET-Date.now());
+  let d=Math.max(0,fcDeadline()-Date.now());
   const days=Math.floor(d/864e5);d-=days*864e5;
   const hrs=Math.floor(d/36e5);d-=hrs*36e5;
   const min=Math.floor(d/6e4);d-=min*6e4;
@@ -1615,6 +1791,50 @@ function tick(){
   set('[data-cd=d]',days);set('[data-cd=h]',hrs);set('[data-cd=m]',min);set('[data-cd=s]',sec);
 }
 setInterval(tick,1000);tick();
+
+
+/* ============ BLOG: live latest posts from Beehiiv (static fallback already in HTML) ============ */
+(function(){var g=document.getElementById('blogGrid');if(!g||!window.fetch)return;
+fetch('/api/posts').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.posts||!d.posts.length)return;
+var e=function(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+g.innerHTML=d.posts.slice(0,6).map(function(p,k){var dt=p.date?new Date(p.date*1000):null;
+return '<a class="bl-card" href="'+e(p.url)+'" target="_blank" rel="noopener"><div class="bl-thumb bl-t'+(k%3)+'"'+(p.thumb?' style="background-image:url('+e(p.thumb)+')"':'')+'>'+(p.tag?'<span class="bl-tag">'+e(p.tag)+'</span>':'')+'</div><div class="bl-body"><h3>'+e(p.title)+'</h3><div class="bl-meta">Jose Ruiz'+(dt?' · '+dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')+'</div></div></a>';}).join('');}).catch(function(){});})();
+
+/* ============ PREMIUM VALUE CALCULATOR ============ */
+(function(){var c=document.getElementById('pvCheck'),d=document.getElementById('pvDeals');if(!c||!d)return;
+var f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+function u(){var ck=+c.value,dl=+d.value,risk=ck*dl,cost=1000;
+document.getElementById('pvCheckV').textContent=f(ck);document.getElementById('pvDealsV').textContent=dl;
+document.getElementById('pvRiskV').textContent=f(risk);
+var mx=Math.max(risk,cost);document.getElementById('pvBarCost').style.width=Math.max(2,cost/mx*100)+'%';document.getElementById('pvBarRisk').style.width=Math.max(2,risk/mx*100)+'%';
+document.getElementById('pvPct').textContent=(cost/risk*100<1?(cost/risk*100).toFixed(2):(cost/risk*100).toFixed(1))+'%';
+var x=ck/cost;document.getElementById('pvX').textContent=(x<1?x.toFixed(1):Math.round(x))+'×';}
+c.oninput=d.oninput=u;u();})();
+
+
+/* ============ EMBEDDED STRIPE CHECKOUT (Premium + Investor Database) ============ */
+const FC_TITLES={monthly:'Founderscrowd Premium · $100/mo',annual:'Founderscrowd Premium · $1,000/yr',starter:'Starter List · $250',full:'Full Database · $650',vcready:'VC Ready · $1,050'};
+let fcStripe=null,fcCheckout=null;
+function fcEmail(){try{return (JSON.parse(localStorage.getItem('fc_profile_v2')||'{}').email)||'';}catch(e){return ''}}
+async function fcPayMount(plan,mountSel){
+  if(!window.Stripe)throw new Error('Stripe.js did not load');
+  if(!fcStripe){const c=await (await fetch('/api/config')).json();if(!c.stripePk)throw new Error('Missing publishable key');fcStripe=Stripe(c.stripePk);}
+  if(fcCheckout){try{fcCheckout.destroy();}catch(e){}fcCheckout=null;}
+  const fetchClientSecret=async()=>{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan,email:fcEmail()})});const d=await r.json();if(!d.clientSecret)throw new Error(d.error||'checkout');return d.clientSecret;};
+  fcCheckout=await fcStripe.initEmbeddedCheckout({fetchClientSecret});
+  document.querySelector(mountSel).innerHTML='';fcCheckout.mount(mountSel);
+}
+window.fcPay=async function(plan,mountSel){
+  plan=plan||'monthly';
+  if(!mountSel){document.getElementById('fcpTitle').textContent=FC_TITLES[plan]||'Checkout';document.getElementById('fcpMount').innerHTML='<div class="fcp-load">Loading secure checkout…</div>';document.getElementById('fcPay').classList.add('show');document.body.style.overflow='hidden';mountSel='#fcpMount';}
+  try{await fcPayMount(plan,mountSel);}
+  catch(e){console.warn('Checkout unavailable',e);const m=document.querySelector(mountSel);if(m)m.innerHTML='<div class="fcp-load">Checkout is temporarily unavailable. Please email <a href="mailto:hello@founderscrowds.com">hello@founderscrowds.com</a> and we will get you set up.</div>';}
+};
+window.fcPayClose=function(){document.getElementById('fcPay').classList.remove('show');document.body.style.overflow='';if(fcCheckout){try{fcCheckout.destroy();}catch(e){}fcCheckout=null;}};
+window.goCheckout=function(){if(typeof closeUpsell==='function')closeUpsell();if(window.fcOnboard)window.fcOnboard.open('premium');else window.fcPay('monthly');};
+(function(){const q=new URLSearchParams(location.search);if(q.get('paid')){document.getElementById('fcPaid').classList.add('show');history.replaceState(null,'',location.pathname);}})();
+
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-buy]');if(!b)return;ev.preventDefault();window.fcPay(b.dataset.buy);});
 
 /* ============ INVESTOR FILTER (wired after pages inject) ============ */
 function initInvestors(){
@@ -1711,11 +1931,11 @@ const THUMB=['#1b2a4a','#cc785c','#0a8a6f','#635bff','#15161a','#ee3d2b','#20808
 function thumbBg(i){const c=THUMB[i%THUMB.length];return 'background:linear-gradient(135deg,'+c+',#111014)';}
 function thumbFor(item,i,size){const inner=LOGO[item.co]?logoTile(item.co,size):ixLogo(item.co).replace(/width:36px;height:36px;font-size:14px/,'width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.4)+'px');return inner;}
 const ARCH=[
- {t:'Newsletter',co:'Blue Origin',h:'Bezos takes outside money for the first time',d:'Blue Origin raised its first outside round at about $130B. What changed after SpaceX went public, and who got in.',by:'Alberto Rosado',min:7,date:'Sep 29, 2026'},
- {t:'Newsletter',co:'Anthropic',h:'Anthropic is now worth $965B',d:'From $61B to $965B in about 18 months. The revenue math behind the fastest climb in venture history.',by:'Alberto Rosado',min:8,date:'Sep 26, 2026'},
- {t:'Newsletter',co:'Anduril',h:'Anduril\'s valuation more than tripled this month',d:'Defense tech\'s biggest private company jumped 219% in secondary pricing. We explain what drove it.',by:'Alberto Rosado',min:6,date:'Sep 24, 2026'},
- {t:'Newsletter',co:'Databricks',h:'Databricks crosses $190B',d:'The data company is up 14% in a month. Why investors keep paying up ahead of its IPO.',by:'Alberto Rosado',min:7,date:'Sep 22, 2026'},
- {t:'Newsletter',co:'Cursor',h:'Cursor hits $60B on $4B in revenue',d:'AI coding tools are the fastest-growing software category ever. Here is how Cursor got here.',by:'Alberto Rosado',min:6,date:'Sep 19, 2026'},
+ {t:'Newsletter',co:'Blue Origin',h:'Bezos takes outside money for the first time',d:'Blue Origin raised its first outside round at about $130B. What changed after SpaceX went public, and who got in.',by:'Jose Ruiz',min:7,date:'Sep 29, 2026'},
+ {t:'Newsletter',co:'Anthropic',h:'Anthropic is now worth $965B',d:'From $61B to $965B in about 18 months. The revenue math behind the fastest climb in venture history.',by:'Jose Ruiz',min:8,date:'Sep 26, 2026'},
+ {t:'Newsletter',co:'Anduril',h:'Anduril\'s valuation more than tripled this month',d:'Defense tech\'s biggest private company jumped 219% in secondary pricing. We explain what drove it.',by:'Jose Ruiz',min:6,date:'Sep 24, 2026'},
+ {t:'Newsletter',co:'Databricks',h:'Databricks crosses $190B',d:'The data company is up 14% in a month. Why investors keep paying up ahead of its IPO.',by:'Jose Ruiz',min:7,date:'Sep 22, 2026'},
+ {t:'Newsletter',co:'Cursor',h:'Cursor hits $60B on $4B in revenue',d:'AI coding tools are the fastest-growing software category ever. Here is how Cursor got here.',by:'Jose Ruiz',min:6,date:'Sep 19, 2026'},
  {t:'News',co:'OpenSea',h:'OpenSea\'s price jumps 79% in a month',d:'The NFT marketplace is back on the movers list. What secondary buyers are betting on.',date:'Sep 28, 2026'},
  {t:'News',co:'Kalshi',h:'Kalshi reaches a $40B valuation',d:'Prediction markets are now a real asset class. Kalshi\'s price rose 15% in September.',date:'Sep 27, 2026'},
  {t:'News',co:'Perplexity',h:'Perplexity climbs 24% on secondary markets',d:'The AI search company now trades above $20B. We look at what the buyers see.',date:'Sep 25, 2026'},
@@ -1731,6 +1951,10 @@ const ARCH=[
  {t:'Guide',co:'Mistral AI',h:'Investing in European startups from the US',d:'The rules, the platforms and the companies worth watching.',min:6,date:'Aug 1, 2026'}
 ];
 ARCH.forEach((x,i)=>x.i=i);
+(function(){var g=document.getElementById('homeLatest');if(!g)return;
+var items=ARCH.filter(function(x){return x.t==='Newsletter'||x.t==='News';}).slice(0,4);
+g.innerHTML=items.map(function(x,k){return '<article class="hl-card" onclick="openArt('+x.i+')"><div class="hl-thumb" style="'+thumbBg(k)+'">'+thumbFor(x,k,64)+'</div><div class="hl-body"><span class="hl-tag">'+x.t+'</span><h3>'+x.h+'</h3><div class="hl-meta">'+(x.by?x.by+' · ':'')+x.date+'</div></div></article>';}).join('');})();
+
 function meta(x){return x.by?x.by+' · '+x.min+' minutes':(x.min?x.min+' min read':x.date);}
 (function(){
   if(!document.getElementById('nwLetters'))return;

@@ -36,15 +36,19 @@ const fill=s=>(s||'').replace(/\{name\}/g,nm());
 const el=document.createElement('div');el.className='ob';el.id='ob';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
 el.innerHTML='<div class="ob-top"><div class="ob-row"><button class="ob-back" aria-label="Back">←</button><div class="ob-logo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fea757" clip-path="url(#fcSun)"></circle></svg>Founderscrowd</div><button class="ob-x" aria-label="Close">✕</button></div><div class="ob-bar"><i></i></div></div><div class="ob-main"></div>';
 document.body.appendChild(el);
-const main=el.querySelector('.ob-main'),bar=el.querySelector('.ob-bar i'),back=el.querySelector('.ob-back');
+{const card=document.createElement('div');card.className='ob-card';while(el.firstChild)card.appendChild(el.firstChild);el.appendChild(card);}
+el.addEventListener('mousedown',e=>{if(e.target===el)close();});
+el.querySelector('.ob-main').insertAdjacentHTML('afterend','<button class="ob-leave" type="button">Not now, take me back to the site</button>');const main=el.querySelector('.ob-main'),bar=el.querySelector('.ob-bar i'),back=el.querySelector('.ob-back');
 back.onclick=()=>{let j=idx-1;while(j>0&&(STEPS[j].type==='match'||skip(STEPS[j])))j--;if(j>=0)render(j);};
-el.querySelector('.ob-x').onclick=close;
+el.querySelector('.ob-x').onclick=()=>close();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('show'))close();});
 function skip(s){return s.id==='email'&&P.email;}
-function open(from){origin=from;el.classList.add('show');document.body.style.overflow='hidden';
+function open(from){origin=from;el.classList.add('show');document.body.style.overflow='hidden';try{if(!history.state||!history.state.fcOb)history.pushState({fcOb:1},'');}catch(e){}
  let j=0;if(P.done){j=STEPS.findIndex(s=>s.type==='plan');}else{while(j<STEPS.length&&(skip(STEPS[j])||(STEPS[j].id&&STEPS[j].id[0]!=='_'&&P[STEPS[j].id]!=null&&STEPS[j].type!=='email')))j++;if(j>=STEPS.length-2)j=0;}
  render(j);}
-function close(){el.classList.remove('show');document.body.style.overflow='';clearInterval(cdT);}
+function close(fromPop){if(!el.classList.contains('show'))return;el.classList.remove('show');document.body.style.overflow='';clearInterval(cdT);if(fromPop!==true){try{if(history.state&&history.state.fcOb)history.back();}catch(e){}}}
+addEventListener('popstate',()=>{if(el.classList.contains('show'))close(true);});
+el.addEventListener('click',e=>{if(e.target.closest('.ob-leave'))close();});
 function next(){let j=idx+1;while(j<STEPS.length&&skip(STEPS[j]))j++;render(j);}
 function render(j){
  idx=j;const s=STEPS[j];const total=STEPS.length-1;
@@ -122,18 +126,19 @@ function planHTML(){
  <button class="pl-plan${plan==='annual'?' on':''}" data-p="annual"><span class="bx"></span><span class="t">Annual <span class="pl-sv">2 months free</span><small>Billed yearly</small></span><span class="p">$1,000/yr<s>$1,200/yr</s></span></button>
  <div class="pl-cd">Founding rate ends in <b id="plCd">--</b></div>
  <button class="ob-go brand" id="plBuy">Continue to secure checkout</button>
- <div class="pl-trust"><span>✓ Cancel anytime</span><span>✓ 14-day refund</span><span>🔒 Secure checkout</span></div></div></div>
+ <div class="pl-trust"><span>✓ Cancel anytime</span><span>✓ 14-day money-back</span><span>🔒 Secure checkout</span></div></div></div>
  <button class="ob-skip" id="plFree">Continue with the free newsletter</button></div>`;
 }
 let cdT=null;
 function wirePlan(){
  main.querySelectorAll('.pl-plan').forEach(b=>b.onclick=()=>{plan=b.dataset.p;main.querySelectorAll('.pl-plan').forEach(x=>x.classList.toggle('on',x===b));});
  document.getElementById('plBuy').onclick=()=>{P.chosen_plan=plan;save();send(Object.assign({email:P.email},profileFields(),{intent:'checkout_'+plan}));
-  const u=UPGRADE+(P.email?'?email='+encodeURIComponent(P.email):'');window.location.href=u;};
+  const box=document.getElementById('plBuy').closest('.pl-grid')||document.getElementById('plBuy').parentElement;
+  if(window.fcPay){box.innerHTML='<div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div><p class="ob-terms">14-day money-back guarantee. After 14 days, payments are non-refundable. Cancel anytime.</p>';window.fcPay(plan,'#obPay');}};
  document.getElementById('plFree').onclick=close;
- let T=+localStorage.getItem('fc_target')||Date.now()+7*864e5;
+ let T=(window.fcDeadline?window.fcDeadline():Date.now()+7*864e5);
  const cd=document.getElementById('plCd');clearInterval(cdT);
- const tk=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);const s=Math.floor(d%6e4/1e3);cd.textContent=`${D}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;};
+ const tk=()=>{if(T<=Date.now())T=(window.fcDeadline?window.fcDeadline():Date.now()+7*864e5);let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);const s=Math.floor(d%6e4/1e3);cd.textContent=`${D}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;};
  tk();cdT=setInterval(tk,1000);
 }
 function profileFields(){const f={};['name','investor_type','experience','accredited','annual_amount','check_size','goal','timeline','company','chosen_plan'].forEach(k=>{if(P[k])f[k]=P[k];});['assets','sectors','sources'].forEach(k=>{if(P[k]&&P[k].length)f[k]=P[k].join(', ');});if(f.name){f.first_name=f.name;delete f.name;}f.persona=persona().key;return {source:origin,profile:f};}
