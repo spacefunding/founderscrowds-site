@@ -1,0 +1,806 @@
+{
+ "updated": "September 29, 2026",
+ "source": "StockAnalysis.com private company data",
+ "companies": [
+  {
+   "name": "Anthropic",
+   "sector": "AI",
+   "country": "US",
+   "val": 965,
+   "rev": 65,
+   "chg": 8.82
+  },
+  {
+   "name": "OpenAI",
+   "sector": "AI",
+   "country": "US",
+   "val": 852,
+   "rev": 24,
+   "chg": -0.37
+  },
+  {
+   "name": "ByteDance",
+   "sector": "Consumer",
+   "country": "China",
+   "val": 600,
+   "rev": 155,
+   "chg": 0.67
+  },
+  {
+   "name": "Databricks",
+   "sector": "Software",
+   "country": "US",
+   "val": 190,
+   "rev": 7,
+   "chg": 13.56
+  },
+  {
+   "name": "Stripe",
+   "sector": "Fintech",
+   "country": "US",
+   "val": 159,
+   "rev": 5.1,
+   "chg": -0.18
+  },
+  {
+   "name": "Blue Origin",
+   "sector": "Aerospace & Defense",
+   "country": "US",
+   "val": 130,
+   "rev": null,
+   "chg": 8.98
+  },
+  {
+   "name": "Waymo",
+   "sector": "Mobility",
+   "country": "US",
+   "val": 126,
+   "rev": 0.35,
+   "chg": 10.26
+  },
+  {
+   "name": "Revolut",
+   "sector": "Fintech",
+   "country": "UK",
+   "val": 115,
+   "rev": 6,
+   "chg": null
+  },
+  {
+   "name": "Ant Group",
+   "sector": "Fintech",
+   "country": "China",
+   "val": 78.54,
+   "rev": null,
+   "chg": -9.09
+  },
+  {
+   "name": "Anduril",
+   "sector": "Aerospace & Defense",
+   "country": "US",
+   "val": 61,
+   "rev": 2.2,
+   "chg": 218.87
+  },
+  {
+   "name": "Cursor",
+   "sector": "AI",
+   "country": "US",
+   "val": 60,
+   "rev": 4,
+   "chg": -1.48
+  },
+  {
+   "name": "National Stock Exchange of India",
+   "sector": "Fintech",
+   "country": "India",
+   "val": 57,
+   "rev": 1.89,
+   "chg": 0
+  },
+  {
+   "name": "RedNote",
+   "sector": "Consumer",
+   "country": "China",
+   "val": 50,
+   "rev": null,
+   "chg": 0
+  },
+  {
+   "name": "DeepSeek",
+   "sector": "AI",
+   "country": "China",
+   "val": 50,
+   "rev": 0.5,
+   "chg": -0.74
+  },
+  {
+   "name": "Ripple",
+   "sector": "Crypto",
+   "country": "US",
+   "val": 50,
+   "rev": null,
+   "chg": -3
+  },
+  {
+   "name": "Cognition",
+   "sector": "AI",
+   "country": "US",
+   "val": 48,
+   "rev": 0.9,
+   "chg": 6.8
+  },
+  {
+   "name": "Ramp",
+   "sector": "Fintech",
+   "country": "US",
+   "val": 44,
+   "rev": 1,
+   "chg": -7.58
+  },
+  {
+   "name": "Canva",
+   "sector": "Software",
+   "country": "Australia",
+   "val": 42,
+   "rev": 4,
+   "chg": -2.15
+  },
+  {
+   "name": "Prometheus",
+   "sector": "AI",
+   "country": "US",
+   "val": 41,
+   "rev": null,
+   "chg": -20.01
+  },
+  {
+   "name": "Kalshi",
+   "sector": "Fintech",
+   "country": "US",
+   "val": 40,
+   "rev": 2,
+   "chg": 14.94
+  },
+  {
+   "name": "Figure AI",
+   "sector": "Robotics",
+   "country": "US",
+   "val": 39,
+   "rev": null,
+   "chg": 5.38
+  },
+  {
+   "name": "Flipkart",
+   "sector": "Consumer",
+   "country": "India",
+   "val": 36,
+   "rev": null,
+   "chg": 0
+  },
+  {
+   "name": "Moonshot AI",
+   "sector": "AI",
+   "country": "China",
+   "val": 35,
+   "rev": 0.3,
+   "chg": -19.95
+  },
+  {
+   "name": "Safe Superintelligence",
+   "sector": "AI",
+   "country": "US",
+   "val": 32,
+   "rev": null,
+   "chg": 1.11
+  },
+  {
+   "name": "Fanatics",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 31,
+   "rev": 8.1,
+   "chg": 0
+  },
+  {
+   "name": "Crusoe",
+   "sector": "Infrastructure",
+   "country": "US",
+   "val": 30.9,
+   "rev": null,
+   "chg": 5.64
+  },
+  {
+   "name": "Telegram",
+   "sector": "Consumer",
+   "country": "UAE",
+   "val": 30,
+   "rev": 1.4,
+   "chg": null
+  },
+  {
+   "name": "VAST Data",
+   "sector": "Infrastructure",
+   "country": "US",
+   "val": 30,
+   "rev": 0.5,
+   "chg": null
+  },
+  {
+   "name": "Scale AI",
+   "sector": "AI",
+   "country": "US",
+   "val": 29,
+   "rev": 0.87,
+   "chg": -3.33
+  },
+  {
+   "name": "Reflection AI",
+   "sector": "AI",
+   "country": "US",
+   "val": 27.5,
+   "rev": null,
+   "chg": 10.29
+  },
+  {
+   "name": "SHEIN",
+   "sector": "Consumer",
+   "country": "Singapore",
+   "val": 26.3,
+   "rev": 41.8,
+   "chg": 0
+  },
+  {
+   "name": "OKX",
+   "sector": "Crypto",
+   "country": "US",
+   "val": 25,
+   "rev": null,
+   "chg": null
+  },
+  {
+   "name": "Mistral AI",
+   "sector": "AI",
+   "country": "France",
+   "val": 24,
+   "rev": 0.4,
+   "chg": 4.04
+  },
+  {
+   "name": "The Boring Company",
+   "sector": "Infrastructure",
+   "country": "US",
+   "val": 23,
+   "rev": null,
+   "chg": 3.58
+  },
+  {
+   "name": "Epic Games",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 22.5,
+   "rev": null,
+   "chg": -9.11
+  },
+  {
+   "name": "UKG",
+   "sector": "Software",
+   "country": "US",
+   "val": 22,
+   "rev": 4.31,
+   "chg": -24.24
+  },
+  {
+   "name": "Kraken",
+   "sector": "Crypto",
+   "country": "US",
+   "val": 21,
+   "rev": 2.2,
+   "chg": -3.08
+  },
+  {
+   "name": "Etched",
+   "sector": "AI",
+   "country": "US",
+   "val": 21,
+   "rev": null,
+   "chg": 9.49
+  },
+  {
+   "name": "Perplexity",
+   "sector": "AI",
+   "country": "US",
+   "val": 20.39,
+   "rev": 0.5,
+   "chg": 24.23
+  },
+  {
+   "name": "Chobani",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 20,
+   "rev": 3.8,
+   "chg": 0
+  },
+  {
+   "name": "Mercor",
+   "sector": "AI",
+   "country": "US",
+   "val": 20,
+   "rev": 2,
+   "chg": 17.02
+  },
+  {
+   "name": "Whatnot",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 20,
+   "rev": null,
+   "chg": 1.17
+  },
+  {
+   "name": "Fluidstack",
+   "sector": "Infrastructure",
+   "country": "US",
+   "val": 18,
+   "rev": 0.0662,
+   "chg": 6.96
+  },
+  {
+   "name": "Helsing",
+   "sector": "Aerospace & Defense",
+   "country": "Germany",
+   "val": 18,
+   "rev": null,
+   "chg": 1.98
+  },
+  {
+   "name": "Fireworks AI",
+   "sector": "AI",
+   "country": "US",
+   "val": 17.5,
+   "rev": 1,
+   "chg": 14.98
+  },
+  {
+   "name": "Deel",
+   "sector": "Software",
+   "country": "US",
+   "val": 17.3,
+   "rev": 1.5,
+   "chg": -3.47
+  },
+  {
+   "name": "Rippling",
+   "sector": "Software",
+   "country": "US",
+   "val": 16.8,
+   "rev": 1,
+   "chg": 2.63
+  },
+  {
+   "name": "Helion Energy",
+   "sector": "Energy",
+   "country": "US",
+   "val": 15.5,
+   "rev": null,
+   "chg": 14.09
+  },
+  {
+   "name": "Harvey",
+   "sector": "AI",
+   "country": "US",
+   "val": 15.5,
+   "rev": 0.3,
+   "chg": -0.05
+  },
+  {
+   "name": "CloudKitchens",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 15,
+   "rev": null,
+   "chg": 0
+  },
+  {
+   "name": "OpenEvidence",
+   "sector": "Health",
+   "country": "US",
+   "val": 15,
+   "rev": 0.1,
+   "chg": 7.1
+  },
+  {
+   "name": "Polymarket",
+   "sector": "Fintech",
+   "country": "US",
+   "val": 15,
+   "rev": 1.2,
+   "chg": -11.04
+  },
+  {
+   "name": "Applied Intuition",
+   "sector": "Mobility",
+   "country": "US",
+   "val": 15,
+   "rev": null,
+   "chg": 12.5
+  },
+  {
+   "name": "ClickHouse",
+   "sector": "Software",
+   "country": "US",
+   "val": 15,
+   "rev": 0.25,
+   "chg": 28.07
+  },
+  {
+   "name": "Discord",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 15,
+   "rev": null,
+   "chg": -6.15
+  },
+  {
+   "name": "Nscale",
+   "sector": "Infrastructure",
+   "country": "UK",
+   "val": 14.6,
+   "rev": 0.1406,
+   "chg": -6.04
+  },
+  {
+   "name": "Skild AI",
+   "sector": "Robotics",
+   "country": "US",
+   "val": 14,
+   "rev": 0.03,
+   "chg": 6.49
+  },
+  {
+   "name": "SandboxAQ",
+   "sector": "AI",
+   "country": "US",
+   "val": 13.89,
+   "rev": null,
+   "chg": -1.47
+  },
+  {
+   "name": "OpenSea",
+   "sector": "Crypto",
+   "country": "US",
+   "val": 13.3,
+   "rev": null,
+   "chg": 79.39
+  },
+  {
+   "name": "Lovable",
+   "sector": "AI",
+   "country": "Sweden",
+   "val": 13.3,
+   "rev": 0.5,
+   "chg": 2.72
+  },
+  {
+   "name": "Poolside",
+   "sector": "AI",
+   "country": "US",
+   "val": 13,
+   "rev": null,
+   "chg": -7.96
+  },
+  {
+   "name": "Castelion",
+   "sector": "Aerospace & Defense",
+   "country": "US",
+   "val": 13,
+   "rev": null,
+   "chg": 1.28
+  },
+  {
+   "name": "Base Power",
+   "sector": "Energy",
+   "country": "US",
+   "val": 13,
+   "rev": null,
+   "chg": -0.15
+  },
+  {
+   "name": "Baseten",
+   "sector": "Infrastructure",
+   "country": "US",
+   "val": 13,
+   "rev": null,
+   "chg": 4.15
+  },
+  {
+   "name": "Celonis",
+   "sector": "Software",
+   "country": "Germany",
+   "val": 13,
+   "rev": null,
+   "chg": 0
+  },
+  {
+   "name": "Hugging Face",
+   "sector": "AI",
+   "country": "US",
+   "val": 12.93,
+   "rev": 0.15,
+   "chg": 28.75
+  },
+  {
+   "name": "Shield AI",
+   "sector": "Aerospace & Defense",
+   "country": "US",
+   "val": 12.7,
+   "rev": 0.3,
+   "chg": 13.98
+  },
+  {
+   "name": "Temporal",
+   "sector": "Software",
+   "country": "US",
+   "val": 12.55,
+   "rev": 0.25,
+   "chg": 9.1
+  },
+  {
+   "name": "NinjaOne",
+   "sector": "Software",
+   "country": "US",
+   "val": 12.3,
+   "rev": 0.6,
+   "chg": 0
+  },
+  {
+   "name": "Cyera",
+   "sector": "Software",
+   "country": "US",
+   "val": 12,
+   "rev": 0.15,
+   "chg": -0.93
+  },
+  {
+   "name": "ICEYE",
+   "sector": "Aerospace & Defense",
+   "country": "Finland",
+   "val": 12,
+   "rev": 0.27,
+   "chg": -8.27
+  },
+  {
+   "name": "Checkout.com",
+   "sector": "Fintech",
+   "country": "UK",
+   "val": 12,
+   "rev": null,
+   "chg": 0
+  },
+  {
+   "name": "Thinking Machines Lab",
+   "sector": "AI",
+   "country": "US",
+   "val": 12,
+   "rev": null,
+   "chg": null
+  },
+  {
+   "name": "Physical Intelligence",
+   "sector": "Robotics",
+   "country": "US",
+   "val": 11.19,
+   "rev": null,
+   "chg": 3.26
+  },
+  {
+   "name": "Superhuman",
+   "sector": "Software",
+   "country": "US",
+   "val": 11.19,
+   "rev": 0.7,
+   "chg": 0
+  },
+  {
+   "name": "Oura",
+   "sector": "Health",
+   "country": "Finland",
+   "val": 11,
+   "rev": 1.21,
+   "chg": 0
+  },
+  {
+   "name": "Notion",
+   "sector": "Software",
+   "country": "US",
+   "val": 11,
+   "rev": 0.6,
+   "chg": -0.59
+  },
+  {
+   "name": "SambaNova Systems",
+   "sector": "AI",
+   "country": "US",
+   "val": 11,
+   "rev": null,
+   "chg": -2.23
+  },
+  {
+   "name": "Airwallex",
+   "sector": "Fintech",
+   "country": "US",
+   "val": 11,
+   "rev": 1.3,
+   "chg": -3.78
+  },
+  {
+   "name": "ElevenLabs",
+   "sector": "AI",
+   "country": "US",
+   "val": 11,
+   "rev": 0.6,
+   "chg": -19.79
+  },
+  {
+   "name": "Bilt Rewards",
+   "sector": "Fintech",
+   "country": "US",
+   "val": 10.75,
+   "rev": null,
+   "chg": null
+  },
+  {
+   "name": "Supabase",
+   "sector": "Software",
+   "country": "US",
+   "val": 10.5,
+   "rev": null,
+   "chg": 0.43
+  },
+  {
+   "name": "Quince",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 10.1,
+   "rev": 1,
+   "chg": 0.68
+  },
+  {
+   "name": "WHOOP",
+   "sector": "Health",
+   "country": "US",
+   "val": 10.1,
+   "rev": null,
+   "chg": 0.58
+  },
+  {
+   "name": "Instinct",
+   "sector": "AI",
+   "country": "US",
+   "val": 10,
+   "rev": null,
+   "chg": null
+  },
+  {
+   "name": "Qlik",
+   "sector": "Software",
+   "country": "US",
+   "val": 10,
+   "rev": null,
+   "chg": null
+  },
+  {
+   "name": "Stoke Space",
+   "sector": "Aerospace & Defense",
+   "country": "US",
+   "val": 10,
+   "rev": null,
+   "chg": -11.09
+  },
+  {
+   "name": "Wonder",
+   "sector": "Consumer",
+   "country": "US",
+   "val": 9.65,
+   "rev": 2,
+   "chg": -2.52
+  },
+  {
+   "name": "Neuralink",
+   "sector": "Health",
+   "country": "US",
+   "val": 9.65,
+   "rev": null,
+   "chg": null
+  },
+  {
+   "name": "Gusto",
+   "sector": "Software",
+   "country": "US",
+   "val": 9.3,
+   "rev": 1,
+   "chg": -2.13
+  },
+  {
+   "name": "Vercel",
+   "sector": "Software",
+   "country": "US",
+   "val": 9.3,
+   "rev": 0.34,
+   "chg": 2.5
+  },
+  {
+   "name": "Saronic",
+   "sector": "Aerospace & Defense",
+   "country": "US",
+   "val": 9.25,
+   "rev": null,
+   "chg": 14.62
+  },
+  {
+   "name": "N26",
+   "sector": "Fintech",
+   "country": "Germany",
+   "val": 9,
+   "rev": 0.574,
+   "chg": 0
+  },
+  {
+   "name": "Tanium",
+   "sector": "Software",
+   "country": "US",
+   "val": 9,
+   "rev": 0.7,
+   "chg": -3.86
+  },
+  {
+   "name": "Replit",
+   "sector": "AI",
+   "country": "US",
+   "val": 9,
+   "rev": 0.15,
+   "chg": 0.86
+  },
+  {
+   "name": "Resilience",
+   "sector": "Health",
+   "country": "US",
+   "val": 8.84,
+   "rev": null,
+   "chg": 0
+  },
+  {
+   "name": "Chainalysis",
+   "sector": "Crypto",
+   "country": "US",
+   "val": 8.6,
+   "rev": null,
+   "chg": -0.32
+  },
+  {
+   "name": "Wayve",
+   "sector": "Mobility",
+   "country": "UK",
+   "val": 8.6,
+   "rev": null,
+   "chg": 5.56
+  },
+  {
+   "name": "DriveNets",
+   "sector": "Infrastructure",
+   "country": "Israel",
+   "val": 8.5,
+   "rev": null,
+   "chg": 4.79
+  },
+  {
+   "name": "Lila Sciences",
+   "sector": "Health",
+   "country": "US",
+   "val": 8.5,
+   "rev": null,
+   "chg": 4.08
+  }
+ ]
+}
