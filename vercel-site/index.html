@@ -791,17 +791,17 @@ setTimeout(done,1600);el.addEventListener('click',done);
 <!-- ============ NAV ============ -->
 <nav id="nav">
   <div class="nav-in">
-    <a class="logo" data-nav="home"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fcSun"><rect x="0" y="0" width="100" height="58.6"></rect><rect x="0" y="65.5" width="100" height="13.6"></rect><rect x="0" y="85.5" width="100" height="14.5"></rect></clipPath></defs><circle cx="50" cy="50" r="50" fill="#fea757" clip-path="url(#fcSun)"></circle></svg><span>Founders<span class="o">crowd</span></span></a>
+    <a href="/" class="logo" data-nav="home"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fcSun"><rect x="0" y="0" width="100" height="58.6"></rect><rect x="0" y="65.5" width="100" height="13.6"></rect><rect x="0" y="85.5" width="100" height="14.5"></rect></clipPath></defs><circle cx="50" cy="50" r="50" fill="#fea757" clip-path="url(#fcSun)"></circle></svg><span>Founders<span class="o">crowd</span></span></a>
     <ul class="nav-links" id="navLinks">
-      <li><a data-nav="home" class="active">Newsletter</a></li>
-      <li><a data-nav="valuations">Valuations</a></li>
-      <li><a data-nav="premium">Premium</a></li>
-      <li><a data-nav="articles">Articles</a></li>
-      <li><a data-nav="investors">Investor List</a></li>
-      <li><a data-nav="advertise">Advertise</a></li>
+      <li><a href="/" data-nav="home" class="active">Newsletter</a></li>
+      <li><a href="/valuations" data-nav="valuations">Valuations</a></li>
+      <li><a href="/premium" data-nav="premium">Premium</a></li>
+      <li><a href="/articles" data-nav="articles">Articles</a></li>
+      <li><a href="/investor-database" data-nav="investors">Investor List</a></li>
+      <li><a href="/advertise" data-nav="advertise">Advertise</a></li>
     </ul>
     <div class="nav-right">
-      <a class="nav-plat" data-nav="premium"><span class="np-l">Founderscrowds </span>Platform <span aria-hidden="true">→</span></a>
+      <a href="/premium" class="nav-plat" data-nav="premium"><span class="np-l">Founderscrowds </span>Platform <span aria-hidden="true">→</span></a>
       <div class="burger" id="burger"><span></span><span></span><span></span></div>
     </div>
   </div>
@@ -856,7 +856,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
   <!-- LATEST ARTICLES (SEO) -->
   <section class="hl-sec" aria-labelledby="hlTitle">
     <div class="wrap">
-      <div class="hl-head"><h2 id="hlTitle">Latest from Founderscrowd</h2><a class="hl-all" data-nav="articles">See all articles →</a></div>
+      <div class="hl-head"><h2 id="hlTitle">Latest from Founderscrowd</h2><a href="/articles" class="hl-all" data-nav="articles">See all articles →</a></div>
       <div class="hl-grid" id="homeLatest"></div>
     </div>
   </section>
@@ -925,7 +925,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
           </div>
           <div style="display:flex;gap:12px;margin-top:36px;flex-wrap:wrap">
             <a class="btn btn-brand" data-scroll-sub>Subscribe free</a>
-            <a class="btn btn-ghost" data-nav="premium">See Premium</a>
+            <a href="/premium" class="btn btn-ghost" data-nav="premium">See Premium</a>
           </div>
         </div>
         <div class="acc" id="accordion"></div>
@@ -1007,7 +1007,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
       <h2 class="h2">Join 60,000+ smart <em>investors.</em></h2>
       <p>It's free, it takes 5 minutes a day, and your first issue arrives tomorrow morning.</p>
       <form class="capture" onsubmit="return openUpsell(event)">
-        <input type="email" placeholder="you@work.com" required>
+        <input type="email" placeholder="you@work.com" required><input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn btn-dark" type="submit">Subscribe free</button>
       </form>
     </div>
@@ -1236,7 +1236,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
 
   <div class="nw-sec nw-gray">
     <div class="wrap">
-      <div class="nw-head"><div><h2>Trending Companies</h2><p>The biggest movers on the Private Company Index this month.</p></div><a class="nw-all" data-nav="valuations">View the full index →</a></div>
+      <div class="nw-head"><div><h2>Trending Companies</h2><p>The biggest movers on the Private Company Index this month.</p></div><a href="/valuations" class="nw-all" data-nav="valuations">View the full index →</a></div>
       <div class="nw-trend" id="nwTrend"></div>
     </div>
   </div>
@@ -1248,7 +1248,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
           <div class="lbl" style="color:var(--brand);margin-bottom:12px">Founderscrowd Premium</div>
           <h2>Research built for people who invest.</h2>
           <p>Get the full Friday Investment Memo, complete pitch decks and financials, and a clear view on every deal we cover.</p>
-          <div class="nw-prem-cta"><a class="btn btn-brand" data-nav="premium">Join Premium</a><a class="btn btn-ghost" data-nav="premium">See what's included</a></div>
+          <div class="nw-prem-cta"><a href="/premium" class="btn btn-brand" data-nav="premium">Join Premium</a><a href="/premium" class="btn btn-ghost" data-nav="premium">See what's included</a></div>
         </div>
         <div class="nw-prem-grid">
           <div><h4>Friday Investment Memo</h4><p>Our full view on one deal every week, with the reasoning behind it.</p></div>
@@ -1316,7 +1316,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
           <div class="product-price"><span class="amt">$250</span><span class="product-was">$500</span></div>
           <div class="off-pill">50% OFF · Save $250</div>
           <ul><li>3,000+ verified early investors with capital ready to deploy</li><li>Focus areas &amp; check sizes</li><li>Email + LinkedIn</li><li>CSV download</li></ul>
-          <a class="btn btn-outline btn-block" href="#" data-buy="starter">Get the Starter List</a>
+          <a class="btn btn-outline btn-block" href="/investor-database" data-buy="starter">Get the Starter List</a>
         </div>
         <div class="product feat">
           <div class="product-badge">MOST POPULAR</div>
@@ -1325,7 +1325,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
           <div class="product-price"><span class="amt">$650</span><span class="product-was">$1,299</span></div>
           <div class="off-pill">50% OFF · Save $649</div>
           <ul><li>70,000+ investors, angels, VCs, family offices &amp; investment contacts</li><li>Focus areas, check sizes &amp; stage</li><li>Message &amp; follow-up templates</li><li>Quarterly refresh included</li><li>CSV + Notion</li></ul>
-          <a class="btn btn-brand btn-block" href="#" data-buy="full">Get the Full Database</a>
+          <a class="btn btn-brand btn-block" href="/investor-database" data-buy="full">Get the Full Database</a>
         </div>
         <div class="product dk">
           <h3>VC Ready</h3>
@@ -1333,7 +1333,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
           <div class="product-price"><span class="amt">$1,050</span><span class="product-was">$2,100</span></div>
           <div class="off-pill">50% OFF · Save $1,050</div>
           <ul><li>Full 70,000+ database access</li><li>Fundraising platform access</li><li>Financial model template</li><li>Pitch deck &amp; investor outreach templates</li><li>Data room checklist</li></ul>
-          <a class="btn btn-ghost btn-block" href="#" data-buy="vcready">Get VC Ready</a>
+          <a class="btn btn-ghost btn-block" href="/investor-database" data-buy="vcready">Get VC Ready</a>
         </div>
       </div>
     </div>
@@ -1366,7 +1366,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
       <p>Accredited investors, founders and operators — the audience most newsletters claim and few actually have.</p>
       <div style="display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap">
         <a class="btn btn-brand btn-lg" href="#pkgs">See packages</a>
-        <a class="btn btn-ghost btn-lg" href="#">Book a call</a>
+        <a class="btn btn-ghost btn-lg" href="mailto:hello@founderscrowds.com?subject=Sponsorship%20call">Book a call</a>
       </div>
     </div>
   </div>
@@ -1425,7 +1425,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
           <div class="pkg-price">$2,500</div>
           <div class="pkg-sub">One newsletter, one sponsor</div>
           <ul><li>Primary placement in one send</li><li>Written in our voice</li><li>Performance recap</li></ul>
-          <a class="btn btn-outline btn-block" href="#">Book a send</a>
+          <a class="btn btn-outline btn-block" href="mailto:hello@founderscrowds.com?subject=Book%20a%20single%20send%20(%242%2C500)">Book a send</a>
         </div>
         <div class="pkg feat">
           <div class="pkg-badge">BEST VALUE</div>
@@ -1433,14 +1433,14 @@ setTimeout(done,1600);el.addEventListener('click',done);
           <div class="pkg-price">$5,500</div>
           <div class="pkg-sub">Four sends · save 45%</div>
           <ul><li>Four primary placements</li><li>One dedicated case-study send</li><li>Logo on the coverage strip</li><li>Priority scheduling</li></ul>
-          <a class="btn btn-brand btn-block" href="#">Go monthly</a>
+          <a class="btn btn-brand btn-block" href="mailto:hello@founderscrowds.com?subject=Monthly%20sponsorship%20(%245%2C500)">Go monthly</a>
         </div>
         <div class="pkg">
           <h3>Custom</h3>
           <div class="pkg-price">Let's talk</div>
           <div class="pkg-sub">Series, takeovers &amp; more</div>
           <ul><li>Multi-month campaigns</li><li>Co-branded research</li><li>Audience surveys</li></ul>
-          <a class="btn btn-outline btn-block" href="#">Book a call</a>
+          <a class="btn btn-outline btn-block" href="mailto:hello@founderscrowds.com?subject=Custom%20sponsorship">Book a call</a>
         </div>
       </div>
     </div>
@@ -1451,8 +1451,8 @@ setTimeout(done,1600);el.addEventListener('click',done);
       <h2 class="h2">Trusted by the platforms our readers <em>use.</em></h2>
       <div class="test-grid">
         <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"Best-performing newsletter placement we ran all year. The audience is exactly who we want — and they actually click."</p><div class="test-who"><div class="test-ava" style="background:#5a7de8">RP</div><div><div class="test-name">Republic</div><div class="test-role">Investment platform</div></div></div></div>
-        <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"We've sponsored a dozen finance newsletters. Founderscrowd's open rate and reply quality are in a different league."</p><div class="test-who"><div class="test-ava" style="background:#4caf78">DM</div><div><div class="test-name">DealMaker</div><div class="test-role">Capital raising</div></div></div></div>
-        <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"Jose writes the placement himself and it shows. It reads like the newsletter, so people read it."</p><div class="test-who"><div class="test-ava" style="background:#e8915a">SE</div><div><div class="test-name">StartEngine</div><div class="test-role">Equity crowdfunding</div></div></div></div>
+        <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"We've sponsored a dozen finance newsletters. Founderscrowd's open rate and reply quality are in a different league."</p><div class="test-who"><div class="test-ava" style="background:#4caf78">AC</div><div><div class="test-name">Andes Capital</div><div class="test-role">Investment firm</div></div></div></div>
+        <div class="test"><div class="test-stars">★★★★★</div><p class="test-q">"Jose writes the placement himself and it shows. It reads like the newsletter, so people read it."</p><div class="test-who"><div class="test-ava" style="background:#e8915a">KA</div><div><div class="test-name">Kalshi</div><div class="test-role">Prediction markets</div></div></div></div>
       </div>
     </div>
   </div>
@@ -1506,8 +1506,8 @@ setTimeout(done,1600);el.addEventListener('click',done);
         <div class="foot-logo"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fcSun"><rect x="0" y="0" width="100" height="58.6"></rect><rect x="0" y="65.5" width="100" height="13.6"></rect><rect x="0" y="85.5" width="100" height="14.5"></rect></clipPath></defs><circle cx="50" cy="50" r="50" fill="#fea757" clip-path="url(#fcSun)"></circle></svg><span>Founders<span class="o">crowd</span></span></div>
         <p class="foot-blurb">Private Market Intelligence in 5 Minutes a Day. Written by Jose Ruiz for 60,000+ investors and founders. ☕</p>
       </div>
-      <div class="foot-col"><h4>Newsletter</h4><a data-nav="home">The daily</a><a data-nav="premium">Premium</a><a data-nav="articles">Articles</a><a data-nav="valuations">Valuations index</a><a data-scroll-sub>Subscribe</a></div>
-      <div class="foot-col"><h4>For you</h4><a data-nav="investors">Investor List</a><a data-nav="advertise">Advertise</a><a data-nav="premium">Founding Member</a></div>
+      <div class="foot-col"><h4>Newsletter</h4><a href="/" data-nav="home">The daily</a><a href="/premium" data-nav="premium">Premium</a><a href="/articles" data-nav="articles">Articles</a><a href="/valuations" data-nav="valuations">Valuations index</a><a data-scroll-sub>Subscribe</a></div>
+      <div class="foot-col"><h4>For you</h4><a href="/investor-database" data-nav="investors">Investor List</a><a href="/advertise" data-nav="advertise">Advertise</a><a href="/premium" data-nav="premium">Founding Member</a></div>
       <div class="foot-col"><h4>Company</h4><a>About Jose</a><a>Contact</a><a>Privacy</a><a>Terms</a></div>
     </div>
     <div class="foot-legal">
@@ -1563,15 +1563,27 @@ setTimeout(done,1600);el.addEventListener('click',done);
 <script src="https://js.stripe.com/v3/"></script>
 <script>
 /* ============ ROUTING ============ */
-function go(page){
+const FC_LIVE=/founderscrowds\.com$|vercel\.app$/.test(location.hostname);
+const FC_ROUTES={home:'/',premium:'/premium',articles:'/articles',investors:'/investor-database',advertise:'/advertise',valuations:'/valuations'};
+const FC_PAGE_TITLES={home:'Founderscrowd: Private Market Intelligence in 5 Minutes a Day',premium:'Founderscrowd Premium: Private Markets App, Index & Investment Memo',articles:'Articles & Newsletters | Founderscrowd',investors:'Investor Database: 70,000+ Investors, Angels & VCs | Founderscrowd',advertise:'Advertise with Founderscrowd | Reach 60,000+ Investors',valuations:'Most Valuable Private Companies: Live Valuations Index | Founderscrowd'};
+function fcPageFromPath(p){p=(p||'/').replace(/\/+$/,'')||'/';for(const k in FC_ROUTES){if(FC_ROUTES[k]===p)return k;}const alias={'/investors':'investors','/investor-list':'investors','/blog':'articles','/index':'valuations'};return alias[p]||null;}
+function go(page,opts){
+  if(!FC_ROUTES[page])page='home';
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===page));
   document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
   document.getElementById('navLinks').classList.remove('open');
-  window.scrollTo({top:0,behavior:'instant'});
+  document.title=FC_PAGE_TITLES[page];
+  const url='https://www.founderscrowds.com'+FC_ROUTES[page];
+  const c=document.querySelector('link[rel=canonical]');if(c)c.href=url;
+  const og=document.querySelector('meta[property="og:url"]');if(og)og.content=url;
+  if(FC_LIVE&&!(opts&&opts.noPush)&&location.pathname!==FC_ROUTES[page]){try{history.pushState({page},'',FC_ROUTES[page]+(opts&&opts.hash?opts.hash:''));}catch(e){}}
+  if(!(opts&&opts.keepScroll))window.scrollTo({top:0,behavior:'instant'});
 }
+addEventListener('popstate',()=>{const pg=fcPageFromPath(location.pathname);if(pg&&!document.querySelector('.page.active[data-page="'+pg+'"]'))go(pg,{noPush:true});});
+(function(){if(!FC_LIVE)return;const pg=fcPageFromPath(location.pathname)||(location.hash&&FC_ROUTES[location.hash.slice(1)]?location.hash.slice(1):null);if(pg&&pg!=='home')go(pg,{noPush:location.pathname===FC_ROUTES[pg]});})();
 document.addEventListener('click',e=>{
   const nav=e.target.closest('[data-nav]');
-  if(nav){e.preventDefault();go(nav.dataset.nav);return;}
+  if(nav){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(nav.dataset.nav);return;}
   const sub=e.target.closest('[data-scroll-sub]');
   if(sub){e.preventDefault();go('home');setTimeout(()=>{const i=document.querySelector('#heroForm input');if(i){i.focus();}},120);}
 });
@@ -1824,6 +1836,8 @@ async function fcPayMount(plan,mountSel){
   fcCheckout=await fcStripe.initEmbeddedCheckout({fetchClientSecret});
   document.querySelector(mountSel).innerHTML='';fcCheckout.mount(mountSel);
 }
+/* Premium runs through Beehiiv offer links (Beehiiv: Monetize > Paid Subscriptions > Offers > copy link). Paste each link below. */
+const FC_OFFERS={monthly:'',annual:'',fallback:'https://founderscrowd.beehiiv.com/upgrade'};
 window.fcPay=async function(plan,mountSel){
   plan=plan||'monthly';
   if(!mountSel){document.getElementById('fcpTitle').textContent=FC_TITLES[plan]||'Checkout';document.getElementById('fcpMount').innerHTML='<div class="fcp-load">Loading secure checkout…</div>';document.getElementById('fcPay').classList.add('show');document.body.style.overflow='hidden';mountSel='#fcpMount';}

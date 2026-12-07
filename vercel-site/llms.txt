@@ -6,10 +6,10 @@ Founderscrowds is a media and research company. It does not offer investment adv
 
 ## Main pages
 - [Home](https://www.founderscrowds.com/): the free daily newsletter and sign-up
-- [Private Markets Index](https://www.founderscrowds.com/#valuations): the most valuable private companies with current valuations
-- [Premium](https://www.founderscrowds.com/#premium): the Founderscrowds app, Friday Investment Memo and members community ($100/month or $1,000/year)
-- [Articles](https://www.founderscrowds.com/#articles): newsletters, news and guides
-- [Investor Database](https://www.founderscrowds.com/#investors): lists of verified early-stage investors for founders
+- [Private Markets Index](https://www.founderscrowds.com/valuations): the most valuable private companies with current valuations
+- [Premium](https://www.founderscrowds.com/premium): the Founderscrowds app, Friday Investment Memo and members community ($100/month or $1,000/year)
+- [Articles](https://www.founderscrowds.com/articles): newsletters, news and guides
+- [Investor Database](https://www.founderscrowds.com/investor-database): lists of verified early-stage investors for founders
 - [Advertise](https://www.founderscrowds.com/media-kit): media kit and sponsorships
 - [Newsletter archive](https://founderscrowd.beehiiv.com/): every past issue
 

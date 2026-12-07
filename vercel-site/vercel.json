@@ -2,10 +2,46 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/Join", "destination": "/join", "permanent": true },
-    { "source": "/mediakit", "destination": "/media-kit", "permanent": true }
+    {
+      "source": "/Join",
+      "destination": "/join",
+      "permanent": true
+    },
+    {
+      "source": "/mediakit",
+      "destination": "/media-kit",
+      "permanent": true
+    },
+    {
+      "source": "/investors",
+      "destination": "/investor-database",
+      "permanent": true
+    },
+    {
+      "source": "/investor-list",
+      "destination": "/investor-database",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/valuations",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] }
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
   ]
 }
