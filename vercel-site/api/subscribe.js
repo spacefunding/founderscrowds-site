@@ -1,5 +1,8 @@
-// POST /api/subscribe  { "email": "you@work.com", "source": "website" }
+// POST /api/subscribe  { "email", "source", "profile", "attribution", "token", "page" }
 // Adds the email to Beehiiv. The API key stays on the server (Vercel env vars).
+// track.js (loaded on every page) adds attribution + token automatically.
+import { checkToken, emailSpamReason, attributionToUtm } from './_guard.js';
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -10,8 +13,25 @@ export default async function handler(req, res) {
   const email = String(body.email || '').trim().toLowerCase();
   const source = String(body.source || 'website').slice(0, 40);
   const profile = body.profile && typeof body.profile === 'object' ? body.profile : {};
-  const custom_fields = Object.entries(profile).filter(([, v]) => v != null && v !== '').map(([name, value]) => ({ name, value: String(value).slice(0, 500) }));
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
+
+  // Bot filter. Blocked requests get a normal-looking reply so bots don't learn anything.
+  const blocked = checkToken(body.token) || emailSpamReason(email) || (body.company_website ? 'honeypot' : '');
+  if (blocked) {
+    console.warn('subscribe blocked', JSON.stringify({ reason: blocked, domain: email.split('@')[1], form: source }));
+    return res.status(200).json({ ok: true, status: 'subscribed' });
+  }
+
+  const utm = attributionToUtm(body.attribution && typeof body.attribution === 'object' ? body.attribution : {}, source);
+  const tracking = {
+    signup_form: source,
+    signup_page: String(body.page || '').slice(0, 200),
+    first_landing_page: utm.first_landing_page,
+    first_referrer: utm.first_referrer,
+  };
+  const custom_fields = Object.entries({ ...profile, ...tracking })
+    .filter(([, v]) => v != null && v !== '')
+    .map(([name, value]) => ({ name, value: String(value).slice(0, 500) }));
 
   const PUB = (process.env.BEEHIIV_PUBLICATION_ID || '').trim();
   const KEY = (process.env.BEEHIIV_API_KEY || '').trim();
@@ -26,10 +46,13 @@ export default async function handler(req, res) {
         email,
         reactivate_existing: true,
         send_welcome_email: true,
-        utm_source: source,
-        utm_medium: 'website',
-        referring_site: 'founderscrowds.com',
-        ...(custom_fields.length ? { custom_fields } : {}),
+        utm_source: utm.utm_source,
+        utm_medium: utm.utm_medium,
+        ...(utm.utm_campaign ? { utm_campaign: utm.utm_campaign } : {}),
+        utm_content: utm.utm_content,
+        ...(utm.utm_term ? { utm_term: utm.utm_term } : {}),
+        referring_site: utm.referring_site,
+        custom_fields,
       }),
     });
     const data = await r.json().catch(() => ({}));
@@ -37,6 +60,7 @@ export default async function handler(req, res) {
       console.error('Beehiiv error', r.status, JSON.stringify(data));
       return res.status(r.status).json({ error: data?.errors?.[0]?.message || 'Subscription failed.' });
     }
+    console.log('subscribe ok', JSON.stringify({ source: utm.utm_source, medium: utm.utm_medium, campaign: utm.utm_campaign, form: source, page: tracking.signup_page }));
     return res.status(200).json({ ok: true, status: data?.data?.status || 'subscribed' });
   } catch (e) {
     console.error('Beehiiv unreachable', e);
