@@ -25,9 +25,17 @@ export default async function handler(req, res) {
   p.append('metadata[plan]', plan);
   p.append('metadata[source]', 'founderscrowds.com');
   p.append('custom_text[submit][message]', TERMS);
+  p.append('adaptive_pricing[enabled]', 'false');
+  const SUB = { monthly: { amount: 10000, interval: 'month', label: 'Monthly' }, annual: { amount: 100000, interval: 'year', label: 'Annual' } };
   if (PRICES[plan]) {
+    const s = SUB[plan];
     p.append('mode', 'subscription');
-    p.append('line_items[0][price]', PRICES[plan]);
+    // Clean customer-facing name. Beehiiv access is granted by the webhook (premium tier), not by the price ID.
+    p.append('line_items[0][price_data][currency]', 'usd');
+    p.append('line_items[0][price_data][unit_amount]', String(s.amount));
+    p.append('line_items[0][price_data][recurring][interval]', s.interval);
+    p.append('line_items[0][price_data][product_data][name]', 'Founderscrowds Premium · ' + s.label);
+    p.append('line_items[0][price_data][product_data][description]', 'The Founderscrowds app, the Friday Investment Memo and the members community. Founding rate, kept while you stay subscribed.');
     p.append('line_items[0][quantity]', '1');
     p.append('subscription_data[metadata][plan]', plan);
     p.append('subscription_data[metadata][tier_id]', 'a8aa1c35-7b5b-458a-933a-85620bba2ab3');
@@ -48,7 +56,17 @@ export default async function handler(req, res) {
       headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/x-www-form-urlencoded', 'Stripe-Version': '2025-03-31.basil' },
       body: p.toString(),
     });
-    const d = await r.json();
+    let d = await r.json();
+    if (!r.ok && PRICES[plan]) {
+      const q = new URLSearchParams(p.toString());
+      for (const k of [...q.keys()]) if (k.startsWith('line_items[0][price_data]')) q.delete(k);
+      q.append('line_items[0][price]', PRICES[plan]);
+      const r2 = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/x-www-form-urlencoded', 'Stripe-Version': '2025-03-31.basil' }, body: q.toString() });
+      const d2 = await r2.json();
+      if (r2.ok) return res.status(200).json({ clientSecret: d2.client_secret });
+      console.error('Stripe inline price failed', JSON.stringify(d));
+      d = d2;
+    }
     if (!r.ok) { console.error('Stripe error', JSON.stringify(d)); return res.status(400).json({ error: d?.error?.message || 'Checkout failed' }); }
     return res.status(200).json({ clientSecret: d.client_secret });
   } catch (e) { return res.status(502).json({ error: 'Could not reach Stripe' }); }
