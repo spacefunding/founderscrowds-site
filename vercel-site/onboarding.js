@@ -134,7 +134,8 @@ function wirePlan(){
  main.querySelectorAll('.pl-plan').forEach(b=>b.onclick=()=>{plan=b.dataset.p;main.querySelectorAll('.pl-plan').forEach(x=>x.classList.toggle('on',x===b));});
  document.getElementById('plBuy').onclick=()=>{P.chosen_plan=plan;save();send(Object.assign({email:P.email},profileFields(),{intent:'checkout_'+plan}));
   const box=document.getElementById('plBuy').closest('.pl-grid')||document.getElementById('plBuy').parentElement;
-  if(window.fcPay){box.innerHTML='<div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div><p class="ob-terms">14-day money-back guarantee. After 14 days, payments are non-refundable. Cancel anytime.</p>';window.fcPay(plan,'#obPay');}};
+  const pr=plan==='annual'?['$1,000','per year','Billed yearly · 2 months free']:['$100','per month','Billed monthly · founding rate'];
+  if(window.fcPay){box.className='ob-co';box.innerHTML='<div class="ob-co-sum"><div class="ob-co-l"><span class="ob-co-ic">✓</span><div><b>Founderscrowds Premium</b><small>'+pr[2]+'</small></div></div><div class="ob-co-r"><b>'+pr[0]+'</b><small>'+pr[1]+'</small></div></div><div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div>';const pl=main.querySelector('.pl-prof');if(pl)pl.style.display='none';window.fcPay(plan,'#obPay');}};
  document.getElementById('plFree').onclick=close;
  let T=(window.fcDeadline?window.fcDeadline():Date.now()+7*864e5);
  const cd=document.getElementById('plCd');clearInterval(cdT);

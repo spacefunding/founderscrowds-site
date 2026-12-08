@@ -111,3 +111,15 @@
 @keyframes obUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 .ob-card .ob-top{border-radius:24px 24px 0 0}
 @media(max-width:600px){.ob{padding:0;align-items:flex-end}.ob-card{max-height:94vh;border-radius:20px 20px 0 0}.ob-card .ob-top{border-radius:20px 20px 0 0}}
+
+.ob-co{max-width:520px;margin:28px auto 0;display:flex;flex-direction:column;gap:12px}
+.ob-co-sum{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#0f0e09;color:#fff;border-radius:18px;padding:18px 20px}
+.ob-co-l{display:flex;align-items:center;gap:12px}
+.ob-co-ic{width:30px;height:30px;border-radius:50%;background:#fea757;color:#0f0e09;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.ob-co-sum b{display:block;font-size:15.5px;font-weight:700}
+.ob-co-sum small{display:block;font-size:12.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.ob-co-r{text-align:right}
+.ob-co-r b{font-family:'Source Serif 4',serif;font-size:26px;letter-spacing:-.5px;line-height:1}
+.ob-pay{background:#fff;border:1px solid #ececf0;border-radius:18px;padding:8px 4px;min-height:420px}
+.ob-pay .fcp-load{padding:60px 20px;text-align:center;color:#6e6e73;font-size:14px}
+@media(max-width:600px){.ob-co{margin-top:20px}.ob-pay{border:none;padding:0}.ob-co-r b{font-size:22px}}
