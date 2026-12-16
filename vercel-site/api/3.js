@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   const email = String(b.email || '').trim().toLowerCase();
   const p = new URLSearchParams();
   p.append('ui_mode', 'embedded');
-  p.append('return_url', 'https://www.founderscrowds.com/?paid=' + encodeURIComponent(plan) + '&session={CHECKOUT_SESSION_ID}');
+  p.append('return_url', 'https://www.founderscrowds.com/thank-you?plan=' + encodeURIComponent(plan) + '&session={CHECKOUT_SESSION_ID}');
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) p.append('customer_email', email);
   p.append('metadata[plan]', plan);
   p.append('metadata[source]', 'founderscrowds.com');
