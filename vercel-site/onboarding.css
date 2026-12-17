@@ -100,8 +100,6 @@
 .ob-x{width:auto!important;padding:0 14px 0 12px;gap:6px;border:1.5px solid #d9d9de!important;background:#fff!important;color:#0f0e09!important;font-size:13.5px!important;font-weight:600;border-radius:100px!important}
 .ob-x::after{content:'Close'}
 .ob-x:hover{background:#0f0e09!important;color:#fff!important;border-color:#0f0e09!important}
-.ob-leave{display:block;margin:26px auto 8px;background:none;border:none;font:inherit;font-size:14px;font-weight:600;color:#6e6e73;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.ob-leave:hover{color:#0f0e09}
 
 /* modal card: site stays visible behind, click outside to close */
 .ob{background:rgba(15,14,9,.6)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden!important;align-items:center;justify-content:center;padding:4vh 16px}
@@ -123,3 +121,9 @@
 .ob-pay{background:#fff;border:1px solid #ececf0;border-radius:18px;padding:8px 4px;min-height:420px}
 .ob-pay .fcp-load{padding:60px 20px;text-align:center;color:#6e6e73;font-size:14px}
 @media(max-width:600px){.ob-co{margin-top:20px}.ob-pay{border:none;padding:0}.ob-co-r b{font-size:22px}}
+.pl-free{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:22px auto 4px;background:#fff;color:#0f0e09;border:1.5px solid #0f0e09;border-radius:16px;padding:16px 18px;font:600 15.5px 'IBM Plex Sans',sans-serif;cursor:pointer;transition:background .15s,color .15s,transform .12s}
+.pl-free span{transition:transform .15s}
+.pl-free:hover{background:#0f0e09;color:#fff}
+.pl-free:hover span{transform:translateX(3px)}
+.pl-free:active{transform:scale(.99)}
+.pl-free:focus-visible{outline:3px solid #fea757;outline-offset:2px}
