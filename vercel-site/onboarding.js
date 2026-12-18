@@ -38,7 +38,7 @@ el.innerHTML='<div class="ob-top"><div class="ob-row"><button class="ob-back" ar
 document.body.appendChild(el);
 {const card=document.createElement('div');card.className='ob-card';while(el.firstChild)card.appendChild(el.firstChild);el.appendChild(card);}
 el.addEventListener('mousedown',e=>{if(e.target===el)close();});
-el.querySelector('.ob-main').insertAdjacentHTML('afterend','<button class="ob-leave" type="button">Not now, take me back to the site</button>');const main=el.querySelector('.ob-main'),bar=el.querySelector('.ob-bar i'),back=el.querySelector('.ob-back');
+const main=el.querySelector('.ob-main'),bar=el.querySelector('.ob-bar i'),back=el.querySelector('.ob-back');
 back.onclick=()=>{let j=idx-1;while(j>0&&(STEPS[j].type==='match'||skip(STEPS[j])))j--;if(j>=0)render(j);};
 el.querySelector('.ob-x').onclick=()=>close();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('show'))close();});
@@ -48,7 +48,6 @@ function open(from){origin=from;el.classList.add('show');document.body.style.ove
  render(j);}
 function close(fromPop){if(!el.classList.contains('show'))return;el.classList.remove('show');document.body.style.overflow='';clearInterval(cdT);if(fromPop!==true){try{if(history.state&&history.state.fcOb)history.back();}catch(e){}}}
 addEventListener('popstate',()=>{if(el.classList.contains('show'))close(true);});
-el.addEventListener('click',e=>{if(e.target.closest('.ob-leave'))close();});
 function next(){let j=idx+1;while(j<STEPS.length&&skip(STEPS[j]))j++;render(j);}
 function render(j){
  idx=j;const s=STEPS[j];const total=STEPS.length-1;
@@ -127,7 +126,7 @@ function planHTML(){
  <div class="pl-cd">Founding rate ends in <b id="plCd">--</b></div>
  <button class="ob-go brand" id="plBuy">Continue to secure checkout</button>
  <div class="pl-trust"><span>✓ Cancel anytime</span><span>✓ 14-day money-back</span><span>🔒 Secure checkout</span></div></div></div>
- <button class="ob-skip" id="plFree">Continue with the free newsletter</button></div>`;
+ <button class="pl-free" id="plFree" type="button">Continue with the free newsletter<span aria-hidden="true">→</span></button></div>`;
 }
 let cdT=null;
 function wirePlan(){
