@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank you · Founderscrowds</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0f0e09;--k2:#424245;--k3:#6e6e73;--line:#e9e9ec;--brand:#fea757;--bdk:#d4803a;--blt:#fff4e8;--grn:#1c8c4e}
+body{font-family:'IBM Plex Sans',sans-serif;background:#f7f6f3;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px;margin-bottom:36px}
+.logo img{width:30px;height:30px}
+.card{background:#fff;border-radius:26px;box-shadow:0 24px 60px rgba(15,14,9,.08);max-width:560px;width:100%;padding:44px 40px;text-align:center}
+.ic{width:64px;height:64px;border-radius:50%;background:var(--grn);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--bdk);margin-bottom:10px}
+h1{font-family:'Source Serif 4',serif;font-size:36px;line-height:1.15;margin-bottom:12px}
+h1 em{color:var(--brand)}
+.lead{color:var(--k3);font-size:16px;margin-bottom:26px}
+[hidden]{display:none!important}
+.plan{display:inline-block;background:var(--blt);color:#a85e1e;font-weight:600;font-size:14px;border-radius:100px;padding:6px 16px;margin-bottom:28px}
+.steps{text-align:left;border-top:1px solid var(--line);padding-top:22px;margin-bottom:30px}
+.step{display:flex;gap:14px;margin-bottom:16px}
+.n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--blt);color:var(--bdk);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:15px}
+.step span{color:var(--k3);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;border-radius:100px;text-decoration:none;padding:14px 28px;background:var(--brand);color:var(--ink)}
+.foot{color:var(--k3);font-size:12.5px;margin-top:26px;max-width:560px;text-align:center}
+@media(max-width:520px){.card{padding:34px 22px}h1{font-size:29px}}
+</style>
+<script src="/track.js"></script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1477033617423363');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1477033617423363&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<a class="logo" href="/"><img src="logo.svg" alt="">Founderscrowds</a>
+<main class="card">
+  <div class="ic">✓</div>
+  <div class="lbl">Payment confirmed</div>
+  <h1>Welcome to <em>Founderscrowds</em></h1>
+  <p class="lead">Thank you for joining. Your receipt is on its way to your inbox.</p>
+  <div class="plan" id="plan" hidden></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>Check your inbox</b><span>Your Stripe receipt and a welcome email from us. If you don't see them, look in promotions or spam.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>You're first in line</b><span>The Founderscrowds app opens in the coming days. As a member, you'll get access before anyone else.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>Questions? Just reply</b><span>Reply to any of our emails and Jose or the team will answer you personally.</span></div></div>
+  </div>
+  <a class="btn" href="/">Back to Founderscrowds →</a>
+</main>
+<p class="foot">14-day money-back guarantee. Founderscrowds is a media company, not a broker-dealer or investment adviser.</p>
+<script>
+/* Conversion tracking: fires once per paid Stripe session (refreshing the page does not double count). */
+(function(){
+  var q=new URLSearchParams(location.search), sid=q.get('session')||'', planQ=q.get('plan')||'';
+  if(!sid) return;
+  history.replaceState(null,'',location.pathname);
+  fetch('/api/order?session='+encodeURIComponent(sid),{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(o){
+      if(!o||!o.paid) return;
+      var el=document.getElementById('plan'); el.textContent=o.label; el.hidden=false;
+      var key='fc_conv_'+o.id;
+      try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,'1'); }catch(e){}
+      var isSub=o.mode==='subscription';
+      if(window.fbq){
+        fbq('track','Purchase',{value:o.value,currency:o.currency,content_name:o.label,content_ids:[o.plan||planQ],content_type:'product'},{eventID:o.id});
+        if(isSub) fbq('track','Subscribe',{value:o.value,currency:o.currency,predicted_ltv:o.plan==='monthly'?o.value*12:o.value},{eventID:o.id+'-sub'});
+      }
+      if(window.va) va('event',{name:'Purchase',data:{plan:o.plan,value:o.value}});
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

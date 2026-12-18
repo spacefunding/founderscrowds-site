@@ -1,0 +1,35 @@
+// GET /api/order?session=cs_... -> confirms a Stripe Checkout payment for the thank-you page.
+// Returns only what conversion tracking needs (no customer details), and only for paid sessions.
+const LABELS = {
+  monthly: 'Founderscrowds Premium · Monthly',
+  annual: 'Founderscrowds Premium · Annual',
+  starter: 'Founderscrowds Starter List',
+  full: 'Founderscrowds Full Database',
+  vcready: 'Founderscrowds VC Ready',
+};
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Use GET' });
+  const KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
+  if (!KEY) return res.status(500).json({ error: 'Missing STRIPE_SECRET_KEY' });
+  const id = String((req.query && req.query.session) || '');
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return res.status(400).json({ error: 'Bad session' });
+  try {
+    const r = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(id), {
+      headers: { Authorization: 'Bearer ' + KEY, 'Stripe-Version': '2025-03-31.basil' },
+    });
+    const d = await r.json();
+    if (!r.ok) return res.status(404).json({ error: 'Not found' });
+    const paid = d.status === 'complete' && (d.payment_status === 'paid' || d.payment_status === 'no_payment_required');
+    const plan = (d.metadata && d.metadata.plan) || '';
+    return res.status(200).json({
+      paid,
+      id: d.id,
+      plan,
+      label: LABELS[plan] || 'Founderscrowds',
+      mode: d.mode,
+      value: (d.amount_total || 0) / 100,
+      currency: String(d.currency || 'usd').toUpperCase(),
+    });
+  } catch (e) { return res.status(502).json({ error: 'Could not reach Stripe' }); }
+}
