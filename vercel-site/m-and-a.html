@@ -283,10 +283,61 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:40px 0;font-si
   .deals{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .wrap,.wrap-sm,.nav-in{padding:0 22px}
-  .tl,.pool,.steps,.row,.mini{grid-template-columns:1fr}
-  .sec,.cta-sec{padding:72px 0}
+  html,body{overflow-x:hidden}
+  .wrap,.wrap-sm,.nav-in{padding:0 18px}
+  .tl,.pool,.steps,.row{grid-template-columns:1fr}
+  .sec,.cta-sec{padding:60px 0}
+  /* nav */
+  #nav{height:56px} main{padding-top:56px}
+  .logo{font-size:18px}
+  .logo small{font-size:9.5px;padding:3px 7px;margin-left:6px;letter-spacing:1.2px}
+  .nav-cta{padding:8px 14px!important;font-size:12.5px!important;white-space:nowrap}
+  .nav-cta .long{display:none}
+  /* hero */
+  .hero-in{padding:52px 20px 48px}
+  .pill{font-size:11px;padding:7px 12px;gap:7px;max-width:100%;text-align:left;line-height:1.35}
+  .hero h1{font-size:38px;letter-spacing:-.8px;margin-top:20px}
+  .hero-sub{font-size:16px;margin:18px auto 26px}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .hero-micro{font-size:12px;gap:6px 14px;margin-top:16px}
+  /* proof strip: 2x2 grid */
+  .strip{padding:18px 0}
+  .strip-in{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;text-align:center;font-size:12.5px}
+  .strip-in>*{display:flex;flex-direction:column;align-items:center;line-height:1.3}
+  .strip-in b{font-size:22px;margin:0 0 2px}
+  /* headings */
+  .h2{font-size:30px!important;letter-spacing:-.6px}
+  .sub{font-size:16px}
+  .glow{width:360px;height:360px;right:-120px;top:-120px}
+  /* nyse mini stats in a row */
+  .mini{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+  .mini .n{font-size:26px}
+  .mini .l{font-size:9.5px;letter-spacing:.8px}
+  .quote-card{padding:24px}
+  .quote-card .q{font-size:19px}
+  /* cards */
+  .pool-card,.chain-box,.panel,form.intake{padding:22px}
+  .proof{gap:10px}
+  /* fee chain: vertical flow */
+  .flow{flex-direction:column;align-items:stretch;gap:4px}
+  .flow .node{text-align:center}
+  .flow .arr{transform:rotate(90deg);align-self:center;line-height:1;padding:2px 0}
+  .save-hero .n{font-size:42px}
+  /* chart: table reads better than tiny svg on phones */
+  .chart-wrap{display:none}
+  .tbl-toggle,.hover-hint{display:none}
+  table.dt{display:table!important;font-size:12px}
+  table.dt th,table.dt td{padding:7px 4px}
+  /* form section */
+  .cta-grid>*{min-width:0}
+  .promise li{font-size:14px}
+  .intake h3{font-size:21px}
+  /* footer */
+  .foot{flex-direction:column;align-items:flex-start;gap:10px}
+  .foot a{margin:0 16px 0 0}
 }
+.cta-grid>*,.story>*,.nyse>*,.calc>*,.chain>*{min-width:0}
 </style>
 </head>
 <body>
@@ -303,7 +354,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:40px 0;font-si
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-    <a class="btn btn-dark" href="#valuation" style="padding:9px 18px;font-size:13.5px">Get a confidential valuation</a>
+    <a class="btn btn-dark nav-cta" href="#valuation" style="padding:9px 18px;font-size:13.5px">Get <span class="long">a confidential </span>valuation</a>
   </div>
 </header>
 
@@ -479,7 +530,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:40px 0;font-si
 
     <div class="panel" style="margin-top:28px">
       <h3>The bigger the deal, the more you keep</h3>
-      <p class="ph-sub">Total advisory fees by sale price, at <span id="lineMon">9</span> months to close. Hover to compare.</p>
+      <p class="ph-sub">Total advisory fees by sale price, at <span id="lineMon">9</span> months to close. <span class="hover-hint">Hover to compare.</span></p>
       <div class="chart-wrap" id="lineWrap">
         <svg id="lineSvg" viewBox="0 0 900 340" role="img" aria-label="Line chart: total fees by sale price, traditional bank vs Founderscrowd. The Founderscrowd line is lower at every sale price."></svg>
         <div class="tip" id="tip"></div>

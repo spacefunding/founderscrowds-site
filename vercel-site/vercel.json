@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/ma",
+      "destination": "/m&a",
+      "permanent": true
+    },
+    {
+      "source": "/ma.html",
+      "destination": "/m&a",
+      "permanent": true
+    },
+    {
       "source": "/Join",
       "destination": "/join",
       "permanent": true
@@ -77,6 +87,20 @@
           "value": "public, max-age=300"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/m&a",
+      "destination": "/m-and-a"
+    },
+    {
+      "source": "/m%26a",
+      "destination": "/m-and-a"
+    },
+    {
+      "source": "/M&A",
+      "destination": "/m-and-a"
     }
   ]
 }

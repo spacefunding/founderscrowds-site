@@ -47,7 +47,7 @@ export default async function handler(req, res) {
         utm_source: 'ma-valuation',
         utm_medium: 'website',
         utm_campaign: 'founderscrowd-ma',
-        referring_site: clip(b.page, 300) || 'founderscrowds.com/ma',
+        referring_site: clip(b.page, 300) || 'founderscrowds.com/m&a',
         custom_fields,
       }),
     });
