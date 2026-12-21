@@ -31,6 +31,41 @@
       "source": "/index",
       "destination": "/valuations",
       "permanent": false
+    },
+    {
+      "source": "/ig",
+      "destination": "/?utm_source=ig&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/tech",
+      "destination": "/?utm_source=ci&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "/?utm_source=tt&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "/?utm_source=yt&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/x",
+      "destination": "/?utm_source=x&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/li",
+      "destination": "/?utm_source=li&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/jose",
+      "destination": "/?utm_source=jose&utm_medium=social&utm_campaign=bio",
+      "permanent": false
     }
   ],
   "headers": [
