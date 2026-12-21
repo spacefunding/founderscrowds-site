@@ -695,7 +695,7 @@ function update(){
   $('tUp').style.width=(c.tu/max*100)+'%'; $('tSc').style.width=(c.ts/max*100)+'%';
   $('fUp').style.width=(c.fu/max*100)+'%'; $('fSc').style.width=(c.fs/max*100)+'%';
   $('tTot').textContent=money(c.t); $('fTot').textContent=money(c.f);
-  $('tUpTxt').textContent='Retainers '+money(c.tu)+' ('+m+' mo)'; $('tScTxt').textContent='Success fee '+money(c.ts)+' ('+pct(tradRate(v))+')';
+  $('tUpTxt').textContent='Retainers '+money(c.tu)+' ('+m+' mo)'; $('tScTxt').textContent='Success fee '+pct(FEES.trad.successPct)+' + finder fee '+pct(FEES.trad.intermediaryPct)+': '+money(c.ts);
   $('fUpTxt').textContent='Upfront '+money(c.fu)+' (one time)'; $('fScTxt').textContent='Success fee '+money(c.fs)+' ('+pct(FEES.fc.successPct)+')';
   drawLine(m, v);
 }
