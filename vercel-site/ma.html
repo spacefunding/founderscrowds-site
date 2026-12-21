@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founderscrowd M&amp;A | Sell your company to buyers already looking for it</title>
+<meta name="description" content="Founderscrowd M&A: built by a founder, for founders. Confidential sell-side process backed by a network of 60,000+ investors and active acquirers.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f7;--bg3:#fbfbfd;
+  --ink:#0f0e09;--ink2:#1d1d1f;--k2:#424245;--k3:#6e6e73;--k4:#6e6e73;
+  --line:#e9e9ec;--line2:#d9d9de;
+  --brand:#fea757;--bdk:#fea757;--bdkr:#d4803a;--blt:#fff4e8;--bxlt:#fffaf3;
+  --dark:#111014;--dark2:#1b1a20;
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:26px;
+  --sh:0 4px 24px rgba(15,14,9,.06);--sh-lg:0 24px 60px rgba(15,14,9,.12);
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink2);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.wrap-sm{max-width:760px;margin:0 auto;padding:0 40px}
+a{color:inherit}
+.lbl{font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--bdkr)}
+.h2{font-family:'Source Serif 4',serif;font-size:clamp(30px,3.6vw,48px);font-weight:700;letter-spacing:-0.8px;color:var(--ink);line-height:1.08;margin-top:12px}
+.h2 em{font-style:italic;color:var(--bdk)}
+.sub{font-size:17px;color:var(--k3);line-height:1.65;max-width:620px;margin-top:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:14.5px;cursor:pointer;border:none;border-radius:100px;text-decoration:none;white-space:nowrap;transition:transform .16s,background .16s;padding:13px 26px}
+.btn:active{transform:scale(.98)}
+.btn-brand{background:var(--brand);color:var(--ink)}
+.btn-brand:hover{background:#f39a47}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2a2820}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-lg{padding:16px 34px;font-size:16px}
+
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;height:62px;display:flex;align-items:center;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 40px;width:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Source Serif 4',serif;font-weight:700;font-size:21px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.logo .o{color:var(--bdk)}
+.logo small{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--bdkr);background:var(--blt);padding:4px 9px;border-radius:100px;margin-left:8px;vertical-align:3px}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--k2);text-decoration:none;padding:7px 14px;border-radius:100px}
+.nav-links a:hover{color:var(--ink);background:var(--bg2)}
+main{padding-top:62px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#1a1712;color:#fff}
+.hero-photo{position:absolute;inset:0;background:url('hero-skyline.jpg') center 62%/cover no-repeat}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,9,.8) 0%,rgba(12,11,9,.62) 45%,rgba(12,11,9,.9) 100%)}
+.hero-in{position:relative;z-index:1;padding:110px 0 96px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:9px;border-radius:100px;padding:8px 16px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.hero h1{font-family:'Source Serif 4',serif;font-size:clamp(40px,6vw,74px);font-weight:700;line-height:1.04;letter-spacing:-1.3px;max-width:940px;margin:26px auto 0;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--brand)}
+.hero-sub{font-size:clamp(17px,2vw,21px);color:rgba(255,255,255,.88);line-height:1.55;max-width:640px;margin:22px auto 34px;text-wrap:pretty}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-micro{font-size:13px;color:rgba(255,255,255,.78);margin-top:20px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+/* proof strip */
+.strip{background:var(--bg3);border-bottom:1px solid var(--line);padding:22px 0}
+.strip-in{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;font-size:14px;color:var(--k3);font-weight:500}
+.strip-in b{color:var(--ink);font-family:'Source Serif 4',serif;font-size:19px;margin-right:6px}
+
+.sec{padding:104px 0}
+.sec-gray{background:var(--bg2)}
+
+/* story */
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.story-side{position:sticky;top:110px}
+.sig{display:flex;align-items:center;gap:14px;margin-top:30px}
+.mono{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--brand);font-family:'Source Serif 4',serif;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.sig b{display:block;color:var(--ink);font-size:15.5px}
+.sig span{font-size:13px;color:var(--k3)}
+.letter p{font-family:'Source Serif 4',serif;font-size:20px;line-height:1.65;color:var(--k2);margin-bottom:22px}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.proof>div{background:var(--bg2);border-radius:var(--r-lg);padding:24px}
+.proof>div:first-child{background:var(--brand)}
+.pn{font-family:'Source Serif 4',serif;font-size:40px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-1px}
+.pl{font-size:13.5px;color:var(--k2);margin-top:8px;font-weight:500}
+.proof>div:first-child .pl{color:var(--ink)}
+.letter strong{color:var(--ink)}
+.pull{border-left:3px solid var(--brand);padding:6px 0 6px 22px;margin:30px 0;font-family:'Source Serif 4',serif;font-style:italic;font-size:26px;line-height:1.35;color:var(--ink)}
+
+/* timeline */
+.tl{list-style:none;margin-top:50px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tl li{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 20px;position:relative}
+.tl .yr{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--bdkr)}
+.tl h3{font-family:'Source Serif 4',serif;font-size:19px;font-weight:700;color:var(--ink);line-height:1.25;margin:8px 0 6px}
+.tl p{font-size:13.5px;color:var(--k3);line-height:1.55}
+.tl li.hl{background:var(--ink);border-color:var(--ink)}
+.tl li.hl h3{color:#fff}.tl li.hl p{color:rgba(255,255,255,.72)}.tl li.hl .yr{color:var(--brand)}
+
+/* nyse band */
+.dark{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.glow{position:absolute;width:620px;height:620px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(254,167,87,.16),transparent 65%);pointer-events:none}
+.dark .h2{color:#fff}.dark .h2 em{color:var(--brand)}
+.dark .sub{color:rgba(255,255,255,.7)}
+.dark .lbl{color:var(--brand)}
+.nyse{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;position:relative}
+.quote-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-xl);padding:40px}
+.quote-card .q{font-family:'Source Serif 4',serif;font-size:24px;line-height:1.45;font-style:italic}
+.quote-card .who{margin-top:22px;font-size:13.5px;color:rgba(255,255,255,.7)}
+.quote-card .who b{color:#fff}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.mini .n{font-family:'Source Serif 4',serif;font-size:34px;font-weight:700;color:var(--brand);line-height:1}
+.mini .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.62);margin-top:8px}
+
+/* buyer pool */
+.pool{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.pool-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--blt);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.pool-card h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.pool-card p{font-size:14.5px;color:var(--k3);line-height:1.6}
+.live{display:flex;align-items:center;gap:12px;margin-top:22px;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:20px 26px;font-size:15px}
+.live .dot{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.live b{color:var(--brand)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;counter-reset:s;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+.step-n{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.steps h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.steps .wk{font-size:11.5px;font-weight:700;color:var(--bdkr);letter-spacing:.6px;text-transform:uppercase;margin-bottom:10px}
+.steps p{font-size:14.5px;color:var(--k3);line-height:1.6}
+
+/* fit */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.fit-box{border-radius:var(--r-lg);padding:32px;border:1px solid var(--line);background:#fff}
+.fit-box h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px}
+.fit-box ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.fit-box li{display:flex;gap:12px;font-size:15px;color:var(--k2);line-height:1.5}
+.ck{min-width:22px;height:22px;border-radius:50%;background:var(--blt);color:var(--bdkr);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:1px}
+.fit-box.no .ck{background:var(--bg2);color:var(--k3)}
+
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-size:17px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--bdk);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq p{padding:0 0 22px;font-size:15.5px;color:var(--k3);line-height:1.65;max-width:680px}
+
+/* form */
+.cta-sec{background:var(--ink);color:#fff;padding:104px 0}
+.cta-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.cta-sec .h2{color:#fff}.cta-sec .h2 em{color:var(--brand)}
+.cta-sec .sub{color:rgba(255,255,255,.72)}
+.cta-sec .lbl{color:var(--brand)}
+.promise{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.promise li{display:flex;gap:12px;font-size:15px;color:rgba(255,255,255,.85)}
+.promise li::before{content:'→';color:var(--brand);font-weight:700}
+form.intake{background:#fff;color:var(--ink2);border-radius:var(--r-xl);padding:36px;box-shadow:var(--sh-lg)}
+.intake h3{font-family:'Source Serif 4',serif;font-size:24px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.intake .hint{font-size:13.5px;color:var(--k3);margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--k2)}
+.fld input,.fld select,.fld textarea{font-family:'IBM Plex Sans',sans-serif;font-size:15px;color:var(--ink2);border:1.5px solid var(--line2);border-radius:var(--r-md);padding:12px 14px;background:#fff;outline:none;width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--bdk);box-shadow:0 0 0 3px rgba(254,167,87,.25)}
+.intake .btn{width:100%;margin-top:6px}
+.fine{font-size:12px;color:var(--k3);margin-top:14px;line-height:1.55}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok h3{margin-bottom:8px}
+.ok p{font-size:15px;color:var(--k3)}
+
+/* photos */
+.photo{position:relative;border-radius:var(--r-xl);overflow:hidden;background:linear-gradient(160deg,#2a2620,#111014);aspect-ratio:4/5;box-shadow:var(--sh-lg)}
+.photo img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .ph-empty{position:absolute;inset:14px;border:1.5px dashed rgba(255,255,255,.32);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:rgba(255,255,255,.75);font-size:13.5px;padding:20px;gap:8px}
+.photo .ph-empty b{color:#fff;font-size:15px}
+.photo .badge-logo{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:100px;padding:8px 16px 8px 8px;box-shadow:var(--sh)}
+.photo .badge-logo img{width:30px;height:30px;border-radius:50%}
+.photo .badge-logo span{font-family:'Source Serif 4',serif;font-weight:700;font-size:15px;color:var(--ink)}
+.photo .badge-logo span i{font-style:normal;color:var(--bdk)}
+.story-side .photo{margin-top:30px;max-width:420px}
+.nyse-photo{aspect-ratio:4/3}
+.nyse-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:13.5px;color:rgba(255,255,255,.85)}
+.nyse-photo .cap b{color:#fff;display:block;font-size:16px}
+.nyse-quote{font-family:'Source Serif 4',serif;font-style:italic;font-size:22px;line-height:1.45;color:#fff;border-left:3px solid var(--brand);padding-left:20px;margin-top:30px}
+
+/* savings */
+.chain{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.chain-box{border-radius:var(--r-lg);padding:28px;border:1px solid var(--line);background:#fff}
+.chain-box.us{border-color:var(--brand);background:var(--bxlt)}
+.chain-box h3{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--k3);margin-bottom:18px}
+.chain-box.us h3{color:var(--bdkr)}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.node{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.node small{display:block;font-weight:500;font-size:11.5px;color:var(--k3)}
+.node.cut{text-decoration:line-through;text-decoration-color:#c23a28;color:var(--k3)}
+.chain-box.us .node{background:#fff}
+.chain-box.us .node.hl{background:var(--brand);color:var(--ink);border-color:var(--brand)}
+.chain-box.us .node.hl small{color:var(--ink);opacity:.75}
+.arr{color:var(--k3);font-weight:700}
+.chain-note{font-size:14px;color:var(--k2);margin-top:16px;line-height:1.55}
+
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:28px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:32px;box-shadow:var(--sh)}
+.panel h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--ink)}
+.panel .ph-sub{font-size:13.5px;color:var(--k3);margin:4px 0 22px}
+.sl-row{margin-bottom:22px}
+.sl-row label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--k2);margin-bottom:10px}
+.sl-row label output{font-family:'Source Serif 4',serif;font-size:20px;letter-spacing:0;text-transform:none;color:var(--ink)}
+input[type=range]{width:100%;accent-color:#fea757;height:28px}
+.save-hero{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:24px;margin-top:6px}
+.save-hero .l{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.save-hero .n{font-family:'Source Serif 4',serif;font-size:clamp(40px,5vw,56px);font-weight:700;color:var(--brand);line-height:1;margin-top:8px;letter-spacing:-1px}
+.save-hero .s{font-size:14px;color:rgba(255,255,255,.78);margin-top:10px}
+.bars{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.bar-lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.bar-lbl span{font-family:'Source Serif 4',serif;font-size:18px}
+.track{display:flex;height:34px;gap:2px}
+.seg{height:100%;border-radius:4px;min-width:3px;transition:width .35s ease;position:relative}
+.seg.up-t{background:repeating-linear-gradient(135deg,#8a8a90 0 6px,#a9a9ae 6px 9px)}
+.seg.sc-t{background:#8a8a90}
+.seg.up-f{background:repeating-linear-gradient(135deg,#fea757 0 6px,#ffd3a8 6px 9px)}
+.seg.sc-f{background:#fea757}
+.bar-sub{display:flex;gap:18px;font-size:12.5px;color:var(--k3);margin-top:7px;flex-wrap:wrap}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--k2);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.chart-wrap{margin-top:28px;position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
+.tip b{font-family:'Source Serif 4',serif}
+.tbl-toggle{background:none;border:none;color:var(--bdkr);font-weight:600;font-size:13px;cursor:pointer;margin-top:12px;font-family:inherit;text-decoration:underline}
+table.dt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+table.dt th,table.dt td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--k3)}
+
+.deals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.deal{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.deal-top{padding:22px 22px 16px;border-bottom:1px solid var(--line)}
+.deal-tag{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--bdkr);background:var(--blt);padding:4px 10px;border-radius:100px}
+.deal h3{font-family:'Source Serif 4',serif;font-size:21px;font-weight:700;color:var(--ink);margin:12px 0 2px}
+.deal .ev{font-size:13.5px;color:var(--k3)}
+.deal-rows{padding:14px 22px}
+.deal-rows div{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--k2)}
+.deal-rows div b{color:var(--ink)}
+.deal-save{display:flex;justify-content:space-between;align-items:baseline;background:var(--ink);color:#fff;padding:16px 22px}
+.deal-save span{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.deal-save b{font-family:'Source Serif 4',serif;font-size:26px;color:var(--brand)}
+
+.model{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.model-card{border-radius:var(--r-lg);padding:30px;border:1px solid var(--line);background:#fff}
+.model-card.dk{background:var(--ink);border-color:var(--ink);color:#fff}
+.model-card .k{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--bdkr)}
+.model-card.dk .k{color:var(--brand)}
+.model-card h3{font-family:'Source Serif 4',serif;font-size:26px;font-weight:700;margin:8px 0 14px;color:var(--ink)}
+.model-card.dk h3{color:#fff}
+.model-card ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.model-card li{display:flex;gap:10px;font-size:14.5px;color:var(--k2)}
+.model-card.dk li{color:rgba(255,255,255,.82)}
+.model-card li::before{content:'✓';color:var(--bdk);font-weight:700}
+.model-card.dk li::before{color:var(--brand)}
+.src{font-size:12px;color:var(--k3);margin-top:22px;line-height:1.6;max-width:900px}
+
+footer{background:var(--dark);color:rgba(255,255,255,.62);padding:40px 0;font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a{color:rgba(255,255,255,.85);text-decoration:none;margin-left:18px}
+.disc{margin-top:18px;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.5);max-width:900px}
+
+@media(max-width:980px){
+  .nav-links{display:none}
+  .story,.nyse,.cta-grid,.fit{grid-template-columns:1fr;gap:40px}
+  .story-side{position:static}
+  .tl{grid-template-columns:1fr 1fr}
+  .pool,.steps{grid-template-columns:1fr 1fr}
+  .chain,.calc,.model{grid-template-columns:1fr}
+  .deals{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap,.wrap-sm,.nav-in{padding:0 22px}
+  .tl,.pool,.steps,.row,.mini{grid-template-columns:1fr}
+  .sec,.cta-sec{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<header id="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">Founders<span class="o">crowd</span><small>M&amp;A</small></a>
+    <nav aria-label="M&amp;A sections">
+      <ul class="nav-links">
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#buyers">Buyer network</a></li>
+        <li><a href="#savings">Savings</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-dark" href="#valuation" style="padding:9px 18px;font-size:13.5px">Get a confidential valuation</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <span class="pill"><span class="dot"></span>Founderscrowd M&amp;A · Built by a founder, for founders</span>
+    <h1>You built it from nothing.<br>Sell it to someone who <em>already wants it.</em></h1>
+    <p class="hero-sub">A confidential, founder-led sale process, backed by a network of 60,000+ investors and acquirers who are looking for companies to buy, every single day.</p>
+    <div class="hero-cta">
+      <a class="btn btn-brand btn-lg" href="#valuation">Get a confidential valuation</a>
+      <a class="btn btn-ghost btn-lg" href="#story">Read the founder's story</a>
+    </div>
+    <div class="hero-micro"><span>✓ 100% confidential</span><span>✓ No obligation to sell</span><span>✓ Talk to a founder, not a junior banker</span></div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><b>$210M+</b>raised for founders</span>
+    <span><b>350+</b>campaigns run</span>
+    <span><b>60,000+</b>investors in our network</span>
+    <span><b>NYSE</b>featured founder</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="sec" id="story">
+  <div class="wrap story">
+    <div class="story-side">
+      <span class="lbl">The founder</span>
+      <h2 class="h2">He disrupted how private companies raise capital. <em>Now he's doing it to M&amp;A.</em></h2>
+      <figure class="photo">
+        <img class="ph" src="jose-founderscrowds.jpg" alt="Jose Ruiz, founder of Founderscrowd">
+        <figcaption class="badge-logo"><img src="logo.svg" alt=""><span>Founders<i>crowd</i></span></figcaption>
+      </figure>
+      <div class="sig"><div><b>Jose Ruiz</b><span>Founder, Founderscrowd M&amp;A</span></div></div>
+    </div>
+    <div>
+      <div class="letter">
+        <p>Jose Ruiz built Space Funding on a system and strategy that was completely new to the private markets. Instead of relying on banks and intermediaries, he went straight to investors, and it worked.</p>
+        <p>The result: <strong>well over $210M raised for founders and companies</strong>, while every one of them kept <strong>100% of their data.</strong> He scaled Space Funding, then <strong>exited it to a fund.</strong> It was his second exit as a founder.</p>
+        <p>Now he's bringing the same playbook to the M&amp;A market. Same direct access, same speed, same founder-first approach, built for the moment you sell.</p>
+      </div>
+      <div class="proof">
+        <div><div class="pn">$210M+</div><div class="pl">Raised for founders and companies</div></div>
+        <div><div class="pn">100%</div><div class="pl">Of their data kept by our clients</div></div>
+        <div><div class="pn">350+</div><div class="pl">Companies and founders served</div></div>
+        <div><div class="pn">2</div><div class="pl">Exits, including Space Funding to a fund</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NYSE -->
+<section class="sec dark">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap nyse">
+    <figure class="photo nyse-photo">
+      <img class="ph" src="jose-nyse.jpg" alt="Jose Ruiz being interviewed at the New York Stock Exchange" style="object-position:30% 50%">
+      <figcaption class="cap"><b>Live from the New York Stock Exchange</b>Jose Ruiz on how we're revolutionizing the way companies are sold</figcaption>
+    </figure>
+    <div>
+      <span class="lbl">On the floor of the NYSE</span>
+      <h2 class="h2">We're revolutionizing <em>how companies are sold.</em></h2>
+      <p class="sub">After scaling Space Funding and exiting it to a fund, using one of the most innovative systems and playbooks in private markets to raise more than $210M, with several of those companies going on to become unicorns, Jose saw the same problem across well over 350 companies and founders. Selling a company is slow, expensive and run by intermediaries who don't know founders. We're here to fix it.</p>
+      <p class="nyse-quote">“A buyer doesn't pay for what your company is. They pay for what it becomes in their hands. Our job is to tell that story to the right buyers.”</p>
+      <div class="mini">
+        <div><div class="n">2</div><div class="l">Founder exits</div></div>
+        <div><div class="n">$210M+</div><div class="l">Capital facilitated</div></div>
+        <div><div class="n">350+</div><div class="l">Campaigns</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUYERS -->
+<section class="sec sec-gray" id="buyers">
+  <div class="wrap">
+    <span class="lbl">The buyer network</span>
+    <h2 class="h2">Most advisors go looking for buyers. <em>Ours are already here.</em></h2>
+    <p class="sub">Founderscrowd reaches 60,000+ investors every morning. Inside that audience is a pool of acquirers who've told us exactly what they want to buy, so your company goes to people actively searching, not a cold list.</p>
+    <div class="pool">
+      <div class="pool-card">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f0e09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+        <h3>Strategic acquirers</h3>
+        <p>Operating companies buying to grow into a new market, product line or customer base. Often the buyers who pay the most.</p>
+      </div>
+      <div class="pool-card">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f0e09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></div>
+        <h3>Private equity &amp; family offices</h3>
+        <p>Funds and family offices with capital to deploy and mandates for founder-led, profitable businesses.</p>
+      </div>
+      <div class="pool-card">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f0e09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.6 2 5.4 5.4"/></svg></div>
+        <h3>Search funds &amp; operator-buyers</h3>
+        <p>Experienced operators and investor-backed searchers looking for one great company to buy and run.</p>
+      </div>
+    </div>
+    <div class="live"><span class="dot"></span><span>Buyers in our network are reviewing opportunities <b>24/7</b>. Your company is presented confidentially, only to qualified buyers you approve.</span></div>
+  </div>
+</section>
+
+<!-- SAVINGS -->
+<section class="sec" id="savings">
+  <div class="wrap">
+    <span class="lbl">Keep more of what you built</span>
+    <h2 class="h2">No banks. No layers of intermediaries. <em>More money in your pocket.</em></h2>
+    <p class="sub">A traditional sale runs through an investment bank, then brokers and finders, each taking their cut, plus months of retainers whether you sell or not. We go straight to buyers we already know, charge a low upfront fee for the work, and earn our money only when you close.</p>
+
+    <div class="chain">
+      <div class="chain-box">
+        <h3>The traditional way</h3>
+        <div class="flow">
+          <span class="node">You</span><span class="arr" aria-hidden="true">→</span>
+          <span class="node cut">Investment bank<small>monthly retainer + success fee</small></span><span class="arr" aria-hidden="true">→</span>
+          <span class="node cut">Brokers &amp; finders<small>extra cuts</small></span><span class="arr" aria-hidden="true">→</span>
+          <span class="node">Buyers</span>
+        </div>
+        <p class="chain-note">Retainers of $10K to $50K a month, paid whether or not you sell. Success fees around 6.5% of the sale. Then finder and broker fees on top.</p>
+      </div>
+      <div class="chain-box us">
+        <h3>The Founderscrowd way</h3>
+        <div class="flow">
+          <span class="node">You</span><span class="arr" aria-hidden="true">→</span>
+          <span class="node hl">Founderscrowd M&amp;A<small>one low upfront fee</small></span><span class="arr" aria-hidden="true">→</span>
+          <span class="node">60,000+ investors &amp; buyers</span>
+        </div>
+        <p class="chain-note">One team, one upfront fee for preparation, buyer exposure and diligence, and a smaller success fee when you close. We win when you win.</p>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div class="panel">
+        <h3>Savings calculator</h3>
+        <p class="ph-sub">Move the sliders to match your deal.</p>
+        <div class="sl-row">
+          <label for="dealSize">Expected sale price <output id="dealOut" for="dealSize">$10M</output></label>
+          <input type="range" id="dealSize" min="0" max="100" step="1" value="50">
+        </div>
+        <div class="sl-row">
+          <label for="months">Months to close <output id="monOut" for="months">9</output></label>
+          <input type="range" id="months" min="4" max="18" step="1" value="9">
+        </div>
+        <div class="save-hero" aria-live="polite">
+          <div class="l">You could keep</div>
+          <div class="n" id="saveN">$0</div>
+          <div class="s" id="saveS"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>What you pay, side by side</h3>
+        <p class="ph-sub" id="barsSub">Total advisory cost</p>
+        <div class="bars">
+          <div>
+            <div class="bar-lbl">Traditional investment bank <span id="tTot">$0</span></div>
+            <div class="track" aria-hidden="true"><div class="seg up-t" id="tUp"></div><div class="seg sc-t" id="tSc"></div></div>
+            <div class="bar-sub"><span id="tUpTxt"></span><span id="tScTxt"></span></div>
+          </div>
+          <div>
+            <div class="bar-lbl">Founderscrowd M&amp;A <span id="fTot">$0</span></div>
+            <div class="track" aria-hidden="true"><div class="seg up-f" id="fUp"></div><div class="seg sc-f" id="fSc"></div></div>
+            <div class="bar-sub"><span id="fUpTxt"></span><span id="fScTxt"></span></div>
+          </div>
+        </div>
+        <div class="key"><span><i style="background:repeating-linear-gradient(135deg,#6e6e73 0 4px,#b5b5ba 4px 6px)"></i>Upfront / retainers</span><span><i style="background:#6e6e73"></i>Success fee at closing</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:28px">
+      <h3>The bigger the deal, the more you keep</h3>
+      <p class="ph-sub">Total advisory fees by sale price, at <span id="lineMon">9</span> months to close. Hover to compare.</p>
+      <div class="chart-wrap" id="lineWrap">
+        <svg id="lineSvg" viewBox="0 0 900 340" role="img" aria-label="Line chart: total fees by sale price, traditional bank vs Founderscrowd. The Founderscrowd line is lower at every sale price."></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <button class="tbl-toggle" type="button" id="tblBtn" aria-expanded="false" aria-controls="tbl">Show as table</button>
+      <table class="dt" id="tbl" hidden><thead><tr><th scope="col">Sale price</th><th scope="col">Traditional bank</th><th scope="col">Founderscrowd</th><th scope="col">You keep</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <h3 class="h2" style="font-size:clamp(24px,2.6vw,32px);margin-top:70px">Example transactions</h3>
+    <p class="sub" style="margin-top:8px">Three sales, nine months to close each.</p>
+    <div class="deals" id="deals"></div>
+
+    <div class="model">
+      <div class="model-card">
+        <div class="k">Low upfront fee</div>
+        <h3>Everything to get you sale-ready</h3>
+        <ul>
+          <li>Valuation and buyer-ready financials</li>
+          <li>Teaser, deck and confidential information memo</li>
+          <li>Exposure to our 60,000+ investor and buyer network</li>
+          <li>Due diligence preparation and data room</li>
+        </ul>
+      </div>
+      <div class="model-card dk">
+        <div class="k">Success fee</div>
+        <h3>We make our money when you sell</h3>
+        <ul>
+          <li>A percentage of the sale, paid only at closing</li>
+          <li>No monthly retainers draining you for a year</li>
+          <li>Our incentive is the same as yours: the best price</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <span class="lbl">The approach</span>
+    <h2 class="h2">A process designed to <em>create competition</em> for your company.</h2>
+    <p class="sub">The best price rarely comes from one buyer. It comes from several qualified buyers seeing the same opportunity at the same time. Here's how we get there.</p>
+    <ol class="steps">
+      <li><div class="step-n">1</div><div class="wk">Weeks 1 to 2</div><h3>Confidential valuation</h3><p>We review your numbers, your story and your goals, then tell you honestly what the market is likely to pay, and what would move that number.</p></li>
+      <li><div class="step-n">2</div><div class="wk">Weeks 2 to 6</div><h3>Prepare &amp; position</h3><p>Clean financials, a buyer-ready deck and teaser, and the growth story that frames your company as an opportunity, not a listing.</p></li>
+      <li><div class="step-n">3</div><div class="wk">Weeks 6 to 12</div><h3>Go to market, quietly</h3><p>Anonymous teasers to matched buyers in our network. NDAs before any names. You approve every buyer who sees more.</p></li>
+      <li><div class="step-n">4</div><div class="wk">Week 12+</div><h3>Negotiate &amp; close</h3><p>We run offers in parallel, compare structure as well as price, and stay with you through diligence and closing alongside your legal team.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FIT -->
+<section class="sec sec-gray">
+  <div class="wrap">
+    <span class="lbl">Is this for you?</span>
+    <h2 class="h2">Built for founders who want <em>the right outcome</em>, not just a fast one.</h2>
+    <div class="fit">
+      <div class="fit-box">
+        <h3>A great fit if you…</h3>
+        <ul>
+          <li><span class="ck" aria-hidden="true">✓</span>Founded and run a profitable or fast-growing company</li>
+          <li><span class="ck" aria-hidden="true">✓</span>Are thinking about a full sale, a majority stake or bringing in a partner</li>
+          <li><span class="ck" aria-hidden="true">✓</span>Want confidentiality: your team and customers find out when you decide</li>
+          <li><span class="ck" aria-hidden="true">✓</span>Care about who buys it and what happens to your people</li>
+        </ul>
+      </div>
+      <div class="fit-box no">
+        <h3>Probably not yet if you…</h3>
+        <ul>
+          <li><span class="ck" aria-hidden="true">&#215;</span>Are pre-revenue and looking to raise a first round (talk to us about raising instead)</li>
+          <li><span class="ck" aria-hidden="true">&#215;</span>Need to sell in days, at any price</li>
+          <li><span class="ck" aria-hidden="true">&#215;</span>Aren't ready to share financials under NDA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap-sm">
+    <span class="lbl">Questions founders ask</span>
+    <h2 class="h2">Before you <em>pick up the phone.</em></h2>
+    <div class="faq">
+      <details><summary>Will anyone find out I'm thinking of selling?</summary><p>No. Buyers first see an anonymous teaser with no company name. Your identity is shared only after a buyer signs an NDA and you approve them.</p></details>
+      <details><summary>Do I have to commit to selling to get a valuation?</summary><p>No. The valuation call is free and carries no obligation. Many founders use it to plan an exit one to three years out.</p></details>
+      <details><summary>How much does it cost?</summary><p>A low upfront fee covers the work to make you sale-ready (valuation, materials, buyer exposure and diligence prep), and we earn a percentage of the sale only when you close. No monthly retainers. Exact terms depend on your company, so we walk through them on a call with Jose.</p></details>
+      <details><summary>What kinds of companies do you work with?</summary><p>Founder-led businesses across tech, consumer, e-commerce, services and more. If you've built something real and you're proud of it, we want to hear about it.</p></details>
+      <details><summary>Who are the buyers?</summary><p>Strategic acquirers, private equity, family offices, search funds and individual operator-buyers from across the Founderscrowd investor network.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section class="cta-sec" id="valuation">
+  <div class="wrap cta-grid">
+    <div>
+      <span class="lbl">Start confidentially</span>
+      <h2 class="h2">Find out what your company <em>could sell for.</em></h2>
+      <p class="sub">Tell us a little about your business. Jose or a senior member of the team will reply personally within two business days.</p>
+      <ul class="promise">
+        <li>A founder on the other side of the call</li>
+        <li>An honest read on value, even if the answer is “not yet”</li>
+        <li>Zero obligation, total confidentiality</li>
+      </ul>
+    </div>
+    <form class="intake" id="intake" novalidate>
+      <div id="formBody">
+        <h3>Confidential valuation request</h3>
+        <p class="hint">Takes about 90 seconds.</p>
+        <div class="row">
+          <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="fld"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization" required></div>
+          <div class="fld"><label for="f-web">Website</label><input id="f-web" name="website" type="url" placeholder="https://"></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label for="f-rev">Annual revenue</label>
+            <select id="f-rev" name="revenue" required>
+              <option value="">Select…</option>
+              <option>Under $1M</option><option>$1M to $5M</option><option>$5M to $20M</option><option>$20M to $50M</option><option>$50M+</option>
+            </select></div>
+          <div class="fld"><label for="f-time">Timeline to sell</label>
+            <select id="f-time" name="timeline" required>
+              <option value="">Select…</option>
+              <option>Ready now</option><option>Within 12 months</option><option>1 to 3 years</option><option>Just exploring</option>
+            </select></div>
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-hp">Leave empty</label><input id="f-hp" name="hp" tabindex="-1" autocomplete="off"></div>
+        <div class="fld"><label for="f-msg">What would a great outcome look like for you?</label><textarea id="f-msg" name="message"></textarea></div>
+        <button class="btn btn-brand btn-lg" type="submit">Request my confidential valuation</button>
+        <p class="fine" id="formErr" role="alert" hidden style="color:#c23a28;font-weight:600"></p>
+        <p class="fine">Your information is kept strictly confidential and never shared with buyers without your written approval.</p>
+      </div>
+      <div class="ok" id="formOk" role="status">
+        <h3>Thank you, we've got it.</h3>
+        <p>Jose's team will be in touch within two business days.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>© 2026 Founderscrowd · M&amp;A</span>
+      <span><a href="/">Founderscrowd home</a><a href="#valuation">Valuation</a><a href="#faq">FAQ</a></span>
+    </div>
+    <p class="disc">Founderscrowd M&amp;A provides advisory and introduction services. Nothing on this page is an offer to buy or sell securities or a guarantee of any valuation, price or outcome. Where required, transactions are conducted through appropriately registered or exempt intermediaries.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('intake').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  var bad = Array.prototype.find.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
+  if (bad) { bad.focus(); bad.reportValidity && bad.reportValidity(); return; }
+  var email = form.querySelector('#f-email');
+  if (!email.checkValidity()) { email.focus(); email.reportValidity(); return; }
+  var btn = form.querySelector('button[type=submit]'), err = document.getElementById('formErr');
+  btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
+  var payload = {
+    name: form.elements['name'].value.trim(), email: email.value.trim(), company: form.elements['company'].value.trim(),
+    website: form.elements['website'].value.trim(), revenue: form.elements['revenue'].value, timeline: form.elements['timeline'].value,
+    message: form.elements['message'].value.trim(), hp: form.elements['hp'].value, page: location.href
+  };
+  fetch('/api/ma-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong.'); }); })
+    .then(function () {
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('formOk').style.display = 'block';
+    })
+    .catch(function (x) {
+      err.textContent = (x && x.message ? x.message + ' ' : '') + 'Please try again, or email jose.ruiz@founderscrowds.com.';
+      err.hidden = false; btn.disabled = false; btn.textContent = 'Request my confidential valuation';
+    });
+});
+
+/* ===== FEES MODEL ===== */
+var FEES = {
+  trad: { retainerPerMonth: 25000, successPct: .065, intermediaryPct: .01 },
+  fc:   { upfront: 15000, successPct: .05 }
+};
+function rateAt(pts, v){
+  if (v<=pts[0][0]) return pts[0][1];
+  for (var i=1;i<pts.length;i++){ if (v<=pts[i][0]){ var a=pts[i-1],b=pts[i],t=(Math.log(v)-Math.log(a[0]))/(Math.log(b[0])-Math.log(a[0])); return a[1]+(b[1]-a[1])*t; } }
+  return pts[pts.length-1][1];
+}
+function lehman(v){ var t=[.10,.08,.06,.04], f=0, r=v; for (var i=0;i<4&&r>0;i++){ var x=Math.min(r,1e6); f+=x*t[i]; r-=x; } return f+Math.max(r,0)*.02; }
+function tradRate(v){ return FEES.trad.successPct+FEES.trad.intermediaryPct; }
+function cost(v, m){
+  var tu=FEES.trad.retainerPerMonth*m, ts=v*(FEES.trad.successPct+FEES.trad.intermediaryPct);
+  var fu=FEES.fc.upfront, fs=v*FEES.fc.successPct;
+  return {tu:tu,ts:ts,t:tu+ts,fu:fu,fs:fs,f:fu+fs,save:(tu+ts)-(fu+fs)};
+}
+function money(n){ n=Math.round(n); if (Math.abs(n)>=1e6) return '$'+(n/1e6).toFixed(n>=1e7?1:2).replace(/\.0+$/,'')+'M'; if (Math.abs(n)>=1e3) return '$'+Math.round(n/1e3)+'K'; return '$'+n; }
+function pct(r){ return (r*100).toFixed(1).replace(/\.0$/,'')+'%'; }
+function sliderToDeal(x){ return Math.round(Math.exp(Math.log(1e6)+(Math.log(100e6)-Math.log(1e6))*x/100)/1e5)*1e5; }
+
+var $=function(id){return document.getElementById(id)};
+function update(){
+  var v=sliderToDeal(+$('dealSize').value), m=+$('months').value, c=cost(v,m);
+  $('dealOut').textContent=money(v); $('monOut').textContent=m; $('lineMon').textContent=m;
+  $('dealSize').setAttribute('aria-valuetext',money(v));
+  $('saveN').textContent=money(c.save);
+  $('saveS').textContent='on a '+money(v)+' sale vs. a traditional bank, '+Math.round(c.save/c.t*100)+'% less in fees.';
+  var max=c.t;
+  $('tUp').style.width=(c.tu/max*100)+'%'; $('tSc').style.width=(c.ts/max*100)+'%';
+  $('fUp').style.width=(c.fu/max*100)+'%'; $('fSc').style.width=(c.fs/max*100)+'%';
+  $('tTot').textContent=money(c.t); $('fTot').textContent=money(c.f);
+  $('tUpTxt').textContent='Retainers '+money(c.tu)+' ('+m+' mo)'; $('tScTxt').textContent='Success fee '+money(c.ts)+' ('+pct(tradRate(v))+')';
+  $('fUpTxt').textContent='Upfront '+money(c.fu)+' (one time)'; $('fScTxt').textContent='Success fee '+money(c.fs)+' ('+pct(FEES.fc.successPct)+')';
+  drawLine(m, v);
+}
+
+var W=900,H=340,P={l:70,r:120,t:20,b:44};
+var XS=[]; for (var i=0;i<=60;i++) XS.push(Math.exp(Math.log(1e6)+(Math.log(100e6)-Math.log(1e6))*i/60));
+function sx(v){ return P.l+(Math.log(v)-Math.log(1e6))/(Math.log(100e6)-Math.log(1e6))*(W-P.l-P.r); }
+var curM=9;
+function drawLine(m, sel){
+  curM=m;
+  var ymax=cost(100e6,18).t*1.05, sy=function(y){return H-P.b-y/ymax*(H-P.t-P.b)};
+  var g='';
+  [0,2e6,4e6,6e6,8e6,10e6].forEach(function(t){ if(t>ymax)return; g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+sy(t)+'" y2="'+sy(t)+'" stroke="#e9e9ec"/><text x="'+(P.l-10)+'" y="'+(sy(t)+4)+'" text-anchor="end" font-size="12" fill="#6e6e73">'+money(t)+'</text>'; });
+  [1e6,2e6,5e6,10e6,20e6,50e6,100e6].forEach(function(t){ g+='<text x="'+sx(t)+'" y="'+(H-P.b+22)+'" text-anchor="middle" font-size="12" fill="#6e6e73">'+money(t)+'</text>'; });
+  g+='<text x="'+((W-P.r+P.l)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" fill="#6e6e73">Sale price</text>';
+  var pt='',pf='',area='';
+  XS.forEach(function(x,i){ var c=cost(x,m); pt+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(c.t).toFixed(1); pf+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(c.f).toFixed(1); });
+  var rev=XS.slice().reverse().map(function(x){return 'L'+sx(x).toFixed(1)+' '+sy(cost(x,m).f).toFixed(1)}).join('');
+  area=pt+rev+'Z';
+  var end=cost(100e6,m);
+  g+='<path d="'+area+'" fill="rgba(254,167,87,.2)"/>';
+  g+='<path d="'+pt+'" fill="none" stroke="#8a8a90" stroke-width="2" stroke-linejoin="round"/>';
+  g+='<path d="'+pf+'" fill="none" stroke="#fea757" stroke-width="3.5" stroke-linejoin="round"/>';
+  g+='<text x="'+(W-P.r+10)+'" y="'+(sy(end.t)+4)+'" font-size="13" font-weight="600" fill="#424245">Traditional bank</text>';
+  g+='<text x="'+(W-P.r+10)+'" y="'+(sy(end.f)+4)+'" font-size="13" font-weight="600" fill="#0f0e09">Founderscrowd</text>';
+  var mx=sx((cost(30e6,m).t+cost(30e6,m).f)/2>0?30e6:30e6);
+  g+='<text x="'+sx(30e6)+'" y="'+((sy(cost(30e6,m).t)+sy(cost(30e6,m).f))/2+4)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f0e09">What you keep</text>';
+  if (sel){ var cs=cost(sel,m); g+='<line x1="'+sx(sel)+'" x2="'+sx(sel)+'" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="#0f0e09" stroke-dasharray="3 4" opacity=".35"/><circle cx="'+sx(sel)+'" cy="'+sy(cs.t)+'" r="5" fill="#8a8a90" stroke="#fff" stroke-width="2"/><circle cx="'+sx(sel)+'" cy="'+sy(cs.f)+'" r="5" fill="#fea757" stroke="#fff" stroke-width="2"/>'; }
+  g+='<g id="hov" style="display:none"><line id="hl" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="#0f0e09" opacity=".5"/><circle id="hc1" r="5" fill="#8a8a90" stroke="#fff" stroke-width="2"/><circle id="hc2" r="5" fill="#fea757" stroke="#fff" stroke-width="2"/></g>';
+  g+='<rect id="hit" x="'+P.l+'" y="'+P.t+'" width="'+(W-P.l-P.r)+'" height="'+(H-P.t-P.b)+'" fill="transparent"/>';
+  $('lineSvg').innerHTML=g;
+  var svg=$('lineSvg'), tip=$('tip'), hov=svg.querySelector('#hov');
+  svg.querySelector('#hit').addEventListener('mousemove',function(e){
+    var r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*W/r.width;
+    var v=Math.exp(Math.log(1e6)+(x-P.l)/(W-P.l-P.r)*(Math.log(100e6)-Math.log(1e6)));
+    v=Math.max(1e6,Math.min(100e6,v)); var c=cost(v,curM), X=sx(v);
+    hov.style.display=''; svg.querySelector('#hl').setAttribute('x1',X); svg.querySelector('#hl').setAttribute('x2',X);
+    svg.querySelector('#hc1').setAttribute('cx',X); svg.querySelector('#hc1').setAttribute('cy',sy(c.t));
+    svg.querySelector('#hc2').setAttribute('cx',X); svg.querySelector('#hc2').setAttribute('cy',sy(c.f));
+    tip.innerHTML='<b>'+money(v)+' sale</b><br>Traditional bank: '+money(c.t)+'<br>Founderscrowd: '+money(c.f)+'<br><b style="color:#fea757">You keep '+money(c.save)+'</b>';
+    tip.style.opacity=1; var px=X/W*r.width, py=sy(c.t)/H*r.height;
+    tip.style.left=Math.min(px+14, r.width-190)+'px'; tip.style.top=Math.max(py-90,0)+'px';
+  });
+  svg.querySelector('#hit').addEventListener('mouseleave',function(){ hov.style.display='none'; tip.style.opacity=0; });
+  var rows=''; [2e6,5e6,10e6,20e6,50e6,100e6].forEach(function(v){ var c=cost(v,m); rows+='<tr><td>'+money(v)+'</td><td>'+money(c.t)+'</td><td>'+money(c.f)+'</td><td>'+money(c.save)+'</td></tr>'; });
+  $('tbl').querySelector('tbody').innerHTML=rows;
+}
+
+(function deals(){
+  var D=[{tag:'E-commerce',name:'DTC consumer brand',v:4e6},{tag:'B2B SaaS',name:'Vertical software company',v:12e6},{tag:'Services',name:'Multi-location services group',v:35e6}];
+  $('deals').innerHTML=D.map(function(d){ var c=cost(d.v,9); return '<article class="deal"><div class="deal-top"><span class="deal-tag">'+d.tag+'</span><h3>'+d.name+'</h3><div class="ev">'+money(d.v)+' sale</div></div><div class="deal-rows"><div>Traditional bank <b>'+money(c.t)+'</b></div><div>Founderscrowd M&amp;A <b>'+money(c.f)+'</b></div></div><div class="deal-save"><span>Founder keeps</span><b>+'+money(c.save)+'</b></div></article>'; }).join('');
+})();
+
+$('dealSize').addEventListener('input',update); $('months').addEventListener('input',update);
+$('tblBtn').addEventListener('click',function(){ var t=$('tbl'), o=t.hidden; t.hidden=!o; this.setAttribute('aria-expanded',o); this.textContent=o?'Hide table':'Show as table'; });
+update();
+</script>
+</body>
+</html>
