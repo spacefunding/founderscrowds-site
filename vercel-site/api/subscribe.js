@@ -60,6 +60,18 @@ export default async function handler(req, res) {
       console.error('Beehiiv error', r.status, JSON.stringify(data));
       return res.status(r.status).json({ error: data?.errors?.[0]?.message || 'Subscription failed.' });
     }
+    // Started checkout ("Claim my founding spot")? Enroll in the founding-member follow-up.
+    // beehiiv only enrolls each person once, and the automation exits anyone who has become Premium.
+    if (/^checkout_(monthly|annual)$/.test(String(body.intent || ''))) {
+      const AUT = (process.env.BEEHIIV_CHECKOUT_FOLLOWUP_AUTOMATION_ID || 'aut_23b332bc-1d83-4c18-bfe1-f371787eded5').trim();
+      try {
+        const j = await fetch(`https://api.beehiiv.com/v2/publications/${pubId}/automations/${AUT}/journeys`, {
+          method: 'POST', headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ email }),
+        });
+        if (!j.ok) console.error('checkout follow-up enroll failed', j.status, (await j.text()).slice(0, 200));
+        else console.log('checkout follow-up enrolled', body.intent);
+      } catch (e) { console.error('checkout follow-up enroll error', e.message); }
+    }
     console.log('subscribe ok', JSON.stringify({ source: utm.utm_source, medium: utm.utm_medium, campaign: utm.utm_campaign, form: source, page: tracking.signup_page }));
     return res.status(200).json({ ok: true, status: data?.data?.status || 'subscribed' });
   } catch (e) {
