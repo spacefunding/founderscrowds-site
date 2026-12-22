@@ -11,21 +11,13 @@ brief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>'};
 const STEPS=[
 {id:'email',type:'email',k:'Let\'s get started',q:'What\'s your <em>email?</em>',sub:'Your free daily newsletter and your personalized plan will go here.'},
-{id:'name',type:'text',k:'Step 1',q:'First, what should we <em>call you?</em>',sub:'We\'ll use it to personalize your newsletter and plan.',ph:'Your first name'},
+{id:'name',type:'text',k:'Step 1 of 6',q:'First, what should we <em>call you?</em>',sub:'We\'ll use it to personalize your newsletter and plan.',ph:'Your first name'},
 {id:'investor_type',type:'one',k:'About you',q:'Which best describes you, {name}?',opts:[['Individual investor','Investing my own money',I.user],['Angel investor','I write checks into startups',I.angel],['Founder','Building or raising for a company',I.rocket],['Family office or wealth advisor','Investing for others',I.bank],['VC or fund professional','Working at a fund',I.chart],['Operator or professional','I follow the space for work',I.brief],['Just curious','Learning how private markets work',I.eye]]},
 {id:'experience',type:'one',k:'Experience',q:'How long have you invested in <em>private markets?</em>',opts:[['I haven\'t yet'],['Less than 1 year'],['1–3 years'],['3–10 years'],['10+ years']]},
-{id:'_s1',type:'stat',big:'40%',p:'of our 60,000 readers are accredited investors, from first-time angels to family offices.',h:'You\'re in good company, {name}.',hp:'Let\'s find the deals that fit you.'},
-{id:'accredited',type:'one',k:'Investor status',q:'Are you an accredited investor?',sub:'In the US, generally $200K+ income or $1M+ net worth, excluding your home.',opts:[['Yes'],['No'],['Not sure']]},
 {id:'annual_amount',type:'one',k:'Capital',q:'How much do you plan to invest in private markets <em>each year?</em>',opts:[['Nothing yet'],['Under $10K'],['$10K – $50K'],['$50K – $250K'],['$250K – $1M'],['$1M+']]},
-{id:'check_size',type:'one',k:'Check size',q:'What\'s a typical check size for you?',opts:[['Under $1K'],['$1K – $10K'],['$10K – $50K'],['$50K – $250K'],['$250K+']]},
-{id:'assets',type:'many',k:'Interests',q:'Which investments <em>interest you?</em>',sub:'Pick as many as you like.',grid:1,opts:[['Pre-IPO companies'],['Startups & venture'],['Secondaries'],['Private equity'],['Private credit'],['Real estate'],['Crypto & digital assets'],['Art & collectibles'],['Equity crowdfunding'],['Funds & syndicates']]},
 {id:'sectors',type:'many',k:'Sectors',q:'Which sectors do you want <em>deals in?</em>',sub:'We\'ll prioritize these in your plan.',grid:1,opts:[['AI'],['Aerospace & space'],['Defense'],['Fintech'],['Data & software'],['Health & biotech'],['Energy & climate'],['Robotics'],['Consumer'],['Crypto']]},
-{id:'_s2',type:'chart',q:'{name}, deal flow <em>compounds.</em>',p:'Members who review one opportunity a week build a pipeline of 50+ researched deals in a year. On your own, most people see a handful.'},
 {id:'goal',type:'one',k:'Your goal',q:'What\'s your main goal right now?',opts:[['Find investment opportunities'],['Learn how private markets work'],['Track companies and valuations'],['Raise money for my startup'],['Build my investor network']]},
-{id:'sources',type:'many',k:'Today',q:'Where do you find deals <em>today?</em>',sub:'Pick all that apply.',opts:[['Friends & personal network'],['Investment platforms'],['Newsletters & media'],['My advisor or bank'],['Angel groups & syndicates'],['Nowhere yet']]},
-{id:'timeline',type:'one',k:'Timing',q:'When do you plan to make your <em>next investment?</em>',opts:[['In the next 30 days'],['In 1–3 months'],['In 3–12 months'],['Just exploring for now']]},
-{id:'company',type:'text',k:'Almost done',q:'Where do you work?',sub:'Optional. Helps us tailor research to your industry.',ph:'Company or role',optional:1},
-{id:'_m',type:'match'},
+{id:'_wk',type:'week'},
 {id:'_plan',type:'plan'}];
 const CO={Anthropic:['A','#cc785c','$965B','AI'],OpenAI:['AI','#0a8a6f','$852B','AI'],SpaceX:['SX','#1b2a4a','$1.77T','Aerospace & space'],Anduril:['AL','#3a3b40','$60B','Defense'],Stripe:['S','#635bff','$159B','Fintech'],Ramp:['R','#c9a90f','$32B','Fintech'],Databricks:['db','#ee3d2b','$134B','Data & software'],Perplexity:['P','#20808d','$20B','AI']};
 let P=load(),idx=0,origin='subscribe',plan='monthly';
@@ -44,11 +36,12 @@ el.querySelector('.ob-x').onclick=()=>close();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('show'))close();});
 function skip(s){return s.id==='email'&&P.email;}
 function open(from){origin=from;el.classList.add('show');document.body.style.overflow='hidden';try{if(!history.state||!history.state.fcOb)history.pushState({fcOb:1},'');}catch(e){}
- let j=0;if(P.done){j=STEPS.findIndex(s=>s.type==='plan');}else{while(j<STEPS.length&&(skip(STEPS[j])||(STEPS[j].id&&STEPS[j].id[0]!=='_'&&P[STEPS[j].id]!=null&&STEPS[j].type!=='email')))j++;if(j>=STEPS.length-2)j=0;}
+ fast=from==='premium';let j=0;if(P.done||(fast&&P.email)){j=STEPS.findIndex(s=>s.type==='plan');}else if(fast){j=0;}else{while(j<STEPS.length&&(skip(STEPS[j])||(STEPS[j].id&&STEPS[j].id[0]!=='_'&&P[STEPS[j].id]!=null&&STEPS[j].type!=='email')))j++;if(j>=STEPS.length-1)j=0;}
  render(j);}
 function close(fromPop){if(!el.classList.contains('show'))return;el.classList.remove('show');document.body.style.overflow='';clearInterval(cdT);if(fromPop!==true){try{if(history.state&&history.state.fcOb)history.back();}catch(e){}}}
 addEventListener('popstate',()=>{if(el.classList.contains('show'))close(true);});
-function next(){let j=idx+1;while(j<STEPS.length&&skip(STEPS[j]))j++;render(j);}
+let fast=false;
+function next(){if(fast&&STEPS[idx]&&STEPS[idx].type==='email'){render(STEPS.findIndex(s=>s.type==='plan'));return;}let j=idx+1;while(j<STEPS.length&&skip(STEPS[j]))j++;render(j);}
 function render(j){
  idx=j;const s=STEPS[j];const total=STEPS.length-1;
  bar.style.width=Math.round(j/total*100)+'%';
@@ -67,8 +60,9 @@ function render(j){
  }else if(s.type==='match'){
   const sec=(P.sectors&&P.sectors[0])||'private markets';
   h=`<div class="ob-step"><div class="ob-big" id="obPct">0%</div><h2 style="font-size:24px;margin-top:10px">Building your plan for ${sec} opportunities…</h2><div class="ob-prog"><i id="obPr"></i></div><div class="ob-checks"><div class="ck">Analyzing your answers</div>${['Investor profile','Risk & check size','Sector matching','Opportunity shortlist'].map(x=>`<div class="it">${x}<span>✓</span></div>`).join('')}</div></div>`;
+ }else if(s.type==='week'){h=weekHTML();
  }else if(s.type==='plan'){h=planHTML();}
- main.innerHTML=h;wire(s);
+ main.innerHTML=h;const cd=el.querySelector('.ob-card');if(cd)cd.classList.toggle('co-wide',s.type==='plan');wire(s);
 }
 function wire(s){
  const f=document.getElementById('obF');
@@ -84,6 +78,7 @@ function wire(s){
  const n=document.getElementById('obNext');if(n)n.onclick=next;
  if(s.type==='chart')animChart();
  if(s.type==='match')runMatch();
+ if(s.type==='week')wireWeek();
  if(s.type==='plan')wirePlan();
 }
 function chartSVG(){
@@ -110,46 +105,90 @@ function persona(){
  const t=P.investor_type||'',amt=P.annual_amount||'',acc=P.accredited==='Yes';
  const big=['$50K – $250K','$250K – $1M','$1M+'].includes(amt);
  if(t==='Founder'||P.goal==='Raise money for my startup')return {key:'founder',title:'Your founder plan',lead:'Track who\'s raising, at what valuations, and study the deals investors are backing right now.',why:['See which investors lead rounds in your sector','Study valuations and terms of comparable companies','Ask the AI analyst to benchmark your raise','Weekly Founder Discovery and the Friday memo']};
- if((acc&&big)||t==='Family office or wealth advisor'||t==='VC or fund professional')return {key:'pro',title:'Your investor plan',lead:'Institutional-grade research and premium opportunities, matched to the sectors you picked.',why:['Premium opportunities with full memo, deck and financials','Private Markets Index of the top 1,000 companies','Live transactions and watchlist alerts','AI analyst to pressure-test every deal']};
+ if(big||t==='Family office or wealth advisor'||t==='VC or fund professional')return {key:'pro',title:'Your investor plan',lead:'Institutional-grade research and premium opportunities, matched to the sectors you picked.',why:['Premium opportunities with full memo, deck and financials','Private Markets Index of the top 1,000 companies','Live transactions and watchlist alerts','AI analyst to pressure-test every deal']};
  if(P.experience==='I haven\'t yet'||amt==='Nothing yet'||t==='Just curious')return {key:'starter',title:'Your starter plan',lead:'Learn how private markets work and get ready for your first investment, one step at a time.',why:['The Friday Investment Memo explained in plain English','Opportunities with minimums that fit your budget','AI analyst to answer any question you have','Private Markets Index to follow the biggest names']};
  return {key:'growth',title:'Your investor plan',lead:'More deals, better research, and the tools to act on them, matched to your interests.',why:['Premium opportunities in your sectors','The Friday Investment Memo every week','Private Markets Index and live transactions','AI analyst and watchlist alerts']};
 }
 function deals(){const sec=P.sectors||[];let d=Object.keys(CO).filter(n=>sec.some(s=>CO[n][3]===s||(s==='AI'&&CO[n][3]==='AI')));Object.keys(CO).forEach(n=>{if(!d.includes(n))d.push(n);});return d.slice(0,4);}
-function planHTML(){
- const p=persona();const chips=[P.investor_type,P.annual_amount&&P.annual_amount!=='Nothing yet'?P.annual_amount+' / yr':null,P.check_size?P.check_size+' checks':null,...(P.sectors||[]).slice(0,3)].filter(Boolean);
- const F=window.fcFounding||{};
- const spots=F.left!=null&&F.sold>0?`<b>${F.left}</b> of ${F.cap} founding spots left`:`Open to the first <b>${F.cap||500}</b> founding members`;
- const dl=window.FC_FOUNDING_DEADLINE?`<div class="pl-cd">Founding rate closes in <b id="plCd">--</b></div>`:'';
- return `<div class="ob-step wide pl2"><div class="pl-head"><div class="ob-k">${p.title}</div><h2>${nm()}, your plan is <em>ready.</em></h2><p class="ob-sub">${p.lead}</p>${chips.length?`<div class="pl-prof">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div>
- <section class="pl-buy" aria-label="Choose your plan">
-  <div class="pl-urg"><span class="pl-dot"></span><span>Founding rate <b>$100/mo, locked for life</b>. Goes to $220/mo at public launch.</span></div>
-  <div class="pl-in">
-   <div class="pl-top"><div><h3>Founderscrowds Premium</h3><p>The app, the Friday Investment Memo and the members community</p></div><div class="pl-spots">${spots}</div></div>
-   <div class="pl-plans" role="radiogroup">
-    <button type="button" role="radio" aria-checked="${plan==='monthly'}" class="pl-plan${plan==='monthly'?' on':''}" data-p="monthly"><span class="pl-r"><span class="bx"></span>Monthly</span><span class="pl-amt">$100<small>/mo</small></span><span class="pl-was"><s>$220/mo</s> after launch</span><span class="pl-note">Founding rate, locked for life</span></button>
-    <button type="button" role="radio" aria-checked="${plan==='annual'}" class="pl-plan${plan==='annual'?' on':''}" data-p="annual"><span class="pl-sv">2 months free</span><span class="pl-r"><span class="bx"></span>Annual</span><span class="pl-amt">$1,000<small>/yr</small></span><span class="pl-was"><s>$1,200/yr</s> if paid monthly</span><span class="pl-note">Billed once a year</span></button>
-   </div>
-   ${dl}
-   <button class="ob-go brand pl-cta" id="plBuy">Claim my founding spot <span aria-hidden="true">→</span></button>
-   <div class="pl-trust"><span>✓ Cancel anytime</span><span>✓ 14-day money-back guarantee</span><span>🔒 Secure checkout by Stripe</span></div>
-  </div>
- </section>
- <div class="pl-grid"><div class="pl-card"><h4>Matched opportunities</h4>${deals().map(n=>`<div class="pl-deal">${window.fcLogoSrc&&window.fcLogoSrc(n)?`<i class="lr"><img src="${window.fcLogoSrc(n)}" alt=""></i>`:`<i style="background:${CO[n][1]}">${CO[n][0]}</i>`}<div class="m"><b>${n}</b><small>${CO[n][3]} · ${CO[n][2]} valuation</small></div><span class="lk">🔒 Premium</span></div>`).join('')}</div>
- <div class="pl-card"><h4>What you get</h4><ul class="pl-why">${p.why.map(w=>`<li>${w}</li>`).join('')}</ul></div></div>
- <button class="pl-free" id="plFree" type="button">Continue with the free newsletter<span aria-hidden="true">→</span></button></div>`;
+/* ---------- Step: your first 7 days (personalized chart) ---------- */
+function weekHTML(){
+ const sec=(P.sectors&&P.sectors[0])||'private markets';
+ return `<div class="ob-step wk"><h2>${nm()}, investors like you are <em>7 days</em> from a real edge in ${sec}.</h2>
+ <div class="ob-chart wk-c"><div class="ck">Your first week with Founderscrowds</div>${weekSVG()}
+ <div class="lg"><span><i></i><b>With Founderscrowds</b></span><span><i class="g"></i>On your own</span></div></div>
+ <p class="ob-sub wk-p">In your first week you get five daily briefs, your first Friday Investment Memo and a watchlist built around ${sec}. Most people trying to follow private markets alone spend that week piecing together headlines.</p>
+ <button class="ob-go brand" id="obNext">See my plan →</button><p class="wk-ill">Illustration of what your first week covers.</p></div>`;
 }
-let cdT=null;
+function weekSVG(){
+ const W=520,H=230,px=i=>28+i*(W-56)/6,y=v=>H-34-v/100*(H-74);
+ const us=[4,10,22,40,60,76,90],own=[4,6,8,10,13,15,18];
+ const sm=a=>{let d='M'+px(0)+' '+y(a[0]);for(let i=1;i<a.length;i++){const x0=px(i-1),x1=px(i),c=(x1-x0)/2;d+=` C${x0+c} ${y(a[i-1])} ${x1-c} ${y(a[i])} ${x1} ${y(a[i])}`;}return d;};
+ const grid=[0,33,66,100].map(v=>`<line x1="28" x2="${W-28}" y1="${y(v)}" y2="${y(v)}" stroke="#e7e7ec"/>`).join('');
+ const days=[0,2,4,6].map(i=>`<text x="${px(i)}" y="${H-8}" font-size="12.5" text-anchor="${i===0?'start':i===6?'end':'middle'}" fill="${i===6?'#0f0e09':'#86868b'}" font-weight="${i===6?700:500}">Day ${i+1}</text>`).join('');
+ const marks=[[0,'First brief'],[2,'Your sectors mapped'],[4,'Friday memo'],[6,'Your edge']].map(([i,t],k)=>`<g class="obm" style="opacity:0;transition:opacity .45s"><circle cx="${px(i)}" cy="${y(us[i])}" r="${i===6?7:5}" fill="#fea757" stroke="#fff" stroke-width="2.5"/><text x="${i===6?px(i)-4:px(i)}" y="${y(us[i])-15}" font-size="12.5" text-anchor="${i===0?'start':i===6?'end':'middle'}" fill="${i===6?'#0f0e09':'#6e6e73'}" font-weight="${i===6?700:600}">${t}</text></g>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustration: with Founderscrowds your private-markets knowledge grows quickly over 7 days; on your own it grows slowly">${grid}<defs><linearGradient id="wkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fea757" stop-opacity=".32"/><stop offset="1" stop-color="#fea757" stop-opacity="0"/></linearGradient></defs><path class="oba" style="opacity:0;transition:opacity .8s .5s" d="${sm(us)} L${px(6)} ${y(0)} L${px(0)} ${y(0)} Z" fill="url(#wkG)"/><path d="${sm(own)}" fill="none" stroke="#b9b9c0" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="${px(6)}" cy="${y(own[6])}" r="4" fill="#b9b9c0"/><path class="obl" d="${sm(us)}" fill="none" stroke="#fea757" stroke-width="3.5" stroke-linecap="round"/>${marks}${days}</svg>`;
+}
+function wireWeek(){
+ // Their answers go to beehiiv now, so the follow-ups and newsletter are personalized even if they stop here.
+ P.done=1;save();send(Object.assign({email:P.email},profileFields()));
+ animChart();
+}
+
+/* ---------- Step: checkout page (Rundown-style: summary left, payment right) ---------- */
+const PLANS={monthly:{price:100,label:'billed monthly',per:'a month',was:'$220 a month after launch',months:1},annual:{price:1000,label:'billed yearly',per:'a year',was:'$1,200 a year if paid monthly',months:12}};
+const money=n=>'$'+n.toLocaleString('en-US');
+function nextCharge(m){const d=new Date();d.setMonth(d.getMonth()+m);return d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function sumHTML(){const k=PLANS[plan];return `<div class="co-sum">
+ <div class="co-row h"><b>Premium, ${k.label}</b>${plan==='annual'?'<span class="co-save">2 months free</span>':''}</div>
+ <div class="co-row"><span>Due today</span><b>${money(k.price)}</b></div>
+ <div class="co-row"><span>Then<small>Next charge on ${nextCharge(k.months)}, until you cancel.</small></span><b>${money(k.price)} ${k.per}</b></div>
+ <ul class="co-bul"><li>Cancel anytime. Premium stays on until the end of the period you've paid for.</li><li>14-day money-back guarantee. After 14 days, payments are non-refundable.</li><li>Founding rate: join at ${money(k.price)} ${k.per} and keep it for as long as you stay. New members pay ${k.was.replace(' a month after launch','/month after launch')}.</li></ul></div>`;}
+function planHTML(){
+ const F=window.fcFounding||{};
+ const spots=F.left!=null&&F.sold>0?`${F.left} of ${F.cap} founding spots left`:`First ${F.cap||500} founding members only`;
+ const sec=(P.sectors&&P.sectors[0])||'';
+ return `<div class="co" id="co">
+ <div class="co-l">
+  <span class="co-k"><i></i>${spots}</span>
+  <h2 class="co-h">Join Premium for <em id="coPrice">${plan==='annual'?'$1,000 a year':'$100 a month'}</em>.</h2>
+  <p class="co-lead">The Founderscrowds app, the Friday Investment Memo and the members community${sec?`, with your plan built around ${sec}`:''}.</p>
+  <div class="co-tog" role="radiogroup" aria-label="Billing"><button type="button" role="radio" data-p="monthly" class="${plan==='monthly'?'on':''}" aria-checked="${plan==='monthly'}">Monthly <span>$100/mo</span></button><button type="button" role="radio" data-p="annual" class="${plan==='annual'?'on':''}" aria-checked="${plan==='annual'}">Yearly <span>$1,000/yr · 2 months free</span></button></div>
+  <div id="coSum">${sumHTML()}</div>
+ </div>
+ <div class="co-l2">
+  <h3 class="co-h3">What Premium adds</h3>
+  <dl class="co-adds">
+   <div><dt>Private Markets Index</dt><dd>The most valuable private companies, their latest valuations and how secondary prices compare with the last round.</dd></div>
+   <div><dt>Friday Investment Memo</dt><dd>Every Friday, an in-depth report on one private company: the deck, the financials and our take on the team, market and risks.</dd></div>
+   <div><dt>AI analyst</dt><dd>Ask anything about a company or a deal and get an answer built from our data.</dd></div>
+   <div><dt>Members community</dt><dd>Investors and founders comparing notes on the deals they're looking at.</dd></div>
+  </dl>
+  <p class="co-free">Not ready to pay? <button type="button" id="plFree">Continue with the free newsletter</button></p>
+ </div>
+ <div class="co-r"><div class="co-pay">
+  <div class="co-pay-h"><b>Payment</b><span>🔒 Payments handled by Stripe</span></div>
+  <div class="co-trust"><span>✓ Cancel anytime</span><span>✓ 14-day money-back</span><span>✓ Founding rate for life</span></div>
+  <div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div>
+ </div>
+ <p class="co-legal">Founderscrowds is a media company, not a broker-dealer or investment adviser. Premium is information and education, not investment advice.</p></div>
+ </div>`;
+}
+let cdT=null,coSent=false;
+function mountPay(){
+ if(window.fcPay){window.fcPay(plan,'#obPay');}
+ else{const m=document.getElementById('obPay');if(m)m.innerHTML='<div class="fcp-load">Checkout is loading. If it doesn\'t appear, email <a href="mailto:hello@founderscrowds.com">hello@founderscrowds.com</a>.</div>';}
+ try{window.fbq&&fbq('track','InitiateCheckout',{value:PLANS[plan].price,currency:'USD',content_ids:[plan]});}catch(e){}
+}
 function wirePlan(){
- main.querySelectorAll('.pl-plan').forEach(b=>b.onclick=()=>{plan=b.dataset.p;main.querySelectorAll('.pl-plan').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b);});});
- document.getElementById('plBuy').onclick=()=>{P.chosen_plan=plan;save();send(Object.assign({email:P.email},profileFields(),{intent:'checkout_'+plan}));
-  const box=main.querySelector('.pl-buy');
-  const pr=plan==='annual'?['$1,000','per year','Billed yearly · 2 months free']:['$100','per month','Founding rate, locked for life'];
-  if(window.fcPay){main.querySelectorAll('.pl-grid,.pl-free,.pl-prof').forEach(x=>x.style.display='none');box.className='ob-co';box.innerHTML='<div class="ob-co-sum"><div class="ob-co-l"><span class="ob-co-ic">✓</span><div><b>Founderscrowds Premium</b><small>'+pr[2]+'</small></div></div><div class="ob-co-r"><b>'+pr[0]+'</b><small>'+pr[1]+'</small></div></div><div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div>';window.fcPay(plan,'#obPay');}};
+ P.chosen_plan=plan;save();
+ // Reaching the payment page counts as starting checkout: enrolls them in the follow-up emails (once).
+ if(!coSent){coSent=true;send(Object.assign({email:P.email},profileFields(),{intent:'checkout_'+plan}));}
+ main.querySelectorAll('.co-tog button').forEach(b=>b.onclick=()=>{if(plan===b.dataset.p)return;plan=b.dataset.p;P.chosen_plan=plan;save();
+  main.querySelectorAll('.co-tog button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b);});
+  document.getElementById('coPrice').textContent=plan==='annual'?'$1,000 a year':'$100 a month';document.getElementById('coSum').innerHTML=sumHTML();
+  document.getElementById('obPay').innerHTML='<div class="fcp-load">Loading secure checkout…</div>';mountPay();});
  document.getElementById('plFree').onclick=close;
- clearInterval(cdT);
- const cd=document.getElementById('plCd');const T=window.FC_FOUNDING_DEADLINE?Date.parse(window.FC_FOUNDING_DEADLINE):0;
- if(cd&&T>Date.now()){const tk=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);const s=Math.floor(d%6e4/1e3);cd.textContent=`${D}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;};tk();cdT=setInterval(tk,1000);}
- else if(cd){cd.parentElement.remove();}
+ mountPay();
 }
 function profileFields(){const f={};['name','investor_type','experience','accredited','annual_amount','check_size','goal','timeline','company','chosen_plan'].forEach(k=>{if(P[k])f[k]=P[k];});['assets','sectors','sources'].forEach(k=>{if(P[k]&&P[k].length)f[k]=P[k].join(', ');});if(f.name){f.first_name=f.name;delete f.name;}f.persona=persona().key;return {source:origin,profile:f};}
 function send(body){if(!body.email)return;try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{});}catch(e){}}
