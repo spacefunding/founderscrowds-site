@@ -56,9 +56,12 @@ async function allPosts() {
 }
 
 async function getPost(slug) {
-  const j = await beehiiv(`/posts?status=confirmed&audience=free&platform=all&expand[]=free_web_content&expand[]=free_email_content&slugs[]=${encodeURIComponent(slug)}`);
-  const p = j && j.data && j.data.find(x => x.slug === slug);
-  return isPublic(p) ? p : null;
+  // Find the post id from the (cached) list, then load its full content by id.
+  const hit = (await allPosts()).find(x => x.slug === slug);
+  if (!hit || !hit.id) return null;
+  const j = await beehiiv(`/posts/${hit.id}?expand[]=free_web_content&expand[]=free_email_content`);
+  const p = j && (j.data && !Array.isArray(j.data) ? j.data : null);
+  return isPublic(p) ? p : (isPublic(hit) && !p ? hit : null);
 }
 
 const tagsOf = p => (p.content_tags || []).map(t => typeof t === 'string' ? t : (t && (t.display || t.name || t.slug)) || '').filter(Boolean);
