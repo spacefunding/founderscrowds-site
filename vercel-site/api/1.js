@@ -117,29 +117,39 @@ function persona(){
 function deals(){const sec=P.sectors||[];let d=Object.keys(CO).filter(n=>sec.some(s=>CO[n][3]===s||(s==='AI'&&CO[n][3]==='AI')));Object.keys(CO).forEach(n=>{if(!d.includes(n))d.push(n);});return d.slice(0,4);}
 function planHTML(){
  const p=persona();const chips=[P.investor_type,P.annual_amount&&P.annual_amount!=='Nothing yet'?P.annual_amount+' / yr':null,P.check_size?P.check_size+' checks':null,...(P.sectors||[]).slice(0,3)].filter(Boolean);
- return `<div class="ob-step wide"><div class="pl-head"><div class="ob-k">${p.title}</div><h2>${nm()}, your plan is <em>ready.</em></h2><p class="ob-sub">${p.lead}</p><div class="pl-prof">${chips.map(c=>`<span>${c}</span>`).join('')}</div></div>
- <div class="pl-grid"><div><div class="pl-card"><h4>Matched opportunities</h4>${deals().map(n=>`<div class="pl-deal">${window.fcLogoSrc&&window.fcLogoSrc(n)?`<i class="lr"><img src="${window.fcLogoSrc(n)}" alt=""></i>`:`<i style="background:${CO[n][1]}">${CO[n][0]}</i>`}<div class="m"><b>${n}</b><small>${CO[n][3]} · ${CO[n][2]} valuation</small></div><span class="lk">🔒 Premium</span></div>`).join('')}</div>
- <div class="pl-card" style="margin-top:14px"><h4>What you get</h4><ul class="pl-why">${p.why.map(w=>`<li>${w}</li>`).join('')}</ul></div></div>
- <div class="pl-buy"><span class="pl-tag">47 founding spots left</span><h4>Founderscrowd Premium</h4><div style="font-size:14px">App + Friday Investment Memo + community</div>
- <button class="pl-plan${plan==='monthly'?' on':''}" data-p="monthly"><span class="bx"></span><span class="t">Monthly<small>Founding rate, locked for life</small></span><span class="p">$100/mo<s>$220/mo</s></span></button>
- <button class="pl-plan${plan==='annual'?' on':''}" data-p="annual"><span class="bx"></span><span class="t">Annual <span class="pl-sv">2 months free</span><small>Billed yearly</small></span><span class="p">$1,000/yr<s>$1,200/yr</s></span></button>
- <div class="pl-cd">Founding rate ends in <b id="plCd">--</b></div>
- <button class="ob-go brand" id="plBuy">Continue to secure checkout</button>
- <div class="pl-trust"><span>✓ Cancel anytime</span><span>✓ 14-day money-back</span><span>🔒 Secure checkout</span></div></div></div>
+ const F=window.fcFounding||{};
+ const spots=F.left!=null&&F.sold>0?`<b>${F.left}</b> of ${F.cap} founding spots left`:`Open to the first <b>${F.cap||500}</b> founding members`;
+ const dl=window.FC_FOUNDING_DEADLINE?`<div class="pl-cd">Founding rate closes in <b id="plCd">--</b></div>`:'';
+ return `<div class="ob-step wide pl2"><div class="pl-head"><div class="ob-k">${p.title}</div><h2>${nm()}, your plan is <em>ready.</em></h2><p class="ob-sub">${p.lead}</p>${chips.length?`<div class="pl-prof">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div>
+ <section class="pl-buy" aria-label="Choose your plan">
+  <div class="pl-urg"><span class="pl-dot"></span><span>Founding rate <b>$100/mo, locked for life</b>. Goes to $220/mo at public launch.</span></div>
+  <div class="pl-in">
+   <div class="pl-top"><div><h3>Founderscrowds Premium</h3><p>The app, the Friday Investment Memo and the members community</p></div><div class="pl-spots">${spots}</div></div>
+   <div class="pl-plans" role="radiogroup">
+    <button type="button" role="radio" aria-checked="${plan==='monthly'}" class="pl-plan${plan==='monthly'?' on':''}" data-p="monthly"><span class="pl-r"><span class="bx"></span>Monthly</span><span class="pl-amt">$100<small>/mo</small></span><span class="pl-was"><s>$220/mo</s> after launch</span><span class="pl-note">Founding rate, locked for life</span></button>
+    <button type="button" role="radio" aria-checked="${plan==='annual'}" class="pl-plan${plan==='annual'?' on':''}" data-p="annual"><span class="pl-sv">2 months free</span><span class="pl-r"><span class="bx"></span>Annual</span><span class="pl-amt">$1,000<small>/yr</small></span><span class="pl-was"><s>$1,200/yr</s> if paid monthly</span><span class="pl-note">Billed once a year</span></button>
+   </div>
+   ${dl}
+   <button class="ob-go brand pl-cta" id="plBuy">Claim my founding spot <span aria-hidden="true">→</span></button>
+   <div class="pl-trust"><span>✓ Cancel anytime</span><span>✓ 14-day money-back guarantee</span><span>🔒 Secure checkout by Stripe</span></div>
+  </div>
+ </section>
+ <div class="pl-grid"><div class="pl-card"><h4>Matched opportunities</h4>${deals().map(n=>`<div class="pl-deal">${window.fcLogoSrc&&window.fcLogoSrc(n)?`<i class="lr"><img src="${window.fcLogoSrc(n)}" alt=""></i>`:`<i style="background:${CO[n][1]}">${CO[n][0]}</i>`}<div class="m"><b>${n}</b><small>${CO[n][3]} · ${CO[n][2]} valuation</small></div><span class="lk">🔒 Premium</span></div>`).join('')}</div>
+ <div class="pl-card"><h4>What you get</h4><ul class="pl-why">${p.why.map(w=>`<li>${w}</li>`).join('')}</ul></div></div>
  <button class="pl-free" id="plFree" type="button">Continue with the free newsletter<span aria-hidden="true">→</span></button></div>`;
 }
 let cdT=null;
 function wirePlan(){
- main.querySelectorAll('.pl-plan').forEach(b=>b.onclick=()=>{plan=b.dataset.p;main.querySelectorAll('.pl-plan').forEach(x=>x.classList.toggle('on',x===b));});
+ main.querySelectorAll('.pl-plan').forEach(b=>b.onclick=()=>{plan=b.dataset.p;main.querySelectorAll('.pl-plan').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b);});});
  document.getElementById('plBuy').onclick=()=>{P.chosen_plan=plan;save();send(Object.assign({email:P.email},profileFields(),{intent:'checkout_'+plan}));
-  const box=document.getElementById('plBuy').closest('.pl-grid')||document.getElementById('plBuy').parentElement;
-  const pr=plan==='annual'?['$1,000','per year','Billed yearly · 2 months free']:['$100','per month','Billed monthly · founding rate'];
-  if(window.fcPay){box.className='ob-co';box.innerHTML='<div class="ob-co-sum"><div class="ob-co-l"><span class="ob-co-ic">✓</span><div><b>Founderscrowds Premium</b><small>'+pr[2]+'</small></div></div><div class="ob-co-r"><b>'+pr[0]+'</b><small>'+pr[1]+'</small></div></div><div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div>';const pl=main.querySelector('.pl-prof');if(pl)pl.style.display='none';window.fcPay(plan,'#obPay');}};
+  const box=main.querySelector('.pl-buy');
+  const pr=plan==='annual'?['$1,000','per year','Billed yearly · 2 months free']:['$100','per month','Founding rate, locked for life'];
+  if(window.fcPay){main.querySelectorAll('.pl-grid,.pl-free,.pl-prof').forEach(x=>x.style.display='none');box.className='ob-co';box.innerHTML='<div class="ob-co-sum"><div class="ob-co-l"><span class="ob-co-ic">✓</span><div><b>Founderscrowds Premium</b><small>'+pr[2]+'</small></div></div><div class="ob-co-r"><b>'+pr[0]+'</b><small>'+pr[1]+'</small></div></div><div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div>';window.fcPay(plan,'#obPay');}};
  document.getElementById('plFree').onclick=close;
- let T=(window.fcDeadline?window.fcDeadline():Date.now()+7*864e5);
- const cd=document.getElementById('plCd');clearInterval(cdT);
- const tk=()=>{if(T<=Date.now())T=(window.fcDeadline?window.fcDeadline():Date.now()+7*864e5);let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);const s=Math.floor(d%6e4/1e3);cd.textContent=`${D}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;};
- tk();cdT=setInterval(tk,1000);
+ clearInterval(cdT);
+ const cd=document.getElementById('plCd');const T=window.FC_FOUNDING_DEADLINE?Date.parse(window.FC_FOUNDING_DEADLINE):0;
+ if(cd&&T>Date.now()){const tk=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);const s=Math.floor(d%6e4/1e3);cd.textContent=`${D}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;};tk();cdT=setInterval(tk,1000);}
+ else if(cd){cd.parentElement.remove();}
 }
 function profileFields(){const f={};['name','investor_type','experience','accredited','annual_amount','check_size','goal','timeline','company','chosen_plan'].forEach(k=>{if(P[k])f[k]=P[k];});['assets','sectors','sources'].forEach(k=>{if(P[k]&&P[k].length)f[k]=P[k].join(', ');});if(f.name){f.first_name=f.name;delete f.name;}f.persona=persona().key;return {source:origin,profile:f};}
 function send(body){if(!body.email)return;try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{});}catch(e){}}

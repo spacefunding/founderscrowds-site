@@ -1035,17 +1035,8 @@ setTimeout(done,1600);el.addEventListener('click',done);
 <section class="page fcp" data-page="premium" data-screen-label="Premium">
   <div class="cd-bar">
     <div class="wrap cd-in">
-      <p>Founding rate ends in</p>
-      <div class="cd-boxes">
-        <div class="cd-box"><div class="cd-num" data-cd="d">00</div><div class="cd-lab">Days</div></div>
-        <div class="cd-sep">:</div>
-        <div class="cd-box"><div class="cd-num" data-cd="h">00</div><div class="cd-lab">Hrs</div></div>
-        <div class="cd-sep">:</div>
-        <div class="cd-box"><div class="cd-num" data-cd="m">00</div><div class="cd-lab">Min</div></div>
-        <div class="cd-sep">:</div>
-        <div class="cd-box"><div class="cd-num" data-cd="s">00</div><div class="cd-lab">Sec</div></div>
-      </div>
-      <span class="spots"><span class="spot-dot"></span> 47 spots remaining</span>
+      <p>Founding rate: <b>$100/mo, locked for life</b>. Goes to $220/mo at public launch.</p>
+      <span class="spots"><span class="spot-dot"></span> <span data-fc-spots>Open to the first 500 founding members</span></span>
     </div>
   </div>
 <div class="ph-app">
@@ -1159,7 +1150,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
 <div style="text-align:center"><div class="lbl sec-head">Founding pricing</div><h2 class="h2">Lock in <em>$100/mo</em>. Forever.</h2><p class="sub" style="margin:14px auto 0;text-align:center">Both plans include the app, the Friday Investment Memo and the members community.</p></div>
 <div class="price-row">
 <div class="pp-plan dk">
-<span class="pp-flag"><span class="spot-dot"></span> 47 SPOTS LEFT</span>
+<span class="pp-flag"><span class="spot-dot"></span> <span data-fc-spots-short>FIRST 500 MEMBERS</span></span>
 <h3>Monthly</h3><div class="pd">Founding member rate</div>
 <div class="pp-price"><b>$100</b><span>/ month</span><s>$220</s></div>
 <ul><li>Founderscrowd app: Index, opportunities, transactions, AI analyst</li><li>The Friday Investment Memo</li><li>Full decks, financials and risk analysis</li><li>Members community</li><li>Rate locked for life</li></ul>
@@ -1201,7 +1192,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
   <div class="sec">
     <div class="wrap">
       <div class="fomo-close">
-        <div class="pill" style="background:rgba(254,167,87,.16);color:var(--brand);margin-bottom:20px"><span class="spot-dot"></span> Only 47 founding spots left</div>
+        <div class="pill" style="background:rgba(254,167,87,.16);color:var(--brand);margin-bottom:20px"><span class="spot-dot"></span> <span data-fc-spots>Open to the first 500 founding members</span></div>
         <h2 class="h2">Lock the rate before it <em>doubles.</em></h2>
         <p style="color:rgba(255,255,255,.62);max-width:480px;margin:14px auto 28px;font-size:16px">It's $100/mo today and $220/mo later. Founding members keep $100/mo for as long as they stay.</p>
         <a class="btn btn-brand btn-lg" href="#premium" data-checkout>Become a Founding Member</a>
@@ -1811,6 +1802,10 @@ function renderCalc(){
 /* ============ COUNTDOWN (shared 7-day target) ============ */
 function fcDeadline(){const n=new Date(),d=new Date(n);d.setHours(23,59,59,999);d.setDate(d.getDate()+((7-d.getDay())%7));if(d<=n)d.setDate(d.getDate()+7);return d.getTime();}
 window.fcDeadline=fcDeadline;
+/* Founding membership: real numbers only. Set FC_FOUNDING_DEADLINE to an ISO date (e.g. '2027-01-15T23:59:00-05:00') only once a real close date is decided. */
+window.FC_FOUNDING_DEADLINE=window.FC_FOUNDING_DEADLINE||'';
+window.fcFounding={cap:500,sold:0,left:500};
+fetch('/api/order?stats=founding').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;window.fcFounding=d;if(d.sold>0){document.querySelectorAll('[data-fc-spots]').forEach(e=>e.innerHTML='<b>'+d.left+'</b> of '+d.cap+' founding spots left');document.querySelectorAll('[data-fc-spots-short]').forEach(e=>e.textContent=d.left+' SPOTS LEFT');}}).catch(()=>{});
 function tick(){
   let d=Math.max(0,fcDeadline()-Date.now());
   const days=Math.floor(d/864e5);d-=days*864e5;

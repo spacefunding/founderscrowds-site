@@ -12,6 +12,21 @@ export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Use GET' });
   const KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
   if (!KEY) return res.status(500).json({ error: 'Missing STRIPE_SECRET_KEY' });
+  // GET /api/order?stats=founding -> how many founding memberships are active (powers "X of 500 spots left").
+  if (req.query && req.query.stats === 'founding') {
+    try {
+      let sold = 0, after = '';
+      for (let i = 0; i < 10; i++) {
+        const r = await fetch('https://api.stripe.com/v1/subscriptions?status=active&limit=100' + (after ? '&starting_after=' + after : ''), { headers: { Authorization: 'Bearer ' + KEY } });
+        const d = await r.json(); if (!r.ok) throw new Error('stripe');
+        sold += (d.data || []).length;
+        if (!d.has_more || !d.data.length) break; after = d.data[d.data.length - 1].id;
+      }
+      const cap = 500;
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+      return res.status(200).json({ cap, sold, left: Math.max(0, cap - sold) });
+    } catch (e) { return res.status(502).json({ error: 'Could not reach Stripe' }); }
+  }
   const id = String((req.query && req.query.session) || '');
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return res.status(400).json({ error: 'Bad session' });
   try {
