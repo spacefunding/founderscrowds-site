@@ -176,7 +176,7 @@ function goPage(){location.href='/checkout?plan='+(plan||'monthly');}
 function mountPay(){
  if(window.fcPay){window.fcPay(plan,'#obPay');}
  else{const m=document.getElementById('obPay');if(m)m.innerHTML='<div class="fcp-load">Checkout is loading. If it doesn\'t appear, email <a href="mailto:hello@founderscrowds.com">hello@founderscrowds.com</a>.</div>';}
- try{window.fbq&&fbq('track','InitiateCheckout',{value:PLANS[plan].price,currency:'USD',content_ids:[plan]});}catch(e){}
+ // fcPay sends Meta InitiateCheckout once the payment form loads (no double count).
 }
 function wirePlan(){
  R=R||main;P.chosen_plan=plan;save();
