@@ -61,7 +61,7 @@ function render(j){
   const sec=(P.sectors&&P.sectors[0])||'private markets';
   h=`<div class="ob-step"><div class="ob-big" id="obPct">0%</div><h2 style="font-size:24px;margin-top:10px">Building your plan for ${sec} opportunities…</h2><div class="ob-prog"><i id="obPr"></i></div><div class="ob-checks"><div class="ck">Analyzing your answers</div>${['Investor profile','Risk & check size','Sector matching','Opportunity shortlist'].map(x=>`<div class="it">${x}<span>✓</span></div>`).join('')}</div></div>`;
  }else if(s.type==='week'){h=weekHTML();
- }else if(s.type==='plan'){h=planHTML();}
+ }else if(s.type==='plan'){save();goPage();return;}
  main.innerHTML=h;const cd=el.querySelector('.ob-card');if(cd)cd.classList.toggle('co-wide',s.type==='plan');wire(s);
 }
 function wire(s){
@@ -173,21 +173,22 @@ function planHTML(){
  <p class="co-legal">Founderscrowds is a media company, not a broker-dealer or investment adviser. Premium is information and education, not investment advice.</p></div>
  </div>`;
 }
-let cdT=null,coSent=false;
+let cdT=null,coSent=false,R=null,PAGE=false;
+function goPage(){location.href='/checkout?plan='+(plan||'monthly');}
 function mountPay(){
  if(window.fcPay){window.fcPay(plan,'#obPay');}
  else{const m=document.getElementById('obPay');if(m)m.innerHTML='<div class="fcp-load">Checkout is loading. If it doesn\'t appear, email <a href="mailto:hello@founderscrowds.com">hello@founderscrowds.com</a>.</div>';}
  try{window.fbq&&fbq('track','InitiateCheckout',{value:PLANS[plan].price,currency:'USD',content_ids:[plan]});}catch(e){}
 }
 function wirePlan(){
- P.chosen_plan=plan;save();
+ R=R||main;P.chosen_plan=plan;save();
  // Reaching the payment page counts as starting checkout: enrolls them in the follow-up emails (once).
  if(!coSent){coSent=true;send(Object.assign({email:P.email},profileFields(),{intent:'checkout_'+plan}));}
- main.querySelectorAll('.co-tog button').forEach(b=>b.onclick=()=>{if(plan===b.dataset.p)return;plan=b.dataset.p;P.chosen_plan=plan;save();
-  main.querySelectorAll('.co-tog button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b);});
+ R.querySelectorAll('.co-tog button').forEach(b=>b.onclick=()=>{if(plan===b.dataset.p)return;plan=b.dataset.p;P.chosen_plan=plan;save();
+  R.querySelectorAll('.co-tog button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b);});
   document.getElementById('coPrice').textContent=plan==='annual'?'$1,000 a year':'$100 a month';document.getElementById('coSum').innerHTML=sumHTML();
   document.getElementById('obPay').innerHTML='<div class="fcp-load">Loading secure checkout…</div>';mountPay();});
- document.getElementById('plFree').onclick=close;
+ document.getElementById('plFree').onclick=PAGE?()=>{location.href='/articles';}:close;
  mountPay();
 }
 function profileFields(){const f={};['name','investor_type','experience','accredited','annual_amount','check_size','goal','timeline','company','chosen_plan'].forEach(k=>{if(P[k])f[k]=P[k];});['assets','sectors','sources'].forEach(k=>{if(P[k]&&P[k].length)f[k]=P[k].join(', ');});if(f.name){f.first_name=f.name;delete f.name;}f.persona=persona().key;return {source:origin,profile:f};}
@@ -196,5 +197,6 @@ window.fcOnboard={open,close,profile:()=>P};
 window.openUpsell=function(e){if(e&&e.preventDefault)e.preventDefault();const hp=e&&e.target&&e.target.querySelector&&e.target.querySelector('input[name=company_website]');if(hp&&hp.value)return false;const inp=e&&e.target&&e.target.querySelector&&e.target.querySelector('input[type=email]');
  if(inp&&inp.value){const v=inp.value.trim();if(P.email!==v){P={email:v};}save();send({email:v,source:'subscribe'});inp.value='';}
  if(typeof closeUpsell==='function')closeUpsell();open('subscribe');return false;};
-window.goCheckout=function(){if(typeof closeUpsell==='function')closeUpsell();open('premium');};
+window.goCheckout=function(){if(typeof closeUpsell==='function')closeUpsell();if(P.email){goPage();return;}open('premium');};
+window.fcCheckoutPage=function(box){PAGE=true;R=box;const q=new URLSearchParams(location.search).get('plan');if(q==='annual'||q==='monthly')plan=q;else if(P.chosen_plan)plan=P.chosen_plan;box.innerHTML=planHTML();wirePlan();};
 })();

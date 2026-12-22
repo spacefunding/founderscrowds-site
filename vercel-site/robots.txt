@@ -4,6 +4,7 @@ Allow: /
 Disallow: /api/
 Allow: /api/seo
 Disallow: /thank-you
+Disallow: /checkout
 
 User-agent: Googlebot
 Allow: /

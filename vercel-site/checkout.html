@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join Premium | Founderscrowds</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="onboarding.css?v=20261222c">
+<script src="/track.js"></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1477033617423363');fbq('track','PageView');
+</script>
+<style>
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1d1d1f;background:#fff;-webkit-font-smoothing:antialiased}
+.cp-top{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:22px 28px}
+.cp-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#0f0e09;font-weight:700;font-size:20px;letter-spacing:-.3px}
+.cp-logo svg{width:28px;height:28px}.cp-logo .o{color:#d4803a}
+.cp-back{font-size:14.5px;color:#6e6e73;text-decoration:none}
+.cp-back:hover{color:#0f0e09}
+.cp{max-width:1120px;margin:0 auto;padding:18px 28px 60px}
+.cp .co-h{font-family:'Source Serif 4',serif;text-align:left;font-size:clamp(34px,4.4vw,52px);line-height:1.04;letter-spacing:-1.2px;margin:16px 0 12px;color:#0f0e09}
+.cp .co-h em{font-style:normal;color:#0f0e09;background:linear-gradient(transparent 62%,rgba(254,167,87,.45) 62%)}
+.cp .co{animation:none}
+.cp-foot{border-top:1px solid #ececf0;padding:22px 28px 34px;text-align:center;font-size:12px;color:#a1a1a6}
+@media(max-width:880px){.cp-bk{display:none}.cp-top{padding:16px 18px}.cp{padding:6px 16px 40px}.cp .co-h{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="cp-top">
+ <a class="cp-logo" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="sun"><rect x="0" y="0" width="100" height="58.6"/><rect x="0" y="65.5" width="100" height="13.6"/><rect x="0" y="85.5" width="100" height="14.5"/></clipPath></defs><circle cx="50" cy="50" r="50" fill="#fea757" clip-path="url(#sun)"/></svg><span>Founders<span class="o">crowds</span></span></a>
+ <a class="cp-back" href="/">← Back<span class="cp-bk"> to Founderscrowds</span></a>
+</header>
+<main class="cp" id="cp"></main>
+<footer class="cp-foot">© 2026 Founderscrowd LLC · <a href="mailto:hello@founderscrowds.com" style="color:inherit">hello@founderscrowds.com</a></footer>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+/* ---- Founding membership: real numbers only (see /api/order?stats=founding) ---- */
+window.FC_FOUNDING_DEADLINE='';
+window.fcFounding={cap:500,sold:0,left:500};
+fetch('/api/order?stats=founding').then(function(r){return r.ok?r.json():null}).then(function(d){if(d)window.fcFounding=d;}).catch(function(){});
+
+/* ---- Embedded Stripe checkout used by the plan screen ---- */
+var fcStripe=null,fcCheckout=null;
+function fcEmail(){try{return (JSON.parse(localStorage.getItem('fc_profile_v2')||'{}').email)||'';}catch(e){return ''}}
+window.fcPay=async function(plan,mountSel){
+ plan=plan||'monthly';
+ try{
+  if(!window.Stripe)throw new Error('Stripe.js did not load');
+  if(!fcStripe){var c=await (await fetch('/api/config')).json();if(!c.stripePk)throw new Error('Missing key');fcStripe=Stripe(c.stripePk);}
+  if(fcCheckout){try{fcCheckout.destroy();}catch(e){}fcCheckout=null;}
+  fcCheckout=await fcStripe.initEmbeddedCheckout({fetchClientSecret:async function(){var r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:plan,email:fcEmail()})});var d=await r.json();if(!d.clientSecret)throw new Error(d.error||'checkout');return d.clientSecret;}});
+  document.querySelector(mountSel).innerHTML='';fcCheckout.mount(mountSel);
+  try{fbq('track','InitiateCheckout',{value:plan==='annual'?1000:100,currency:'USD',content_ids:[plan]});}catch(_){}
+ }catch(e){var m=document.querySelector(mountSel);if(m)m.innerHTML='<div class="fcp-load">Checkout is temporarily unavailable. Please email <a href="mailto:hello@founderscrowds.com">hello@founderscrowds.com</a> and we will set you up.</div>';}
+};
+
+</script>
+<script src="onboarding.js?v=20261222c"></script>
+<script>
+(function(){var box=document.getElementById('cp');function go(){window.fcCheckoutPage(box);}
+ // wait briefly for the founding-spots count so the pill shows the real number
+ var t=0,iv=setInterval(function(){t++;if((window.fcFounding&&window.fcFounding.sold>0)||t>6){clearInterval(iv);go();}},100);})();
+</script>
+</body>
+</html>
