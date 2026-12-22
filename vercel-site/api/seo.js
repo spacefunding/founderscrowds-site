@@ -73,7 +73,7 @@ const fmtDate = t => t ? new Date(t * 1000).toLocaleDateString('en-US', { month:
 const iso = t => t ? new Date(t * 1000).toISOString() : '';
 const isoAny = v => !v ? '' : typeof v === 'number' ? iso(v) : (isNaN(Date.parse(v)) ? '' : new Date(v).toISOString());
 // Search titles read better without the leading emoji the inbox subject uses.
-const cleanTitle = s => String(s || '').replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').replace(/\s*\.\.\.\s*$/, '').trim();
+const cleanTitle = s => String(s || '').replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').replace(/\s*\.\.\.\s*$/, '').replace(/\s*[|·–-]\s*Founderscrowds?\s*$/i, '').trim();
 const plainText = h => String(h || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|&#8217;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/\s+/g, ' ').trim();
 const minutes = h => Math.max(1, Math.round(plainText(h).split(' ').length / 230));
@@ -83,10 +83,32 @@ function postBody(p) {
   return web.length > 200 ? web : (p.content?.free?.email || web);
 }
 
+// Remove a whole element (and everything inside it) whose opening tag matches `marker`.
+function dropBlock(html, marker) {
+  for (let guard = 0; guard < 5; guard++) {
+    const i = html.search(marker);
+    if (i < 0) return html;
+    const start = html.lastIndexOf('<', i);
+    const tag = (html.slice(start + 1).match(/^([a-z0-9]+)/i) || [])[1];
+    if (!tag) return html;
+    const re = new RegExp(`<${tag}\\b|</${tag}>`, 'gi');
+    re.lastIndex = start;
+    let depth = 0, m, end = -1;
+    while ((m = re.exec(html))) { depth += m[0][1] === '/' ? -1 : 1; if (depth === 0) { end = m.index + m[0].length; break; } }
+    if (end < 0) return html;
+    html = html.slice(0, start) + html.slice(end);
+  }
+  return html;
+}
+
 function cleanHtml(html) {
   let s = String(html || '');
   const body = s.match(/<body[^>]*>([\s\S]*)<\/body>/i);
   if (body) s = body[1];
+  // beehiiv's own web header (title, subtitle, byline, share buttons): our page already shows these.
+  s = dropBlock(s, /id=['"]web-header['"]/i);
+  // One H1 per page (ours); the issue's own headline becomes an H2.
+  s = s.replace(/<h1\b/gi, '<h2').replace(/<\/h1>/gi, '</h2>');
   return s
     .replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<link[^>]*>/gi, '').replace(/<meta[^>]*>/gi, '').replace(/<form[\s\S]*?<\/form>/gi, '')
