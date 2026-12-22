@@ -33,11 +33,6 @@
       "permanent": true
     },
     {
-      "source": "/blog",
-      "destination": "/articles",
-      "permanent": true
-    },
-    {
       "source": "/index",
       "destination": "/valuations",
       "permanent": false
@@ -76,6 +71,21 @@
       "source": "/jose",
       "destination": "/?utm_source=jose&utm_medium=social&utm_campaign=bio",
       "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/articles/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/p/:slug",
+      "destination": "/articles/:slug",
+      "permanent": true
     }
   ],
   "headers": [
@@ -90,6 +100,42 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/seo?r=sitemap"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/api/seo?r=llms"
+    },
+    {
+      "source": "/articles",
+      "destination": "/api/seo?r=blog"
+    },
+    {
+      "source": "/articles/rss.xml",
+      "destination": "/api/seo?r=rss"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/api/seo?r=rss"
+    },
+    {
+      "source": "/articles/:slug",
+      "destination": "/api/seo?r=article&slug=:slug"
+    },
+    {
+      "source": "/pre-ipo-investing",
+      "destination": "/api/seo?r=topic&p=pre-ipo-investing"
+    },
+    {
+      "source": "/buy-private-company-shares",
+      "destination": "/api/seo?r=topic&p=buy-private-company-shares"
+    },
+    {
+      "source": "/private-markets-newsletter",
+      "destination": "/api/seo?r=topic&p=private-markets-newsletter"
+    },
     {
       "source": "/m&a",
       "destination": "/m-and-a"

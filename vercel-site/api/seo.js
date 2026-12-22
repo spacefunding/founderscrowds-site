@@ -1,0 +1,439 @@
+// One server-rendered entry point for everything search engines and AI assistants read:
+//   /articles               → articles index (paginated)      ?r=blog
+//   /articles/<slug>        → one newsletter, on our domain    ?r=article&slug=
+//   /articles/rss.xml       → full-text RSS                    ?r=rss
+//   /sitemap.xml            → every page and article           ?r=sitemap
+//   /llms.txt               → plain-text site map for AI       ?r=llms
+//   /pre-ipo-investing etc. → keyword guide pages              ?r=topic&p=
+// Every beehiiv newsletter (web or email-only) is republished here with its own canonical URL,
+// so the search value of each issue builds on founderscrowds.com instead of beehiiv's subdomain.
+// Kept in one file so the site stays inside Vercel's per-deployment function limit.
+
+const SITE = 'https://www.founderscrowds.com';
+const API = 'https://api.beehiiv.com/v2';
+const DEFAULT_IMAGE = SITE + '/hero-skyline.jpg';
+const LINKEDIN = 'https://www.linkedin.com/in/jose-ruiz-90a296145/';
+const PEOPLE = {
+  'Jose Ruiz': { '@type': 'Person', name: 'Jose Ruiz', jobTitle: 'Founder and Editor', url: SITE + '/', sameAs: [LINKEDIN] },
+  'Mason Trinkner': { '@type': 'Person', name: 'Mason Trinkner', jobTitle: 'Co-founder', url: SITE + '/', sameAs: ['https://www.linkedin.com/in/masontrinkner'] }
+};
+const ORG = {
+  '@type': 'NewsMediaOrganization', '@id': SITE + '/#org', name: 'Founderscrowds', alternateName: 'Founderscrowd', url: SITE + '/',
+  logo: { '@type': 'ImageObject', url: SITE + '/logo.svg' }, email: 'hello@founderscrowds.com',
+  founder: { '@type': 'Person', name: 'Jose Ruiz', sameAs: [LINKEDIN] },
+  sameAs: ['https://www.instagram.com/founderscrowd/', 'https://www.tiktok.com/@founderscrowd', 'https://x.com/Founderscrowd', 'https://founderscrowd.beehiiv.com/']
+};
+
+// ---------------------------------------------------------------- beehiiv
+async function beehiiv(path) {
+  const PUB = (process.env.BEEHIIV_PUBLICATION_ID || '').trim();
+  const KEY = (process.env.BEEHIIV_API_KEY || '').trim();
+  if (!PUB || !KEY) return null;
+  const pub = PUB.startsWith('pub_') ? PUB : 'pub_' + PUB;
+  try {
+    const r = await fetch(`${API}/publications/${pub}${path}`, { headers: { Authorization: `Bearer ${KEY}` } });
+    if (!r.ok) { console.error('beehiiv', r.status, (await r.text()).slice(0, 300)); return null; }
+    return r.json();
+  } catch (e) { console.error('beehiiv fetch failed', e.message); return null; }
+}
+
+const isPublic = p => p && p.slug && !p.hidden_from_feed && !/^\s*🔒/.test(p.title || '') && (!p.publish_date || p.publish_date <= Date.now() / 1000 + 60);
+
+// Warm functions reuse the list for 10 minutes so related-reading and sitemaps stay fast.
+let CACHE = { at: 0, posts: null };
+async function allPosts() {
+  if (CACHE.posts && Date.now() - CACHE.at < 600000) return CACHE.posts;
+  const out = [];
+  for (let page = 1; page <= 15; page++) {
+    const j = await beehiiv(`/posts?status=confirmed&platform=all&audience=free&order_by=publish_date&direction=desc&limit=100&page=${page}`);
+    if (!j) break;
+    out.push(...(j.data || []).filter(isPublic));
+    if (page >= (j.total_pages || 1)) break;
+  }
+  out.sort((a, b) => (b.publish_date || 0) - (a.publish_date || 0));
+  if (out.length) CACHE = { at: Date.now(), posts: out };
+  return out;
+}
+
+async function getPost(slug) {
+  const j = await beehiiv(`/posts?status=confirmed&audience=free&platform=all&expand[]=free_web_content&expand[]=free_email_content&slugs[]=${encodeURIComponent(slug)}`);
+  const p = j && j.data && j.data.find(x => x.slug === slug);
+  return isPublic(p) ? p : null;
+}
+
+const tagsOf = p => (p.content_tags || []).map(t => typeof t === 'string' ? t : (t && (t.display || t.name || t.slug)) || '').filter(Boolean);
+const authorOf = p => { const a = (p.authors || [])[0]; const n = typeof a === 'string' ? a : (a && a.name) || ''; return PEOPLE[n] ? n : 'Jose Ruiz'; };
+
+// ---------------------------------------------------------------- html helpers
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDate = t => t ? new Date(t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }) : '';
+const iso = t => t ? new Date(t * 1000).toISOString() : '';
+const isoAny = v => !v ? '' : typeof v === 'number' ? iso(v) : (isNaN(Date.parse(v)) ? '' : new Date(v).toISOString());
+// Search titles read better without the leading emoji the inbox subject uses.
+const cleanTitle = s => String(s || '').replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').replace(/\s*\.\.\.\s*$/, '').trim();
+const plainText = h => String(h || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|&#8217;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/\s+/g, ' ').trim();
+const minutes = h => Math.max(1, Math.round(plainText(h).split(' ').length / 230));
+
+function postBody(p) {
+  const web = p.content?.free?.web || '';
+  return web.length > 200 ? web : (p.content?.free?.email || web);
+}
+
+function cleanHtml(html) {
+  let s = String(html || '');
+  const body = s.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+  if (body) s = body[1];
+  return s
+    .replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<link[^>]*>/gi, '').replace(/<meta[^>]*>/gi, '').replace(/<form[\s\S]*?<\/form>/gi, '')
+    .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+    // Email-only issues: drop the unsubscribe / preferences / view-online block and merge tags.
+    .replace(/<(p|div|td|tr|table)[^>]*>(?:(?!<\/?\1)[\s\S])*?(unsubscribe|update your email preferences|manage your subscription|view online|read online)[\s\S]*?<\/\1>/gi, '')
+    .replace(/\{\{[^}]*\}\}/g, '')
+    // Links to other issues stay on our domain.
+    .replace(/https?:\/\/(?:founderscrowd\.beehiiv\.com|(?:www\.)?founderscrowds?\.com)\/p\/([a-z0-9-]+)[^"'\s<]*/gi, (_, slug) => `${SITE}/articles/${slug}`)
+    .replace(/<img(?![^>]*loading=)/gi, '<img loading="lazy" decoding="async"');
+}
+
+// Question headings followed by an answer become FAQ schema (what AI answers and Google quote).
+function extractFaqs(html) {
+  const out = [];
+  const re = /<h[234][^>]*>([\s\S]*?)<\/h[234]>\s*((?:<p[^>]*>[\s\S]*?<\/p>\s*){1,2})/gi;
+  let m;
+  while ((m = re.exec(html)) && out.length < 6) {
+    const q = plainText(m[1]); const a = plainText(m[2]);
+    if (q.endsWith('?') && q.length < 160 && a.length > 30) out.push([q, a.slice(0, 600)]);
+  }
+  return out;
+}
+
+function ldScript(graph) {
+  const g = (Array.isArray(graph) ? graph : [graph]).filter(Boolean);
+  if (!g.length) return '';
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
+}
+
+const LOGO = `<svg class="lm" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fcSun"><rect x="0" y="0" width="100" height="58.6"/><rect x="0" y="65.5" width="100" height="13.6"/><rect x="0" y="85.5" width="100" height="14.5"/></clipPath></defs><circle cx="50" cy="50" r="50" fill="#fea757" clip-path="url(#fcSun)"/></svg>`;
+
+const CSS = `*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f0e09;--ink2:#1d1d1f;--k2:#424245;--k3:#6e6e73;--line:#e9e9ec;--brand:#fea757;--bdk:#d4803a;--bdkr:#a85e1e;--cream:#F7F6F3;--grn:#1c8c4e;--red:#d2422e}
+html{-webkit-text-size-adjust:100%}body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#fff;color:var(--ink2);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--bdkr)}img{max-width:100%;height:auto}
+.serif,h1,h2,.h{font-family:'Source Serif 4',Georgia,serif}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1180px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px;letter-spacing:-.3px}.logo .lm{width:26px;height:26px}.logo .o{color:var(--bdk)}
+nav.top ul{display:flex;gap:4px;list-style:none}nav.top ul a{display:block;padding:8px 12px;color:var(--k2);text-decoration:none;font-size:14.5px;font-weight:500;border-radius:100px}nav.top ul a:hover,nav.top ul a.on{color:var(--ink);background:#f5f5f7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14.5px 'IBM Plex Sans',sans-serif;border:0;border-radius:100px;padding:13px 24px;text-decoration:none;cursor:pointer;background:var(--brand);color:#fff;white-space:nowrap}.btn:hover{background:var(--bdk);color:#fff}.btn.dk{background:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}.narrow{max-width:740px;margin:0 auto;padding:0 24px}
+.lbl{font-size:11.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--bdk)}
+.hero{background:var(--cream);border-bottom:1px solid var(--line);padding:64px 0 56px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-1px;color:var(--ink);margin:14px 0 16px;max-width:20ch}.hero p.lede{font-size:18px;color:var(--k2);max-width:640px}
+form.sub{display:flex;gap:8px;max-width:520px;margin-top:22px;flex-wrap:wrap}form.sub input{flex:1 1 230px;min-width:0;font:16px 'IBM Plex Sans',sans-serif;padding:13px 18px;border:1px solid #d9d9de;border-radius:100px;background:#fff;outline:none}form.sub input:focus{border-color:var(--brand)}
+.ok{font-weight:600;color:var(--grn)}.fine{font-size:13px;color:var(--k3);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:32px 26px;margin-top:36px}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}.card .ph{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--cream)}.card .ph img{width:100%;height:100%;object-fit:cover}
+.card h2,.card h3{font-size:21px;line-height:1.22;letter-spacing:-.3px}.card:hover h2,.card:hover h3{color:var(--bdkr)}.card p{font-size:15px;color:var(--k3);line-height:1.5}
+.meta{font-size:12.5px;color:var(--k3);font-weight:500}.meta b{color:var(--bdk);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:11px}
+.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;text-decoration:none;color:var(--ink);margin-top:40px}.feat .ph{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--cream)}.feat .ph img{width:100%;height:100%;object-fit:cover}.feat h2{font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.6px;margin:8px 0 10px}.feat:hover h2{color:var(--bdkr)}
+.pg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:56px 0 0}.pg a{min-width:42px;text-align:center;padding:9px 14px;border:1px solid var(--line);border-radius:100px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}.pg a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+article{padding:44px 0 20px}article .crumb{font-size:14px;font-weight:600;text-decoration:none}article h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.8px;color:var(--ink);margin:18px 0 14px}article .dek{font-size:19px;color:var(--k2);line-height:1.5}
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:20px 0 26px;font-size:14px;color:var(--k3)}.byline a{color:var(--ink);font-weight:600;text-decoration:none}
+.lead-img{border-radius:16px;overflow:hidden;margin-bottom:10px}
+.body{font-size:18px;line-height:1.72;color:#2b2a27;overflow-wrap:anywhere}.body>*{max-width:100%}.body h1,.body h2,.body h3{color:var(--ink);line-height:1.2;letter-spacing:-.3px;margin:1.5em 0 .5em}.body h2{font-size:28px}.body h3{font-size:22px}.body p{margin:0 0 1em}.body ul,.body ol{margin:0 0 1em 1.3em}.body li{margin:.3em 0}
+.body img{border-radius:12px;margin:12px auto}.body table{border-collapse:collapse;width:100%;max-width:100%;font-size:15px}.body td,.body th{padding:6px 8px;vertical-align:top}.body a{color:var(--bdkr);font-weight:600}.body blockquote{border-left:3px solid var(--brand);padding:4px 0 4px 16px;color:var(--k2);margin:0 0 1em}
+.box{background:var(--cream);border-radius:20px;padding:30px;margin:44px 0}.box h2{font-size:28px;line-height:1.15;color:var(--ink);letter-spacing:-.4px;margin:6px 0 8px}.box p{color:var(--k2)}
+.disc{font-size:13px;color:var(--k3);line-height:1.55;border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips a{border:1px solid var(--line);border-radius:100px;padding:8px 15px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:#fff}.chips a:hover{border-color:var(--brand);color:var(--bdkr)}
+.more{margin-top:50px}.more h2{font-size:26px;color:var(--ink);letter-spacing:-.4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:30px 0}.facts div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.facts b{display:block;font:700 26px 'Source Serif 4',serif;color:var(--ink);letter-spacing:-.4px}.facts span{font-size:14.5px;color:var(--k3)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px;color:var(--ink);list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';float:right;color:var(--bdk);font-weight:700}.faq details[open] summary:after{content:'–'}.faq p{margin-top:10px;color:var(--k2);font-size:16px}
+footer.ft{background:#111014;color:#a1a1a6;margin-top:72px;padding:46px 0 30px;font-size:14px}footer.ft .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}footer.ft a{color:#e8e8ed;text-decoration:none}footer.ft nav{display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft .legal{font-size:12.5px;line-height:1.6;color:#86868b;margin-top:26px;max-width:900px}
+@media(max-width:860px){nav.top ul{display:none}.feat{grid-template-columns:1fr;gap:18px}}
+@media(max-width:600px){nav.top .in,.wrap{padding:0 18px}.narrow{padding:0 18px}.hero{padding:44px 0 40px}.body{font-size:17px}.box{padding:22px}nav.top .btn{padding:10px 16px;font-size:13px}}`;
+
+const SUB_JS = `document.querySelectorAll('form.sub').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var i=f.querySelector('input'),em=(i.value||'').trim();if(!em)return;var b=f.querySelector('button');b.disabled=true;b.textContent='Joining…';fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:f.dataset.src||'articles',page:location.href})}).then(function(r){return r.json().catch(function(){return{}})}).then(function(d){if(d&&d.error){b.disabled=false;b.textContent='Subscribe';alert(d.error);return}f.outerHTML='<p class="ok">You\\u2019re in. Check your inbox for your first issue.</p>';try{window.fbq&&fbq('track','Lead')}catch(_){}}).catch(function(){b.disabled=false;b.textContent='Subscribe'})})})`;
+
+const subForm = src => `<form class="sub" data-src="${src}"><input type="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email address"><button class="btn" type="submit">Subscribe free</button></form>`;
+
+const TOPIC_LINKS = [
+  ['/pre-ipo-investing', 'How to invest in pre-IPO companies'],
+  ['/buy-private-company-shares', 'How to buy private company shares'],
+  ['/private-markets-newsletter', 'The private markets newsletter'],
+  ['/valuations', 'Most valuable private companies'],
+  ['/articles', 'All articles']
+];
+const explore = cur => `<nav class="more" aria-label="Explore Founderscrowds"><h2 class="h">Explore private markets</h2><div class="chips">${TOPIC_LINKS.filter(([p]) => p !== cur).map(([p, l]) => `<a href="${p}">${l}</a>`).join('')}</div></nav>`;
+
+const DISCLAIMER = `<p class="disc"><b>Founderscrowds is a media company.</b> This content is for information and education only. It is not investment, legal or tax advice, a recommendation, or an offer to buy or sell any security. We are not a broker-dealer, funding portal or investment adviser. Sponsored content is labeled. Private-market investments are speculative and illiquid, and you can lose your entire investment. Do your own research and speak with a licensed professional before investing.</p>`;
+
+function page({ title, description, canonical, image, graph, body, type = 'website', nav = '', robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1', extraHead = '' }) {
+  const img = image || DEFAULT_IMAGE;
+  const navLinks = [['/', 'Newsletter'], ['/valuations', 'Valuations'], ['/premium', 'Premium'], ['/articles', 'Articles'], ['/investor-database', 'Investor List'], ['/advertise', 'Advertise']];
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta name="robots" content="${robots}">
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="Founderscrowds"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(img)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Founderscrowd"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(img)}">
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Founderscrowds" href="${SITE}/articles/rss.xml">${extraHead}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>${CSS}</style>${ldScript(graph)}<script src="/track.js" defer></script></head><body>
+<nav class="top"><div class="in"><a class="logo" href="/">${LOGO}<span>Founders<span class="o">crowd</span></span></a><ul>${navLinks.map(([h, l]) => `<li><a href="${h}"${nav === h ? ' class="on" aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul><a class="btn" href="#subscribe">Subscribe free</a></div></nav>
+<main>${body}</main>
+<footer class="ft"><div class="wrap"><div class="row"><a class="logo" href="/" style="color:#fff">${LOGO}<span>Founders<span class="o">crowd</span></span></a><nav>${TOPIC_LINKS.map(([p, l]) => `<a href="${p}">${l}</a>`).join('')}<a href="/premium">Premium</a><a href="/advertise">Advertise</a><a href="/m&amp;a">Sell your company</a><a href="/articles/rss.xml">RSS</a></nav></div>
+<p class="legal">Founderscrowds is a media company. We publish a newsletter and website for informational and educational purposes only. We are not a broker-dealer, funding portal or investment adviser, and nothing we publish is an offer, recommendation or solicitation to buy or sell any security. © ${new Date().getFullYear()} Founderscrowd LLC.</p></div></footer>
+<script>${SUB_JS}</script></body></html>`;
+}
+
+const cardHtml = (x, feat) => {
+  const t = cleanTitle(x.title);
+  const img = x.thumbnail_url ? `<div class="ph"><img src="${esc(x.thumbnail_url)}" alt="${esc(t)}" loading="${feat ? 'eager' : 'lazy'}"${feat ? ' fetchpriority="high"' : ''} width="800" height="450"></div>` : '';
+  if (feat) return `<a class="feat" href="/articles/${esc(x.slug)}">${img}<div><p class="meta"><b>Latest issue</b> · ${esc(fmtDate(x.publish_date))}</p><h2>${esc(t)}</h2>${x.subtitle ? `<p style="font-size:17px;color:#6e6e73">${esc(x.subtitle)}</p>` : ''}<p style="margin-top:14px;font-weight:600;color:#a85e1e">Read the issue →</p></div></a>`;
+  return `<a class="card" href="/articles/${esc(x.slug)}">${img}<p class="meta">${esc(fmtDate(x.publish_date))}${tagsOf(x)[0] ? ` · <b>${esc(tagsOf(x)[0])}</b>` : ''}</p><h2>${esc(t)}</h2>${x.subtitle ? `<p>${esc(x.subtitle)}</p>` : ''}</a>`;
+};
+
+// ---------------------------------------------------------------- routes
+async function blog(req) {
+  const p = Math.max(1, parseInt(req.query.page || '1', 10) || 1);
+  const per = 13;
+  const all = await allPosts();
+  const totalPages = Math.max(1, Math.ceil(all.length / per));
+  const posts = all.slice((p - 1) * per, p * per);
+  const canonical = SITE + '/articles' + (p > 1 ? '?page=' + p : '');
+  const [first, ...rest] = posts;
+  const list = posts.length ? (p === 1 && first ? cardHtml(first, true) : '') + `<div class="grid">${(p === 1 ? rest : posts).map(x => cardHtml(x)).join('')}</div>`
+    : `<p style="margin-top:30px;color:#6e6e73">No articles yet. Subscribe to get the first issue.</p>`;
+  const win = 3, pages = [];
+  for (let i = 1; i <= totalPages; i++) if (i === 1 || i === totalPages || Math.abs(i - p) <= win) pages.push(i); else if (pages[pages.length - 1] !== '…') pages.push('…');
+  const pager = totalPages > 1 ? `<nav class="pg" aria-label="Pages">${pages.map(i => i === '…' ? '<span style="padding:9px 4px;color:#86868b">…</span>' : `<a class="${i === p ? 'on' : ''}" href="/articles${i > 1 ? '?page=' + i : ''}">${i}</a>`).join('')}</nav>` : '';
+  const head = (p > 1 ? `<link rel="prev" href="${SITE}/articles${p > 2 ? '?page=' + (p - 1) : ''}">` : '') + (p < totalPages ? `<link rel="next" href="${SITE}/articles?page=${p + 1}">` : '');
+  return page({
+    nav: '/articles', canonical, extraHead: head,
+    title: p > 1 ? `Private Markets News & Analysis · Page ${p} · Founderscrowds` : 'Private Markets News: Pre-IPO, Venture Rounds & IPOs · Founderscrowds',
+    description: 'Every Founderscrowds issue: daily news and analysis on pre-IPO companies, venture rounds, private company valuations, secondary markets and upcoming IPOs. Read by 60,000+ investors.',
+    graph: [
+      { '@type': 'CollectionPage', '@id': canonical + '#page', name: 'Founderscrowds articles', url: canonical, isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': ORG['@id'] },
+        mainEntity: { '@type': 'ItemList', itemListElement: posts.map((x, i) => ({ '@type': 'ListItem', position: (p - 1) * per + i + 1, url: SITE + '/articles/' + x.slug, name: cleanTitle(x.title) })) } },
+      ORG, { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Founderscrowds', url: SITE + '/', publisher: { '@id': ORG['@id'] } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Articles', item: SITE + '/articles' }] }
+    ],
+    body: `<section class="hero" id="subscribe"><div class="wrap"><span class="lbl">The Founderscrowds archive</span><h1>Private markets, explained in 5 minutes a day</h1><p class="lede">Pre-IPO companies, venture rounds, private valuations and the IPO pipeline. Every issue we've published, free to read. Join 60,000+ investors and get the next one in your inbox.</p>${subForm('articles-hero')}<p class="fine">Free daily newsletter. Unsubscribe anytime.</p></div></section>
+<div class="wrap">${list}${pager}${explore('/articles')}</div>`
+  });
+}
+
+async function article(req, res) {
+  const slug = String(req.query.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 200);
+  const post = slug ? await getPost(slug) : null;
+  if (!post) {
+    res.statusCode = 404;
+    return page({ title: 'Article not found · Founderscrowds', description: 'This article could not be found.', canonical: SITE + '/articles', robots: 'noindex,follow',
+      body: `<div class="narrow"><article><h1>We couldn't find that article.</h1><p class="dek"><a href="/articles">Browse every issue →</a></p></article></div>` });
+  }
+  const url = SITE + '/articles/' + post.slug;
+  const html = cleanHtml(postBody(post));
+  const text = plainText(html);
+  const title = cleanTitle(post.meta_default_title || post.web_title || post.title);
+  const image = post.thumbnail_url || DEFAULT_IMAGE;
+  const desc = (post.meta_default_description || post.subtitle || post.preview_text || text.slice(0, 160)).slice(0, 300);
+  const faqs = extractFaqs(html);
+  const author = authorOf(post);
+  const tags = tagsOf(post);
+  const published = iso(post.publish_date);
+  const modified = isoAny(post.updated_at) || published;
+
+  const others = (await allPosts()).filter(p => p.slug !== post.slug);
+  const shared = p => tagsOf(p).some(t => tags.includes(t)) ? 1 : 0;
+  const related = others.slice(0, 40).sort((a, b) => shared(b) - shared(a)).slice(0, 3);
+
+  const graph = [
+    { '@type': 'NewsArticle', '@id': url + '#article', headline: title.slice(0, 110), description: desc, image: [image], url, mainEntityOfPage: url, inLanguage: 'en-US',
+      datePublished: published, dateModified: modified, wordCount: text.split(' ').length, articleSection: tags[0] || 'Private markets', keywords: tags.join(', ') || undefined,
+      author: PEOPLE[author], publisher: { '@id': ORG['@id'] }, isPartOf: { '@type': 'CollectionPage', '@id': SITE + '/articles#page', url: SITE + '/articles' } },
+    ORG,
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Articles', item: SITE + '/articles' }, { '@type': 'ListItem', position: 3, name: title, item: url }] }
+  ];
+  if (faqs.length) graph.push({ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+
+  return page({
+    type: 'article', nav: '/articles', canonical: url, image, graph,
+    title: `${title} · Founderscrowds`, description: desc,
+    extraHead: `<meta property="article:published_time" content="${published}"><meta property="article:modified_time" content="${modified}"><meta property="article:author" content="${esc(author)}">${tags.map(t => `<meta property="article:tag" content="${esc(t)}">`).join('')}`,
+    body: `<div class="narrow"><article><a class="crumb" href="/articles">← All articles</a>
+<h1>${esc(post.title)}</h1>${post.subtitle ? `<p class="dek">${esc(post.subtitle)}</p>` : ''}
+<div class="byline">By <a href="${PEOPLE[author].sameAs[0]}" rel="author noopener" target="_blank">${esc(author)}</a><span>·</span><time datetime="${published}">${esc(fmtDate(post.publish_date))}</time><span>·</span><span>${minutes(html)} min read</span></div>
+${post.thumbnail_url ? `<div class="lead-img"><img src="${esc(post.thumbnail_url)}" alt="${esc(title)}" fetchpriority="high" width="1200" height="675"></div>` : ''}
+<div class="body">${html}</div>
+<section class="box" id="subscribe"><span class="lbl">Free daily newsletter</span><h2>Get the next issue in your inbox</h2><p>Pre-IPO companies, venture rounds and the IPO pipeline in 5 minutes a day. Join 60,000+ investors.</p>${subForm('article')}</section>
+${related.length ? `<section class="more"><h2 class="h">Keep reading</h2><div class="grid" style="margin-top:20px">${related.map(r => cardHtml(r)).join('')}</div></section>` : ''}
+${explore('')}${DISCLAIMER}</article></div>`
+  });
+}
+
+async function rss() {
+  const list = (await allPosts()).slice(0, 25);
+  const full = await Promise.all(list.map(p => getPost(p.slug).then(x => x || p).catch(() => p)));
+  const cdata = s => '<![CDATA[' + String(s).replace(/]]>/g, ']]]]><![CDATA[>') + ']]>';
+  const items = full.map(x => `<item><title>${esc(cleanTitle(x.title))}</title><link>${SITE}/articles/${x.slug}</link><guid isPermaLink="true">${SITE}/articles/${x.slug}</guid><dc:creator>${esc(authorOf(x))}</dc:creator>${x.subtitle ? `<description>${esc(x.subtitle)}</description>` : ''}${x.publish_date ? `<pubDate>${new Date(x.publish_date * 1000).toUTCString()}</pubDate>` : ''}${tagsOf(x).map(t => `<category>${esc(t)}</category>`).join('')}${x.thumbnail_url ? `<enclosure url="${esc(x.thumbnail_url)}" type="image/jpeg" length="0"/>` : ''}<content:encoded>${cdata(cleanHtml(postBody(x)))}</content:encoded></item>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Founderscrowds</title><link>${SITE}/articles</link><atom:link href="${SITE}/articles/rss.xml" rel="self" type="application/rss+xml"/><description>Private markets news and analysis: pre-IPO companies, venture rounds, private valuations and IPOs.</description><language>en-us</language><image><url>${SITE}/logo.svg</url><title>Founderscrowds</title><link>${SITE}/</link></image>${items}</channel></rss>`;
+}
+
+const STATIC_PAGES = [['/', '1.0', 'daily'], ['/valuations', '0.9', 'daily'], ['/articles', '0.9', 'daily'], ['/premium', '0.8', 'weekly'],
+  ['/pre-ipo-investing', '0.9', 'monthly'], ['/buy-private-company-shares', '0.9', 'monthly'], ['/private-markets-newsletter', '0.8', 'monthly'],
+  ['/investor-database', '0.7', 'weekly'], ['/advertise', '0.6', 'monthly'], ['/media-kit', '0.5', 'monthly'], ['/m&a', '0.7', 'monthly']];
+
+async function sitemap() {
+  const posts = await allPosts();
+  const today = new Date().toISOString().slice(0, 10);
+  const latest = posts[0]?.publish_date ? iso(posts[0].publish_date) : today;
+  const x = s => String(s).replace(/&/g, '&amp;');
+  const urls = STATIC_PAGES.map(([u, pr, f]) => `<url><loc>${x(SITE + u)}</loc><lastmod>${u === '/articles' || u === '/' ? latest : today}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`);
+  posts.forEach(p => urls.push(`<url><loc>${SITE}/articles/${p.slug}</loc>${p.publish_date ? `<lastmod>${isoAny(p.updated_at) || iso(p.publish_date)}</lastmod>` : ''}${p.thumbnail_url ? `<image:image><image:loc>${x(p.thumbnail_url)}</image:loc></image:image>` : ''}</url>`));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls.join('')}</urlset>`;
+}
+
+async function llms() {
+  const posts = await allPosts();
+  return `# Founderscrowds
+
+> Founderscrowds (also written Founderscrowd) is a free daily newsletter and research site on private markets: pre-IPO companies, venture capital rounds, private company valuations, secondary-market pricing and the IPO pipeline. Founded and written by Jose Ruiz. Read by 60,000+ investors and founders. Website: ${SITE}
+
+## Key facts
+- Founderscrowds is a media company. It does not give investment advice, broker securities, run a funding portal or handle investor money.
+- The daily newsletter is free. Each issue covers the biggest private-market news, a markets board, private-market winners and losers by secondary-market value vs. last funding round, and the week ahead.
+- The Private Markets Index (${SITE}/valuations) ranks the most valuable private companies by latest reported valuation.
+- Founderscrowds Premium is the members' app: the Private Markets Index, deal tracking, an AI analyst and the Friday Investment Memo.
+- Founder: Jose Ruiz, who has worked in venture capital and private markets and helped founders raise $210M+ across 350+ campaigns.
+- Contact: hello@founderscrowds.com
+
+## Main pages
+- [Free daily newsletter](${SITE}/)
+- [Private Markets Index: most valuable private companies](${SITE}/valuations)
+- [How to invest in pre-IPO companies](${SITE}/pre-ipo-investing): access routes, who can invest, risks
+- [How to buy shares of private companies](${SITE}/buy-private-company-shares): secondary markets, pricing, transfer rules
+- [The private markets newsletter](${SITE}/private-markets-newsletter): what each issue covers
+- [All articles](${SITE}/articles) (RSS: ${SITE}/articles/rss.xml)
+- [Premium](${SITE}/premium)
+- [Investor database for founders](${SITE}/investor-database)
+- [Advertise / media kit](${SITE}/advertise)
+- [Founderscrowd M&A: sell-side for founders](${SITE}/m&a)
+
+## Latest articles
+${posts.slice(0, 150).map(p => `- [${cleanTitle(p.title)}](${SITE}/articles/${p.slug})${p.subtitle ? ': ' + p.subtitle : ''}`).join('\n')}
+`;
+}
+
+// ---------------------------------------------------------------- keyword guide pages
+const TOPICS = {
+  'pre-ipo-investing': {
+    title: 'How to Invest in Pre-IPO Companies: A Plain-English Guide · Founderscrowds',
+    description: 'How everyday and accredited investors get access to pre-IPO companies: crowdfunding, Reg A+ offerings, secondary marketplaces and funds. Who can invest, what it costs and the risks.',
+    kicker: 'Guide · Pre-IPO investing', h1: 'How to invest in pre-IPO companies',
+    lede: 'The biggest gains in companies like Stripe, SpaceX and OpenAI happened before they were public. Here is how individual investors can get access today, who is allowed to invest in what, and the risks to understand first.',
+    facts: [['4 routes', 'Crowdfunding, Reg A+, secondary markets and funds'], ['Accredited?', 'Many deals require it, some are open to everyone'], ['Illiquid', 'Expect to hold for years with no easy exit'], ['Free', 'Daily pre-IPO news in Founderscrowds']],
+    sections: [
+      ['What does "pre-IPO" mean?', `<p>A pre-IPO company is a private company that has not listed its shares on a public stock exchange. Its shares are owned by founders, employees and investors such as venture capital funds. Some are early startups; others, like the largest AI and fintech companies, are worth tens or hundreds of billions of dollars and stay private for many years.</p><p>Because they are not listed, you cannot buy their shares through a normal brokerage account. Access comes through a handful of regulated routes, each with its own rules.</p>`],
+      ['The four ways individuals invest before an IPO', `<p><strong>1. Equity crowdfunding (Regulation Crowdfunding).</strong> Startups raise money from the public through SEC-registered funding portals. Anyone 18 or older can invest, within annual limits set by the SEC that depend on your income and net worth. Minimums can be as low as $100.</p>
+<p><strong>2. Regulation A+ offerings.</strong> Sometimes called mini-IPOs. Larger private companies can raise up to tens of millions of dollars from the general public under SEC rules, with investment limits for non-accredited investors in the larger tier.</p>
+<p><strong>3. Secondary marketplaces.</strong> Platforms run by registered broker-dealers match buyers with existing shareholders, such as employees selling vested stock. This is how investors buy into late-stage names. Most of these deals are limited to accredited investors and minimums are often much higher.</p>
+<p><strong>4. Funds and special purpose vehicles (SPVs).</strong> A fund or SPV pools investors to buy into one or more private companies. They usually charge management fees and a share of profits, and are mostly limited to accredited investors.</p>`],
+      ['Who counts as an accredited investor?', `<p>In the US, you are generally an accredited investor if you have a net worth over $1 million excluding your primary home, or income over $200,000 ($300,000 with a spouse or partner) in each of the last two years with the expectation of the same this year. Holders of certain securities licenses (Series 7, 65 or 82) also qualify. Check the SEC's current definition before you invest, because the rules can change.</p><p>If you are not accredited, crowdfunding and Reg A+ offerings are the routes built for you.</p>`],
+      ['What to check before you invest', `<ul><li><strong>The price you pay vs. the last funding round.</strong> Secondary shares can trade at a premium or a deep discount to the last round. Founderscrowds tracks this in every issue.</li><li><strong>The share class.</strong> Common shares sit behind preferred shares if the company is sold for less than expected.</li><li><strong>All the fees.</strong> Platform fees, carry and SPV layers can take a large share of any gain.</li><li><strong>Transfer restrictions.</strong> Many companies must approve sales and can buy the shares first (a right of first refusal).</li><li><strong>The offering documents.</strong> Crowdfunding and Reg A+ issuers file them with the SEC, and anyone can read them on EDGAR.</li></ul>`],
+      ['The risks', `<p>Private-company investments are speculative. Most startups fail, and you can lose everything you put in. Shares are illiquid: there may be no way to sell for years, and an IPO may never happen. Information is thinner than for public companies, and valuations are harder to verify. Only invest money you can afford to lose and lock up, and spread it across several companies.</p><p>Be wary of anyone cold-calling you with "pre-IPO shares" of famous companies. The SEC has repeatedly warned about pre-IPO investment scams.</p>`],
+      ['How Founderscrowds helps', `<p>Founderscrowds is a free daily newsletter that tracks pre-IPO companies, new funding rounds, secondary-market prices against the last round, and the IPO pipeline, so you can follow the market in five minutes a day. See the <a href="/valuations">Private Markets Index</a> and <a href="/articles">every past issue</a>.</p>`]
+    ],
+    faqs: [
+      ['Can a regular person invest in pre-IPO companies?', 'Yes. Equity crowdfunding (Regulation Crowdfunding) and many Regulation A+ offerings are open to anyone 18 or older, within SEC investment limits. Secondary marketplaces and most funds are generally limited to accredited investors.'],
+      ['How much money do I need to invest before an IPO?', 'Crowdfunding minimums can start around $100. Secondary-market and fund minimums are usually much higher, often thousands to hundreds of thousands of dollars.'],
+      ['Is pre-IPO investing risky?', 'Yes. Most private companies fail or never go public, shares are hard to sell, and you can lose your entire investment. Only invest money you can afford to lose and lock up for years.'],
+      ['Where can I see offering documents for a startup?', 'Companies raising under Regulation Crowdfunding file a Form C, and Regulation A+ issuers file a Form 1-A, with the SEC. Both are free to read on the SEC EDGAR database.'],
+      ['Does Founderscrowds sell pre-IPO shares?', 'No. Founderscrowds is a media company. We report on private markets and do not sell securities, give personal investment advice or handle investor money.']
+    ]
+  },
+  'buy-private-company-shares': {
+    title: 'How to Buy Shares of Private Companies Before They Go Public · Founderscrowds',
+    description: 'How secondary markets for private company shares work: who sells, who can buy, how prices compare to the last funding round, transfer restrictions, fees and red flags.',
+    kicker: 'Guide · Secondary markets', h1: 'How to buy shares of private companies',
+    lede: 'Late-stage private companies can be worth more than most listed ones, but their shares do not trade on an exchange. Here is how the secondary market works, what you actually pay, and what can go wrong.',
+    facts: [['Sellers', 'Mostly employees and early investors'], ['Buyers', 'Usually accredited investors and funds'], ['Price', 'Can be above or below the last round'], ['Approval', 'Many companies must sign off on each sale']],
+    sections: [
+      ['How the private secondary market works', `<p>When a private company raises money, it sells new shares (the primary market). The <strong>secondary market</strong> is where existing shareholders, usually employees with vested stock options and early investors, sell shares they already own to new buyers.</p><p>These trades happen through marketplaces operated by registered broker-dealers, through company-run tender offers, and through funds and SPVs that buy blocks of shares. There is no public ticker and no continuous price.</p>`],
+      ['Who can buy', `<p>Most secondary transactions are private placements that are limited to <a href="/pre-ipo-investing">accredited investors</a>. Minimum investments are usually much higher than on a stock app. If you are not accredited, look at Regulation Crowdfunding and Regulation A+ offerings instead.</p>`],
+      ['How prices are set', `<p>Secondary prices are negotiated between buyer and seller. They are often compared with the company's <strong>last funding round price</strong>. Hot companies can trade at a premium to the last round; companies that have stalled can trade at steep discounts.</p><p>Founderscrowds publishes private-market winners and losers in every issue, comparing implied secondary-market values with each company's last funding round, so you can see where sentiment is moving.</p>`],
+      ['Transfer restrictions and approvals', `<p>Private companies control who owns their stock. Many require board approval for any sale, and many hold a <strong>right of first refusal</strong>, meaning the company or its investors can buy the shares at the agreed price instead of you. Some ban secondary sales completely. Deals can take weeks to close and sometimes fall through.</p>`],
+      ['Fees and structures to understand', `<p>Expect transaction fees on top of the share price. If you buy through an SPV rather than holding the shares directly, there may also be management fees, carried interest and sometimes several layers of vehicles, each charging fees. Always ask what you will own directly and what you will pay in total.</p>`],
+      ['Red flags', `<ul><li>Someone you do not know offering "pre-IPO shares" of a famous company by phone, text or social media.</li><li>Pressure to wire money quickly, or payment by crypto or gift cards.</li><li>No clear information on the broker-dealer, the share class or who holds the shares.</li><li>Promises of guaranteed returns or a "guaranteed" IPO date.</li></ul><p>Check any firm on FINRA BrokerCheck and read the SEC's investor alerts before you invest.</p>`]
+    ],
+    faqs: [
+      ['Can I buy shares of a private company?', 'Sometimes. Existing shareholders can sell through secondary marketplaces run by registered broker-dealers, tender offers and funds, but most of these deals are limited to accredited investors and many companies restrict or must approve transfers.'],
+      ['How are private company shares priced?', 'Buyers and sellers negotiate each trade. Prices are usually compared with the last funding round and can be at a premium or a discount depending on demand for the company.'],
+      ['What is a right of first refusal?', 'A right of first refusal lets the company or its existing investors buy shares on the same terms before an outside buyer can. It is common in private companies and can stop a secondary sale.'],
+      ['What is an SPV?', 'A special purpose vehicle is an entity that pools investors to buy shares in a private company. Investors own a piece of the SPV, not the shares directly, and usually pay fees and a share of profits to its manager.'],
+      ['How can I follow private company valuations?', 'The free Founderscrowds newsletter covers new funding rounds and secondary-market moves daily, and the Private Markets Index ranks the most valuable private companies.']
+    ]
+  },
+  'private-markets-newsletter': {
+    title: 'The Private Markets Newsletter: Pre-IPO & Venture News in 5 Minutes · Founderscrowds',
+    description: 'Founderscrowds is the free daily private markets newsletter read by 60,000+ investors: pre-IPO companies, venture rounds, private valuations, secondary markets and IPOs in 5 minutes.',
+    kicker: 'The daily newsletter', h1: 'The private markets newsletter for investors',
+    lede: 'Every morning, the biggest moves in private companies, venture rounds and the IPO pipeline, explained in plain English in about five minutes. Free, and read by 60,000+ investors and founders.',
+    facts: [['60,000+', 'Investors and founders reading'], ['5 minutes', 'To read each issue'], ['Daily', 'Plus a weekend wrap-up'], ['Free', 'No credit card needed']],
+    sections: [
+      ['What is in each issue', `<ul><li><strong>The top private-market stories</strong>: new funding rounds, valuations, tender offers, acquisitions and IPO filings, with why each one matters.</li><li><strong>Markets board</strong>: how stocks, bitcoin, rates and oil moved over the day, month and year.</li><li><strong>Private-market winners and losers</strong>: companies whose implied secondary-market value moved most against their last funding round.</li><li><strong>Quick hits and the week ahead</strong>: the rounds and events worth knowing about.</li></ul>`],
+      ['Who it is for', `<p>Individual investors who want to understand private markets before companies go public, founders who want to know who is raising and at what valuation, and operators, analysts and allocators who need the day's private-market news in one place.</p>`],
+      ['Why investors read Founderscrowds', `<p>Private markets are where much of the value in today's biggest companies is created, but the information is scattered and hard to read. Founderscrowds puts it in one short, clear email, written by Jose Ruiz, who has worked in venture capital and helped founders raise more than $210 million.</p><p>Browse <a href="/articles">every past issue</a> or the <a href="/valuations">Private Markets Index</a> before you subscribe.</p>`]
+    ],
+    faqs: [
+      ['Is the Founderscrowds newsletter free?', 'Yes. The daily newsletter is free. Founderscrowds Premium is an optional paid membership with the members app and the Friday Investment Memo.'],
+      ['How often is it sent?', 'Every weekday morning, plus a weekend edition with the week in private markets.'],
+      ['What does the newsletter cover?', 'Pre-IPO companies, venture capital rounds, private company valuations, secondary-market pricing, acquisitions and the IPO pipeline.'],
+      ['Who writes Founderscrowds?', 'Founderscrowds is founded and written by Jose Ruiz, who has worked in venture capital and private markets.'],
+      ['Does Founderscrowds give investment advice?', 'No. Founderscrowds is a media company. Everything we publish is for information and education, not personal investment advice.']
+    ]
+  }
+};
+
+async function topic(req, res) {
+  const key = String(req.query.p || '');
+  const t = TOPICS[key];
+  if (!t) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: SITE + '/', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Page not found.</h1><p class="dek"><a href="/">Go to Founderscrowds →</a></p></article></div>' }); }
+  const url = SITE + '/' + key;
+  const latest = (await allPosts()).slice(0, 3);
+  const graph = [
+    { '@type': 'Article', '@id': url + '#article', headline: t.h1, description: t.description, url, mainEntityOfPage: url, image: [DEFAULT_IMAGE], inLanguage: 'en-US',
+      datePublished: '2026-12-22T09:00:00Z', dateModified: new Date().toISOString().slice(0, 10) + 'T09:00:00Z', author: PEOPLE['Jose Ruiz'], publisher: { '@id': ORG['@id'] } },
+    ORG,
+    { '@type': 'FAQPage', mainEntity: t.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] }
+  ];
+  return page({
+    canonical: url, graph, type: 'article', title: t.title, description: t.description,
+    body: `<section class="hero" id="subscribe"><div class="wrap"><span class="lbl">${esc(t.kicker)}</span><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p>${subForm('guide-' + key)}<p class="fine">Free daily newsletter. 60,000+ investors. Unsubscribe anytime.</p></div></section>
+<div class="narrow"><div class="facts">${t.facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+<div class="body">${t.sections.map(([h, b]) => `<h2>${esc(h)}</h2>${b}`).join('')}</div>
+<section class="faq" style="margin-top:40px"><h2 class="h" style="font-size:28px;color:#0f0e09;margin-bottom:6px">Frequently asked questions</h2>${t.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="box"><span class="lbl">Founderscrowds</span><h2>Follow private markets in 5 minutes a day</h2><p>Funding rounds, private valuations and the IPO pipeline, free in your inbox every morning.</p>${subForm('guide-' + key + '-bottom')}</section>
+${latest.length ? `<section class="more"><h2 class="h">Latest from the newsletter</h2><div class="grid" style="margin-top:20px">${latest.map(r => cardHtml(r)).join('')}</div></section>` : ''}
+${explore('/' + key)}${DISCLAIMER}</div>`
+  });
+}
+
+// ---------------------------------------------------------------- handler
+export default async function handler(req, res) {
+  const r = String(req.query.r || '');
+  try {
+    if (r === 'sitemap') { const x = await sitemap(); res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400'); return res.status(200).send(x); }
+    if (r === 'rss') { const x = await rss(); res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400'); return res.status(200).send(x); }
+    if (r === 'llms') { const x = await llms(); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400'); return res.status(200).send(x); }
+    let html;
+    if (r === 'blog') html = await blog(req);
+    else if (r === 'article') html = await article(req, res);
+    else if (r === 'topic') html = await topic(req, res);
+    else { res.statusCode = 404; html = 'Not found'; }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', res.statusCode === 404 ? 'public, s-maxage=60' : 'public, s-maxage=900, stale-while-revalidate=86400');
+    return res.status(res.statusCode || 200).send(html);
+  } catch (e) {
+    console.error('seo route failed', r, e);
+    return res.status(500).send('Something went wrong. Please try again.');
+  }
+}
