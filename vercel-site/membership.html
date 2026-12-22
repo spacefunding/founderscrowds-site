@@ -38,7 +38,9 @@ section{padding:46px 0}
 .price{display:block;font-size:13.5px;color:var(--k3);margin-top:12px}
 .logos{margin-top:46px;text-align:center}
 .logos small{font-size:13.5px;color:var(--k3)}
-.logos .row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 38px;margin-top:16px;font-weight:800;font-size:19px;letter-spacing:-.3px;color:#3f3f46;opacity:.75}
+.logos .row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px 40px;margin-top:18px;font-weight:700;font-size:19px;letter-spacing:-.4px;color:#52525b}
+.logos .lg{display:inline-flex;align-items:center;gap:8px;filter:grayscale(1);opacity:.8}
+.logos .lg svg{width:24px;height:24px;fill:currentColor}
 
 /* cards */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 24px}
@@ -115,6 +117,7 @@ summary:after{content:'+';position:absolute;right:4px;top:14px;font-size:22px;fo
 details[open] summary:after{content:'–'}
 details p{font-size:15px;padding-bottom:6px}
 
+.nyse{margin:0 0 22px}.nyse img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 18px 50px rgba(15,14,9,.12)}.nyse figcaption{font-size:13px;color:var(--k3);margin-top:10px;text-align:center}
 .final{text-align:center;padding:60px 0 70px}
 .final h2{max-width:620px;margin-left:auto;margin-right:auto}
 .final p{max-width:540px;margin:0 auto 26px}
@@ -144,7 +147,7 @@ footer p{font-size:12px;color:#a1a1aa;max-width:760px;margin:0 auto}
   <a class="cta" href="/checkout?plan=monthly&amp;placement=hero">Become a member <i>→</i></a>
   <span class="price">$100/month, cancel anytime</span>
   <div class="logos"><small>Join 60,000+ investors and founders who follow the companies we cover, including:</small>
-   <div class="row"><span>SpaceX</span><span>Stripe</span><span>Anthropic</span><span>OpenAI</span><span>Databricks</span><span>Anduril</span></div></div>
+   <div class="row"><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 7.417C8.882 8.287 1.89 14.75.321 16.28L0 16.583h2.797C10.356 9.005 21.222 7.663 24 7.417zm-17.046 6.35c-.472.321-.945.68-1.398 1.02l2.457 1.796h2.778zM2.948 10.8H.189l3.25 2.381c.473-.321 1.02-.661 1.512-.945Z"/></svg>SpaceX</span><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg>Stripe</span><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>Anthropic</span><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg>Databricks</span><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg>Perplexity</span><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></svg>Revolut</span></div></div>
  </div>
 </section>
 
@@ -207,7 +210,7 @@ footer p{font-size:12px;color:#a1a1aa;max-width:760px;margin:0 auto}
 
 <section>
  <div class="w">
-  <h2>Meet your analyst.</h2>
+  <h2>Meet the founder.</h2>
   <div class="edu">
    <img src="jose-founderscrowds.jpg" alt="Jose Ruiz, founder of Founderscrowds" width="150" height="150" loading="lazy">
    <div><b>Jose Ruiz</b><small>Founder, Founderscrowds</small>
@@ -225,6 +228,15 @@ footer p{font-size:12px;color:#a1a1aa;max-width:760px;margin:0 auto}
    <div><b>People start asking you.</b><p>You're the one in the room who already read the memo on the company everyone's talking about.</p></div>
    <div><b>You stop collecting and start deciding.</b><p>Saved posts and forwarded decks turn into a watchlist, a process and clear reasons to say yes or no.</p></div>
   </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <h2>Get the insights <span class="hl">as an insider.</span></h2>
+  <figure class="nyse"><img src="jose-nyse.jpg" alt="Jose Ruiz, founder of Founderscrowds, at the New York Stock Exchange" width="1600" height="1200" loading="lazy"><figcaption>Jose Ruiz at the New York Stock Exchange.</figcaption></figure>
+  <p>Founderscrowds is built by people who work inside private markets every day, alongside founders, funds and capital raises. As a member, you read the same companies, numbers and deal details we study, without needing the right network to get them.</p>
+  <div class="center" style="margin-top:22px"><a class="cta" href="/checkout?plan=monthly&amp;placement=insider">Become a member <i>→</i></a><span class="price">$100/month, cancel anytime</span></div>
  </div>
 </section>
 
