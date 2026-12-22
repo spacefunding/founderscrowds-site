@@ -73,7 +73,7 @@ const fmtDate = t => t ? new Date(t * 1000).toLocaleDateString('en-US', { month:
 const iso = t => t ? new Date(t * 1000).toISOString() : '';
 const isoAny = v => !v ? '' : typeof v === 'number' ? iso(v) : (isNaN(Date.parse(v)) ? '' : new Date(v).toISOString());
 // Search titles read better without the leading emoji the inbox subject uses.
-const cleanTitle = s => String(s || '').replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').replace(/\s*\.\.\.\s*$/, '').replace(/\s*[|·–-]\s*Founderscrowds?\s*$/i, '').trim();
+const cleanTitle = s => String(s || '').replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]+$/u, '').replace(/\s*\.\.\.\s*$/, '').replace(/\s*[|·–-]\s*Founderscrowds?\s*$/i, '').trim();
 const plainText = h => String(h || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|&#8217;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/\s+/g, ' ').trim();
 const minutes = h => Math.max(1, Math.round(plainText(h).split(' ').length / 230));
