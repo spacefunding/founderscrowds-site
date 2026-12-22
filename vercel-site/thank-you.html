@@ -31,6 +31,16 @@ h1 em{color:var(--brand)}
 .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;border-radius:100px;text-decoration:none;padding:14px 28px;background:var(--brand);color:var(--ink)}
 .foot{color:var(--k3);font-size:12.5px;margin-top:26px;max-width:560px;text-align:center}
 @media(max-width:520px){.card{padding:34px 22px}h1{font-size:29px}}
+.q{display:none;text-align:left;border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 28px;background:#fcfcfb}
+.q.show{display:block}
+.q h3{font-size:18px;margin-bottom:4px;color:var(--ink)}
+.q .qs{font-size:14px;color:#6e6e73;margin-bottom:14px}
+.q label{display:block;font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid #e2e2e6;background:#fff;border-radius:100px;padding:8px 13px;font:500 13.5px inherit;font-family:inherit;cursor:pointer;color:#424245}
+.chips button.on{border-color:#fea757;background:#fff4e8;color:#0f0e09}
+.q .save{margin-top:18px;border:0;border-radius:100px;background:var(--ink);color:#fff;font:600 14.5px inherit;font-family:inherit;padding:12px 22px;cursor:pointer}
+.q .ok{display:none;color:#15803d;font-weight:600;font-size:14.5px;margin-top:14px}
 </style>
 <script src="/track.js"></script>
 <!-- Meta Pixel Code -->
@@ -59,7 +69,19 @@ src="https://www.facebook.com/tr?id=1477033617423363&ev=PageView&noscript=1"
   <h1>Welcome to <em>Founderscrowds</em></h1>
   <p class="lead">Thank you for joining. Your receipt is on its way to your inbox.</p>
   <div class="plan" id="plan" hidden></div>
-  <div class="steps">
+ <div class="q" id="q">
+  <h3>One minute to set up your account</h3>
+  <p class="qs">So your memos, Index and alerts start with what matters to you.</p>
+  <label>Which sectors do you want to follow?</label>
+  <div class="chips" data-k="sectors" data-many="1"><button>AI</button><button>Aerospace &amp; space</button><button>Defense</button><button>Fintech</button><button>Data &amp; software</button><button>Health &amp; biotech</button><button>Energy &amp; climate</button><button>Robotics</button><button>Consumer</button><button>Crypto</button></div>
+  <label>How much do you plan to invest in private markets each year?</label>
+  <div class="chips" data-k="annual_amount"><button>Nothing yet</button><button>Under $10K</button><button>$10K – $50K</button><button>$50K – $250K</button><button>$250K – $1M</button><button>$1M+</button></div>
+  <label>Typical check size per deal</label>
+  <div class="chips" data-k="check_size"><button>Under $1K</button><button>$1K – $5K</button><button>$5K – $25K</button><button>$25K – $100K</button><button>$100K+</button></div>
+  <button class="save" type="button" id="qSave">Save my preferences</button>
+  <div class="ok" id="qOk">Saved. Your account is set up around these.</div>
+ </div>
+ <div class="steps">
     <div class="step"><div class="n">1</div><div><b>Check your inbox</b><span>Your Stripe receipt and a welcome email from us. If you don't see them, look in promotions or spam.</span></div></div>
     <div class="step"><div class="n">2</div><div><b>You're first in line</b><span>The Founderscrowds app opens in the coming days. As a member, you'll get access before anyone else.</span></div></div>
     <div class="step"><div class="n">3</div><div><b>Questions? Just reply</b><span>Reply to any of our emails and Jose or the team will answer you personally.</span></div></div>
@@ -67,6 +89,25 @@ src="https://www.facebook.com/tr?id=1477033617423363&ev=PageView&noscript=1"
   <a class="btn" href="/">Back to Founderscrowds →</a>
 </main>
 <p class="foot">14-day money-back guarantee. Founderscrowds is a media company, not a broker-dealer or investment adviser.</p>
+<script>
+/* After payment: ask the questions we skipped before checkout. */
+(function(){
+ var P={};try{P=JSON.parse(localStorage.getItem('fc_profile_v2')||'{}')}catch(e){}
+ var A={};
+ document.querySelectorAll('.chips').forEach(function(g){var k=g.dataset.k,many=g.dataset.many;
+  g.querySelectorAll('button').forEach(function(b){b.type='button';b.onclick=function(){
+   if(many){b.classList.toggle('on');A[k]=[].map.call(g.querySelectorAll('.on'),function(x){return x.textContent});}
+   else{g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});A[k]=b.textContent;}};});});
+ window.fcShowQ=function(email){if(email)P.email=email;if(P.email)document.getElementById('q').classList.add('show');};
+ document.getElementById('qSave').onclick=function(){
+  if(!P.email)return;var prof={};Object.keys(A).forEach(function(k){prof[k]=Array.isArray(A[k])?A[k].join(', '):A[k];});
+  if(!Object.keys(prof).length)return;
+  Object.keys(A).forEach(function(k){P[k]=A[k]});try{localStorage.setItem('fc_profile_v2',JSON.stringify(P))}catch(e){}
+  fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:P.email,source:'post_purchase',profile:prof})}).catch(function(){});
+  this.style.display='none';document.getElementById('qOk').style.display='block';};
+ if(P.email)window.fcShowQ();
+})();
+</script>
 <script>
 /* Conversion tracking: fires once per paid Stripe session (refreshing the page does not double count). */
 (function(){
@@ -77,6 +118,7 @@ src="https://www.facebook.com/tr?id=1477033617423363&ev=PageView&noscript=1"
     .then(function(r){return r.ok?r.json():null})
     .then(function(o){
       if(!o||!o.paid) return;
+      if(window.fcShowQ) window.fcShowQ(o.email);
       var el=document.getElementById('plan'); el.textContent=o.label; el.hidden=false;
       var key='fc_conv_'+o.id;
       try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,'1'); }catch(e){}

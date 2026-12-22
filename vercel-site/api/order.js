@@ -45,6 +45,7 @@ export default async function handler(req, res) {
       mode: d.mode,
       value: (d.amount_total || 0) / 100,
       currency: String(d.currency || 'usd').toUpperCase(),
+      email: paid ? String((d.customer_details && d.customer_details.email) || d.customer_email || '') : '',
     });
   } catch (e) { return res.status(502).json({ error: 'Could not reach Stripe' }); }
 }

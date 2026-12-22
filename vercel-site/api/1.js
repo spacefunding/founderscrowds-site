@@ -11,13 +11,12 @@ brief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>'};
 const STEPS=[
 {id:'email',type:'email',k:'Let\'s get started',q:'What\'s your <em>email?</em>',sub:'Your free daily newsletter and your personalized plan will go here.'},
-{id:'name',type:'text',k:'Step 1 of 6',q:'First, what should we <em>call you?</em>',sub:'We\'ll use it to personalize your newsletter and plan.',ph:'Your first name'},
+{id:'name',type:'text',k:'Step 1 of 4',q:'First, what should we <em>call you?</em>',sub:'We\'ll use it to personalize your newsletter and plan.',ph:'Your first name'},
 {id:'investor_type',type:'one',k:'About you',q:'Which best describes you, {name}?',opts:[['Individual investor','Investing my own money',I.user],['Angel investor','I write checks into startups',I.angel],['Founder','Building or raising for a company',I.rocket],['Family office or wealth advisor','Investing for others',I.bank],['VC or fund professional','Working at a fund',I.chart],['Operator or professional','I follow the space for work',I.brief],['Just curious','Learning how private markets work',I.eye]]},
 {id:'experience',type:'one',k:'Experience',q:'How long have you invested in <em>private markets?</em>',opts:[['I haven\'t yet'],['Less than 1 year'],['1–3 years'],['3–10 years'],['10+ years']]},
-{id:'annual_amount',type:'one',k:'Capital',q:'How much do you plan to invest in private markets <em>each year?</em>',opts:[['Nothing yet'],['Under $10K'],['$10K – $50K'],['$50K – $250K'],['$250K – $1M'],['$1M+']]},
-{id:'sectors',type:'many',k:'Sectors',q:'Which sectors do you want <em>deals in?</em>',sub:'We\'ll prioritize these in your plan.',grid:1,opts:[['AI'],['Aerospace & space'],['Defense'],['Fintech'],['Data & software'],['Health & biotech'],['Energy & climate'],['Robotics'],['Consumer'],['Crypto']]},
 {id:'goal',type:'one',k:'Your goal',q:'What\'s your main goal right now?',opts:[['Find investment opportunities'],['Learn how private markets work'],['Track companies and valuations'],['Raise money for my startup'],['Build my investor network']]},
 {id:'_wk',type:'week'},
+{id:'_m',type:'match'},
 {id:'_plan',type:'plan'}];
 const CO={Anthropic:['A','#cc785c','$965B','AI'],OpenAI:['AI','#0a8a6f','$852B','AI'],SpaceX:['SX','#1b2a4a','$1.77T','Aerospace & space'],Anduril:['AL','#3a3b40','$60B','Defense'],Stripe:['S','#635bff','$159B','Fintech'],Ramp:['R','#c9a90f','$32B','Fintech'],Databricks:['db','#ee3d2b','$134B','Data & software'],Perplexity:['P','#20808d','$20B','AI']};
 let P=load(),idx=0,origin='subscribe',plan='monthly';
@@ -36,7 +35,7 @@ el.querySelector('.ob-x').onclick=()=>close();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('show'))close();});
 function skip(s){return s.id==='email'&&P.email;}
 function open(from){origin=from;el.classList.add('show');document.body.style.overflow='hidden';try{if(!history.state||!history.state.fcOb)history.pushState({fcOb:1},'');}catch(e){}
- fast=from==='premium';let j=0;if(P.done||(fast&&P.email)){j=STEPS.findIndex(s=>s.type==='plan');}else if(fast){j=0;}else{while(j<STEPS.length&&(skip(STEPS[j])||(STEPS[j].id&&STEPS[j].id[0]!=='_'&&P[STEPS[j].id]!=null&&STEPS[j].type!=='email')))j++;if(j>=STEPS.length-1)j=0;}
+ fast=from==='premium';let j=0;if(P.done&&!fast){location.href='/membership';return;}if(P.done||(fast&&P.email)){j=STEPS.findIndex(s=>s.type==='plan');}else if(fast){j=0;}else{while(j<STEPS.length&&(skip(STEPS[j])||(STEPS[j].id&&STEPS[j].id[0]!=='_'&&P[STEPS[j].id]!=null&&STEPS[j].type!=='email')))j++;if(j>=STEPS.length-1)j=0;}
  render(j);}
 function close(fromPop){if(!el.classList.contains('show'))return;el.classList.remove('show');document.body.style.overflow='';clearInterval(cdT);if(fromPop!==true){try{if(history.state&&history.state.fcOb)history.back();}catch(e){}}}
 addEventListener('popstate',()=>{if(el.classList.contains('show'))close(true);});
@@ -59,9 +58,9 @@ function render(j){
   h=`<div class="ob-step"><h2>${fill(s.q)}</h2><div class="ob-chart"><div class="ck">Opportunities researched in year one</div>${chartSVG()}<div class="lg"><span><i></i><b>With Founderscrowd</b></span><span><i class="g"></i>On your own</span></div><div class="ill">Illustrative, based on one researched opportunity per week.</div></div><p class="ob-sub">${s.p}</p><button class="ob-go" id="obNext">Continue</button></div>`;
  }else if(s.type==='match'){
   const sec=(P.sectors&&P.sectors[0])||'private markets';
-  h=`<div class="ob-step"><div class="ob-big" id="obPct">0%</div><h2 style="font-size:24px;margin-top:10px">Building your plan for ${sec} opportunities…</h2><div class="ob-prog"><i id="obPr"></i></div><div class="ob-checks"><div class="ck">Analyzing your answers</div>${['Investor profile','Risk & check size','Sector matching','Opportunity shortlist'].map(x=>`<div class="it">${x}<span>✓</span></div>`).join('')}</div></div>`;
+  h=`<div class="ob-step"><div class="ob-big" id="obPct">0%</div><h2 style="font-size:24px;margin-top:10px">Matching you with investors like you…</h2><div class="ob-prog"><i id="obPr"></i></div><div class="ob-checks"><div class="ck">Analyzing your answers</div>${['Investor profile','Experience level','Goal matching','Your Premium plan'].map(x=>`<div class="it">${x}<span>✓</span></div>`).join('')}</div></div>`;
  }else if(s.type==='week'){h=weekHTML();
- }else if(s.type==='plan'){save();goPage();return;}
+ }else if(s.type==='plan'){P.done=1;save();location.href='/membership';return;}
  main.innerHTML=h;const cd=el.querySelector('.ob-card');if(cd)cd.classList.toggle('co-wide',s.type==='plan');wire(s);
 }
 function wire(s){
@@ -112,11 +111,11 @@ function persona(){
 function deals(){const sec=P.sectors||[];let d=Object.keys(CO).filter(n=>sec.some(s=>CO[n][3]===s||(s==='AI'&&CO[n][3]==='AI')));Object.keys(CO).forEach(n=>{if(!d.includes(n))d.push(n);});return d.slice(0,4);}
 /* ---------- Step: your first 7 days (personalized chart) ---------- */
 function weekHTML(){
- const sec=(P.sectors&&P.sectors[0])||'private markets';
- return `<div class="ob-step wk"><h2>${nm()}, investors like you are <em>7 days</em> from a real edge in ${sec}.</h2>
+ const sec='private markets';
+ return `<div class="ob-step wk"><h2>${nm()}, investors like you are <em>7 days</em> from a real edge in private markets.</h2>
  <div class="ob-chart wk-c"><div class="ck">Your first week with Founderscrowds</div>${weekSVG()}
  <div class="lg"><span><i></i><b>With Founderscrowds</b></span><span><i class="g"></i>On your own</span></div></div>
- <p class="ob-sub wk-p">In your first week you get five daily briefs, your first Friday Investment Memo and a watchlist built around ${sec}. Most people trying to follow private markets alone spend that week piecing together headlines.</p>
+ <p class="ob-sub wk-p">In your first week you get five daily briefs, your first Friday Investment Memo and the Private Markets Index of the companies everyone is watching. Most people trying to follow private markets alone spend that week piecing together headlines.</p>
  <button class="ob-go brand" id="obNext">See my plan →</button><p class="wk-ill">Illustration of what your first week covers.</p></div>`;
 }
 function weekSVG(){
@@ -125,7 +124,7 @@ function weekSVG(){
  const sm=a=>{let d='M'+px(0)+' '+y(a[0]);for(let i=1;i<a.length;i++){const x0=px(i-1),x1=px(i),c=(x1-x0)/2;d+=` C${x0+c} ${y(a[i-1])} ${x1-c} ${y(a[i])} ${x1} ${y(a[i])}`;}return d;};
  const grid=[0,33,66,100].map(v=>`<line x1="28" x2="${W-28}" y1="${y(v)}" y2="${y(v)}" stroke="#e7e7ec"/>`).join('');
  const days=[0,2,4,6].map(i=>`<text x="${px(i)}" y="${H-8}" font-size="12.5" text-anchor="${i===0?'start':i===6?'end':'middle'}" fill="${i===6?'#0f0e09':'#86868b'}" font-weight="${i===6?700:500}">Day ${i+1}</text>`).join('');
- const marks=[[0,'First brief'],[2,'Your sectors mapped'],[4,'Friday memo'],[6,'Your edge']].map(([i,t],k)=>`<g class="obm" style="opacity:0;transition:opacity .45s"><circle cx="${px(i)}" cy="${y(us[i])}" r="${i===6?7:5}" fill="#fea757" stroke="#fff" stroke-width="2.5"/><text x="${i===6?px(i)-4:px(i)}" y="${y(us[i])-15}" font-size="12.5" text-anchor="${i===0?'start':i===6?'end':'middle'}" fill="${i===6?'#0f0e09':'#6e6e73'}" font-weight="${i===6?700:600}">${t}</text></g>`).join('');
+ const marks=[[0,'First brief'],[2,'The Index'],[4,'Friday memo'],[6,'Your edge']].map(([i,t],k)=>`<g class="obm" style="opacity:0;transition:opacity .45s"><circle cx="${px(i)}" cy="${y(us[i])}" r="${i===6?7:5}" fill="#fea757" stroke="#fff" stroke-width="2.5"/><text x="${i===6?px(i)-4:px(i)}" y="${y(us[i])-15}" font-size="12.5" text-anchor="${i===0?'start':i===6?'end':'middle'}" fill="${i===6?'#0f0e09':'#6e6e73'}" font-weight="${i===6?700:600}">${t}</text></g>`).join('');
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustration: with Founderscrowds your private-markets knowledge grows quickly over 7 days; on your own it grows slowly">${grid}<defs><linearGradient id="wkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fea757" stop-opacity=".32"/><stop offset="1" stop-color="#fea757" stop-opacity="0"/></linearGradient></defs><path class="oba" style="opacity:0;transition:opacity .8s .5s" d="${sm(us)} L${px(6)} ${y(0)} L${px(0)} ${y(0)} Z" fill="url(#wkG)"/><path d="${sm(own)}" fill="none" stroke="#b9b9c0" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="${px(6)}" cy="${y(own[6])}" r="4" fill="#b9b9c0"/><path class="obl" d="${sm(us)}" fill="none" stroke="#fea757" stroke-width="3.5" stroke-linecap="round"/>${marks}${days}</svg>`;
 }
 function wireWeek(){
@@ -149,10 +148,9 @@ function planHTML(){
  const sec=(P.sectors&&P.sectors[0])||'';
  return `<div class="co" id="co">
  <div class="co-l">
-  <span class="co-k"><i></i>${spots}</span>
   <h2 class="co-h">Join Premium for <em id="coPrice">${plan==='annual'?'$1,000 a year':'$100 a month'}</em>.</h2>
-  <p class="co-lead">The Founderscrowds app, the Friday Investment Memo and the members community${sec?`, with your plan built around ${sec}`:''}.</p>
-  <div class="co-tog" role="radiogroup" aria-label="Billing"><button type="button" role="radio" data-p="monthly" class="${plan==='monthly'?'on':''}" aria-checked="${plan==='monthly'}">Monthly <span>$100/mo</span></button><button type="button" role="radio" data-p="annual" class="${plan==='annual'?'on':''}" aria-checked="${plan==='annual'}">Yearly <span>$1,000/yr · 2 months free</span></button></div>
+  <p class="co-lead">The Friday Investment Memo, the Private Markets Index, live transactions and the AI analyst, plus every new feature as the app launches.</p>
+  <p class="co-alt">Not ready to pay? <button type="button" id="plFree2">Start free</button> with the daily newsletter.</p>
   <div id="coSum">${sumHTML()}</div>
  </div>
  <div class="co-l2">
@@ -188,7 +186,7 @@ function wirePlan(){
   R.querySelectorAll('.co-tog button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b);});
   document.getElementById('coPrice').textContent=plan==='annual'?'$1,000 a year':'$100 a month';document.getElementById('coSum').innerHTML=sumHTML();
   document.getElementById('obPay').innerHTML='<div class="fcp-load">Loading secure checkout…</div>';mountPay();});
- document.getElementById('plFree').onclick=PAGE?()=>{location.href='/articles';}:close;
+ document.getElementById('plFree').onclick=PAGE?()=>{location.href='/articles';}:close;const f2=document.getElementById('plFree2');if(f2)f2.onclick=PAGE?()=>{location.href='/subscribe';}:close;
  mountPay();
 }
 function profileFields(){const f={};['name','investor_type','experience','accredited','annual_amount','check_size','goal','timeline','company','chosen_plan'].forEach(k=>{if(P[k])f[k]=P[k];});['assets','sectors','sources'].forEach(k=>{if(P[k]&&P[k].length)f[k]=P[k].join(', ');});if(f.name){f.first_name=f.name;delete f.name;}f.persona=persona().key;return {source:origin,profile:f};}
