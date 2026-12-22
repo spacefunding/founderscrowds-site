@@ -673,7 +673,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.55);padding:64px 0 36px}
 .logo,.foot-logo{display:inline-flex;align-items:center;gap:.4em}.logo-mark{width:1.1em;height:1.1em;flex-shrink:0;display:block}
 </style>
 <link rel="stylesheet" href="premium.css">
-<link rel="stylesheet" href="onboarding.css">
+<link rel="stylesheet" href="onboarding.css?v=20261222">
 <style>
 .hl-sec{padding:56px 0 24px;background:#fff}
 .hl-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
@@ -2025,6 +2025,6 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-filter-cta]')){
 function getMediaKit(e,f){e.preventDefault();var em=f.querySelector('input').value;try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'media-kit'})}).catch(function(){});}catch(_){}var b=f.querySelector('button');b.textContent='Opening media kit…';window.open('/media-kit','_blank');setTimeout(function(){b.textContent='Get the media kit';f.querySelector('input').value='';},2500);return false;}
 </script>
 <script src="app.js"></script>
-<script src="onboarding.js"></script>
+<script src="onboarding.js?v=20261222"></script>
 </body>
 </html>
