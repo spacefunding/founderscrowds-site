@@ -920,9 +920,9 @@ setTimeout(done,1600);el.addEventListener('click',done);
   <!-- DEAL GRID -->
   <div class="sec">
     <div class="wrap">
-      <div class="lbl sec-head">Recently in the newsletter</div>
-      <h2 class="h2">The deals readers <em>actually</em> acted on.</h2>
-      <p class="sub" style="margin-top:14px">Valuations current as of September 2026. <span style="color:var(--k4)">Updated continuously as rounds price.</span></p>
+      <div class="lbl sec-head">Our track record</div>
+      <h2 class="h2">We covered them <em>before</em> the IPO.</h2>
+      <p class="sub" style="margin-top:14px">SpaceX and Anthropic were in the newsletter long before they listed. Next on the watchlist: the private giants below. <span style="color:var(--k4)">Founderscrowds is a media company. We report on private markets and do not sell shares.</span></p>
       <div class="deal-grid" id="dealGrid"></div>
     </div>
   </div>
@@ -1251,7 +1251,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
           <div><h4>Friday Investment Memo</h4><p>Our full view on one deal every week, with the reasoning behind it.</p></div>
           <div><h4>Decks &amp; financials</h4><p>The pitch materials and numbers behind every company we cover.</p></div>
           <div><h4>Risk &amp; terms</h4><p>Valuation, dilution and the risks most write-ups skip.</p></div>
-          <div><h4>Private Company Index</h4><p>Weekly valuation updates on the 100 largest private companies.</p></div>
+          <div><h4>Private Company Index</h4><p>Valuations, revenue and IPO status for the largest private companies.</p></div>
         </div>
       </div>
     </div>
@@ -1459,7 +1459,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
     <div class="wrap">
       <div class="lbl" style="margin-bottom:14px">The Founderscrowd Private Company Index</div>
       <h1>The world's most valuable <em>private companies.</em></h1>
-      <p>Search the 100 largest companies you can't buy on the stock market yet. Valuations, revenue and one-month price moves, updated weekly.</p>
+      <p>Search the largest companies you can't buy on the stock market yet. Valuations, revenue and one-month price moves, with the date of each update.</p>
       <div class="ix-meta"><span class="dot pulse"></span> Last updated <b id="ixUpdated" style="color:var(--ink)">September 29, 2026</b></div>
     </div>
   </div>
@@ -1669,19 +1669,20 @@ function logoTile(name,size){
   return logoImg(name,size,`<div class="logo-tile" style="background:${c};width:${size}px;height:${size}px;font-size:${Math.round(size*0.4)}px">${m}</div>`);
 }
 
-/* ============ DEAL CARDS ============
-   Valuations current as of September 2026. To update, edit this one array. */
+/* ============ TRACK RECORD + WATCHLIST ============
+   Coverage dates come from the newsletter archive; listing facts checked Dec 23, 2026.
+   Private valuations are from data/valuations.json (as of Sep 29, 2026). */
 const DEALS=[
-  {n:'SpaceX',badge:['Live','badge-live'],hot:1,d:'Starlink is printing cash and the Nasdaq debut is days away. Here\'s how early secondary holders are positioned.',s:[['Valuation','$1.77T','hi'],['Min','$10,000'],['Stage','IPO Jun 12'],['Sector','Aerospace']]},
-  {n:'Anthropic',badge:['Hot','badge-hot'],hot:1,d:'Revenue passed $65B and it just filed to IPO. We break down the $965B Series H and who got in.',s:[['Valuation','$965B','hi'],['Min','$10,000'],['Stage','Series H'],['Sector','AI']]},
-  {n:'Databricks',badge:['Live','badge-live'],hot:0,d:'The data + AI platform now at $7B in revenue after its August round. Why the late-stage round is still mispriced.',s:[['Valuation','$190B','hi'],['Min','$2,500'],['Stage','Late-stage'],['Sector','Data']]},
-  {n:'Stripe',badge:['Soon','badge-soon'],hot:0,d:'Profitable, patient, and cashing out employees at $159B. What the latest tender tells you about IPO timing.',s:[['Valuation','$159B','hi'],['Min','$5,000'],['Stage','Tender'],['Sector','Fintech']]},
-  {n:'Anduril',badge:['Hot','badge-hot'],hot:1,d:'Defense tech with a $20B Army contract and a valuation up 157%. The case for — and against — getting in now.',s:[['Valuation','$61B','hi'],['Min','$1,000'],['Stage','Series G'],['Sector','Defense']]},
-  {n:'OpenAI',badge:['Hot','badge-hot'],hot:1,d:'ChatGPT passed $25B in revenue and the April round priced it at $852B. What the secondary market is paying now.',s:[['Valuation','$852B','hi'],['Min','$10,000'],['Stage','Late-stage'],['Sector','AI']]},
+  {n:'SpaceX',badge:['Public · SPCX','badge-live'],hot:1,href:'/articles/spacex-eyes-1-5t-ipo-and-why-space-is-the-next-big-bet',d:'We first covered the SpaceX IPO on Dec 16, 2025. It listed on the Nasdaq six months later at $135 a share, the largest IPO ever at the time.',s:[['First covered','Dec 2025','hi'],['IPO','Jun 12, 2026'],['IPO valuation','$1.77T'],['Ticker','SPCX']]},
+  {n:'Anthropic',badge:['Public · ANT','badge-live'],hot:1,href:'/articles/anthropic-vs-openai-the-race-to-ipo-is-officially-on',d:'We covered Anthropic\'s race to IPO on Dec 4, 2025. It listed on the Nasdaq almost a year later, pricing at $83 a share, above its range.',s:[['First covered','Dec 2025','hi'],['IPO','Nov 19, 2026'],['Offer price','$83'],['Ticker','ANT']]},
+  {n:'OpenAI',badge:['Watchlist','badge-hot'],hot:0,href:'/valuations/openai',d:'The biggest private company left. What its valuation, revenue and IPO timing look like, and how shares change hands before a listing.',s:[['Last valuation','$852B','hi'],['Status','Private'],['Sector','AI'],['Index rank','#1 of 98']]},
+  {n:'Databricks',badge:['Watchlist','badge-hot'],hot:0,href:'/valuations/databricks',d:'The data and AI platform is one of the most likely next mega-IPOs. Its rounds, revenue and what to watch.',s:[['Last valuation','$190B','hi'],['Status','Private'],['Sector','Data'],['Index rank','#3 of 98']]},
+  {n:'Stripe',badge:['Watchlist','badge-soon'],hot:0,href:'/valuations/stripe',d:'Profitable and still private, with employees cashing out through tender offers. What that says about IPO timing.',s:[['Last valuation','$159B','hi'],['Status','Private'],['Sector','Fintech'],['Index rank','#4 of 98']]},
+  {n:'Anduril',badge:['Watchlist','badge-soon'],hot:0,href:'/valuations/anduril',d:'Defense tech with big government contracts. The case for and against the valuation, and what an IPO would need.',s:[['Last valuation','$61B','hi'],['Status','Private'],['Sector','Defense'],['Index rank','#9 of 98']]},
 ];
 (function(){
   document.getElementById('dealGrid').innerHTML=DEALS.map(d=>`
-    <div class="deal ${d.hot?'hot':''}">
+    <a class="deal ${d.hot?'hot':''}" href="${d.href}" style="color:inherit;text-decoration:none">
       <div class="deal-bar"></div>
       <div class="deal-body">
         <div class="deal-top">
@@ -1695,10 +1696,9 @@ const DEALS=[
         ${d.s.map(([l,v,hi])=>`<div class="deal-stat"><div class="deal-sl">${l}</div><div class="deal-sv ${hi||''}">${v}</div></div>`).join('')}
       </div>
       <div class="deal-cta">
-        <span class="deal-link">Read the breakdown →</span>
-        <span class="deal-lock">🔒 Memo in Premium</span>
+        <span class="deal-link">${d.badge[0]==='Watchlist'?'See the company page →':'Read our coverage →'}</span>
       </div>
-    </div>`).join('');
+    </a>`).join('');
 })();
 
 /* ============ ACCORDION ============ */
@@ -1875,13 +1875,13 @@ initInvestors();
 /* To refresh: edit data/valuations.json (loaded automatically when the site is hosted) or the fallback rows below. */
 let IX_UPDATED='September 29, 2026';
 const IX_ROWS=[
-['Anthropic','AI','US',965,65,8.82],['OpenAI','AI','US',852,24,-0.37],['ByteDance','Consumer','China',600,155,0.67],['Databricks','Software','US',190,7,13.56],['Stripe','Fintech','US',159,5.1,-0.18],
+['OpenAI','AI','US',852,24,-0.37],['ByteDance','Consumer','China',600,155,0.67],['Databricks','Software','US',190,7,13.56],['Stripe','Fintech','US',159,5.1,-0.18],
 ['Blue Origin','Aerospace & Defense','US',130,null,8.98],['Waymo','Mobility','US',126,0.35,10.26],['Revolut','Fintech','UK',115,6,null],['Ant Group','Fintech','China',78.54,null,-9.09],['Anduril','Aerospace & Defense','US',61,2.2,218.87],
 ['Cursor','AI','US',60,4,-1.48],['National Stock Exchange of India','Fintech','India',57,1.89,0],['RedNote','Consumer','China',50,null,0],['DeepSeek','AI','China',50,0.5,-0.74],['Ripple','Crypto','US',50,null,-3],
 ['Cognition','AI','US',48,0.9,6.8],['Ramp','Fintech','US',44,1,-7.58],['Canva','Software','Australia',42,4,-2.15],['Prometheus','AI','US',41,null,-20.01],['Kalshi','Fintech','US',40,2,14.94],
 ['Figure AI','Robotics','US',39,null,5.38],['Flipkart','Consumer','India',36,null,0],['Moonshot AI','AI','China',35,0.3,-19.95],['Safe Superintelligence','AI','US',32,null,1.11],['Fanatics','Consumer','US',31,8.1,0],
 ['Crusoe','Infrastructure','US',30.9,null,5.64],['Telegram','Consumer','UAE',30,1.4,null],['VAST Data','Infrastructure','US',30,0.5,null],['Scale AI','AI','US',29,0.87,-3.33],['Reflection AI','AI','US',27.5,null,10.29],
-['SHEIN','Consumer','Singapore',26.3,41.8,0],['OKX','Crypto','US',25,null,null],['Mistral AI','AI','France',24,0.4,4.04],['The Boring Company','Infrastructure','US',23,null,3.58],['Epic Games','Consumer','US',22.5,null,-9.11],
+['OKX','Crypto','US',25,null,null],['Mistral AI','AI','France',24,0.4,4.04],['The Boring Company','Infrastructure','US',23,null,3.58],['Epic Games','Consumer','US',22.5,null,-9.11],
 ['UKG','Software','US',22,4.31,-24.24],['Kraken','Crypto','US',21,2.2,-3.08],['Etched','AI','US',21,null,9.49],['Perplexity','AI','US',20.39,0.5,24.23],['Chobani','Consumer','US',20,3.8,0],
 ['Mercor','AI','US',20,2,17.02],['Whatnot','Consumer','US',20,null,1.17],['Fluidstack','Infrastructure','US',18,0.0662,6.96],['Helsing','Aerospace & Defense','Germany',18,null,1.98],['Fireworks AI','AI','US',17.5,1,14.98],
 ['Deel','Software','US',17.3,1.5,-3.47],['Rippling','Software','US',16.8,1,2.63],['Helion Energy','Energy','US',15.5,null,14.09],['Harvey','AI','US',15.5,0.3,-0.05],['CloudKitchens','Consumer','US',15,null,0],

@@ -312,7 +312,9 @@ async function sitemap() {
   const latest = posts[0]?.publish_date ? iso(posts[0].publish_date) : today;
   const x = s => String(s).replace(/&/g, '&amp;');
   const urls = STATIC_PAGES.map(([u, pr, f]) => `<url><loc>${x(SITE + u)}</loc><lastmod>${u === '/articles' || u === '/' ? latest : today}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`);
-  (await valuations()).companies.forEach(c => urls.push(`<url><loc>${SITE}/valuations/${c.slug}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`));
+  const V = await valuations();
+  V.public.forEach(c => urls.push(`<url><loc>${SITE}/valuations/${c.slug}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`));
+  V.companies.forEach(c => urls.push(`<url><loc>${SITE}/valuations/${c.slug}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`));
   posts.forEach(p => urls.push(`<url><loc>${SITE}/articles/${p.slug}</loc>${p.publish_date ? `<lastmod>${isoAny(p.updated_at) || iso(p.publish_date)}</lastmod>` : ''}${p.thumbnail_url ? `<image:image><image:loc>${x(p.thumbnail_url)}</image:loc></image:image>` : ''}</url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls.join('')}</urlset>`;
 }
@@ -454,16 +456,56 @@ async function valuations() {
     if (!r.ok) throw new Error('status ' + r.status);
     const d = await r.json();
     const companies = d.companies.slice().sort((a, b) => b.val - a.val).map((c, i) => ({ ...c, rank: i + 1, slug: slugify(c.name) }));
-    VAL_CACHE = { t: Date.now(), d: { updated: d.updated, source: d.source, companies } };
+    const pub = (d.public || []).map(p => ({ ...p, slug: slugify(p.name) }));
+    VAL_CACHE = { t: Date.now(), d: { updated: d.updated, source: d.source, companies, public: pub } };
     return VAL_CACHE.d;
-  } catch (e) { console.error('valuations load failed', e); return { updated: '', source: '', companies: [] }; }
+  } catch (e) { console.error('valuations load failed', e); return { updated: '', source: '', companies: [], public: [] }; }
 }
 const money = b => b == null ? null : (b >= 1000 ? '$' + (b / 1000).toFixed(b % 1000 === 0 ? 0 : 2).replace(/\.?0+$/, '') + ' trillion' : '$' + (Number.isInteger(b) ? b : b.toFixed(1)) + ' billion');
 const moneyShort = b => b == null ? '—' : (b >= 1000 ? '$' + (b / 1000).toFixed(2).replace(/\.?0+$/, '') + 'T' : '$' + (Number.isInteger(b) ? b : b.toFixed(1)) + 'B');
 
+
+function publicCompany(p, companies) {
+  const url = SITE + '/valuations/' + p.slug;
+  const n = esc(p.name);
+  const title = `${p.name} Stock (${p.ticker}): IPO Date, Price and Valuation · Founderscrowds`;
+  const description = `${p.name} went public on the ${p.exchange} on ${p.ipo_date} under the ticker ${p.ticker}, at an offer price of ${p.offer_price}. The IPO facts, how to buy ${p.name} stock now, and the private companies that could list next.`;
+  const covered = p.first_covered && p.coverage_slug;
+  const faqs = [
+    [`Is ${p.name} a public company?`, `Yes. ${p.name} listed on the ${p.exchange} on ${p.ipo_date} under the ticker ${p.ticker}.`],
+    [`What was the ${p.name} IPO price?`, `${p.name} priced its IPO at ${p.offer_price} per share${p.ipo_valuation ? `, valuing the company at about ${money(p.ipo_valuation)}` : ''}.`],
+    [`How can I buy ${p.name} stock?`, `Now that it is listed, ${p.name} shares (${p.ticker}) can be bought through a brokerage account that offers ${p.exchange} stocks. Prices move every trading day, so check a live quote before buying.`],
+    [`Which private companies could go public next?`, 'The Founderscrowds Private Markets Index tracks the most valuable private companies, including OpenAI, Databricks and Stripe, and the free daily newsletter covers IPO filings as they happen.']
+  ];
+  const graph = [
+    { '@type': 'Article', '@id': url + '#article', headline: `${p.name} stock: IPO date, price and valuation`, description, url, mainEntityOfPage: url, image: [DEFAULT_IMAGE], inLanguage: 'en-US', dateModified: new Date().toISOString().slice(0, 10) + 'T09:00:00Z', author: PEOPLE['Jose Ruiz'], publisher: { '@id': ORG['@id'] }, about: { '@type': 'Corporation', name: p.name, tickerSymbol: p.ticker } },
+    ORG,
+    { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Private Markets Index', item: SITE + '/valuations' }, { '@type': 'ListItem', position: 3, name: p.name, item: url }] }
+  ];
+  const next = companies.slice(0, 8);
+  const facts = [[esc(p.ticker), esc(p.exchange)], [esc(p.ipo_date.replace(/, \d{4}$/, m => m)), 'IPO date'], [esc(p.offer_price), 'IPO offer price'], [p.ipo_valuation ? esc(moneyShort(p.ipo_valuation)) : esc(p.sector), p.ipo_valuation ? 'Valuation at IPO' : 'Sector']];
+  return page({
+    canonical: url, graph, type: 'article', title, description,
+    body: `<section class="hero" id="subscribe"><div class="wrap"><span class="lbl">Now public · ${esc(p.exchange)}: ${esc(p.ticker)}</span><h1>${n} stock: from private to public</h1><p class="lede">${n} went public on ${esc(p.ipo_date)}. Get the next one in your inbox before it lists.</p>${subForm('public-' + p.slug)}<p class="fine">Free daily newsletter. 60,000+ investors. Unsubscribe anytime.</p></div></section>
+<div class="narrow"><div class="facts">${facts.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+<div class="body">
+<h2>The ${n} IPO</h2><p>${n} listed on the ${esc(p.exchange)} on <strong>${esc(p.ipo_date)}</strong> under the ticker <strong>${esc(p.ticker)}</strong>, pricing its shares at ${esc(p.offer_price)}${p.ipo_valuation ? `, a valuation of about ${esc(money(p.ipo_valuation))} at the offer price` : ''}.</p>
+${covered ? `<h2>We covered it before the IPO</h2><p>Founderscrowds readers first read about ${n}'s path to the public markets on <strong>${esc(p.first_covered)}</strong>, before the listing. <a href="/articles/${esc(p.coverage_slug)}">Read that issue</a>.</p>` : ''}
+<h2>How to buy ${n} stock now</h2><p>Now that it is listed, anyone with a brokerage account that offers ${esc(p.exchange)} stocks can buy ${esc(p.ticker)} shares at the market price. Prices move every trading day, so check a live quote, and remember that newly listed stocks can be very volatile.</p>
+<h2>Which private companies could go public next?</h2><ul>${next.map(x => `<li><a href="/valuations/${x.slug}">${esc(x.name)}</a>: ${esc(moneyShort(x.val))} last private valuation</li>`).join('')}</ul><p>See all of them in the <a href="/valuations">Private Markets Index</a>.</p>
+</div>
+<section class="faq" style="margin-top:40px"><h2 class="h" style="font-size:28px;color:#0f0e09;margin-bottom:6px">Frequently asked questions</h2>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="box"><span class="lbl">Founderscrowds</span><h2>Read about the next ${n} before it lists</h2><p>New funding rounds, private valuations and IPO filings, free in your inbox every morning.</p>${subForm('public-' + p.slug + '-bottom')}</section>
+${explore('/valuations')}${DISCLAIMER}</div>`
+  });
+}
+
 async function company(req, res) {
   const slug = String(req.query.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
-  const { updated, source, companies } = await valuations();
+  const { updated, source, companies, public: listed = [] } = await valuations();
+  const p = listed.find(x => x.slug === slug);
+  if (p) return publicCompany(p, companies);
   const c = companies.find(x => x.slug === slug);
   if (!c) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: SITE + '/valuations', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Company not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
   const url = SITE + '/valuations/' + c.slug;
@@ -475,7 +517,7 @@ async function company(req, res) {
   const title = `${c.name} Valuation (${moneyShort(c.val)}) and How to Invest Before the IPO · Founderscrowds`;
   const description = `${c.name} is valued at about ${v}${c.rev ? `, on roughly ${money(c.rev)} in annual revenue` : ''}, ranking #${c.rank} among the most valuable private companies. How ${c.name} stock is bought and sold before an IPO, and the risks.`;
   const faqs = [
-    [`How much is ${c.name} worth?`, `${c.name} was valued at about ${v} as of ${asOf}, based on its latest funding round, tender offer or secondary-market pricing. That ranks #${c.rank} in the Founderscrowds Private Markets Index of the 100 most valuable private companies.`],
+    [`How much is ${c.name} worth?`, `${c.name} was valued at about ${v} as of ${asOf}, based on its latest funding round, tender offer or secondary-market pricing. That ranks #${c.rank} in the Founderscrowds Private Markets Index of the most valuable private companies.`],
     [`Can I buy ${c.name} stock?`, `${c.name} is a private company, so its shares are not listed on a public stock exchange. Shares sometimes change hands on secondary marketplaces run by registered broker-dealers, usually only for accredited investors and with the company's approval. Some funds and SPVs also hold private-company shares.`],
     [`Is ${c.name} going public?`, `Companies of this size often consider an IPO, but timing is never guaranteed. Founderscrowds covers IPO filings and the pre-IPO pipeline in its free daily newsletter.`],
     ...(c.rev ? [[`What is ${c.name}'s revenue?`, `${c.name}'s latest reported or estimated annual revenue is about ${money(c.rev)}, which puts its valuation at roughly ${mult.toFixed(1)} times revenue.`]] : []),
@@ -487,7 +529,7 @@ async function company(req, res) {
     { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Private Markets Index', item: SITE + '/valuations' }, { '@type': 'ListItem', position: 3, name: c.name, item: url }] }
   ];
-  const facts = [[moneyShort(c.val), 'Valuation'], ['#' + c.rank, 'of the 100 most valuable private companies'], [c.rev ? moneyShort(c.rev) : 'n/a', 'Annual revenue (reported or estimated)'], [esc(c.sector || '—') + ' · ' + esc(c.country || '—'), 'Sector · headquarters']];
+  const facts = [[moneyShort(c.val), 'Valuation'], ['#' + c.rank, 'of the most valuable private companies'], [c.rev ? moneyShort(c.rev) : 'n/a', 'Annual revenue (reported or estimated)'], [esc(c.sector || '—') + ' · ' + esc(c.country || '—'), 'Sector · headquarters']];
   return page({
     canonical: url, graph, type: 'article', title, description,
     body: `<section class="hero" id="subscribe"><div class="wrap"><span class="lbl">Private Markets Index · ${esc(c.sector || 'Private company')}</span><h1>${n} valuation: ${esc(moneyShort(c.val))}</h1><p class="lede">${n} is one of the most valuable companies you can't buy on the stock market. Here is what it's worth, how its shares trade before an IPO, and how to follow it.</p>${subForm('company-' + c.slug)}<p class="fine">Free daily newsletter. 60,000+ investors. Unsubscribe anytime.</p></div></section>

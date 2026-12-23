@@ -3,14 +3,6 @@
  "source": "StockAnalysis.com private company data",
  "companies": [
   {
-   "name": "Anthropic",
-   "sector": "AI",
-   "country": "US",
-   "val": 965,
-   "rev": 65,
-   "chg": 8.82
-  },
-  {
    "name": "OpenAI",
    "sector": "AI",
    "country": "US",
@@ -241,14 +233,6 @@
    "val": 27.5,
    "rev": null,
    "chg": 10.29
-  },
-  {
-   "name": "SHEIN",
-   "sector": "Consumer",
-   "country": "Singapore",
-   "val": 26.3,
-   "rev": 41.8,
-   "chg": 0
   },
   {
    "name": "OKX",
@@ -802,5 +786,52 @@
    "rev": null,
    "chg": 4.08
   }
- ]
+ ],
+ "public": [
+  {
+   "name": "SpaceX",
+   "ticker": "SPCX",
+   "exchange": "Nasdaq",
+   "ipo_date": "June 12, 2026",
+   "offer_price": "$135",
+   "ipo_valuation": 1770,
+   "sector": "Aerospace",
+   "first_covered": "December 16, 2025",
+   "coverage_slug": "spacex-eyes-1-5t-ipo-and-why-space-is-the-next-big-bet"
+  },
+  {
+   "name": "Anthropic",
+   "ticker": "ANT",
+   "exchange": "Nasdaq",
+   "ipo_date": "November 19, 2026",
+   "offer_price": "$83",
+   "ipo_valuation": null,
+   "sector": "AI",
+   "first_covered": "December 4, 2025",
+   "coverage_slug": "anthropic-vs-openai-the-race-to-ipo-is-officially-on"
+  },
+  {
+   "name": "SHEIN",
+   "ticker": "0625.HK",
+   "exchange": "Hong Kong Stock Exchange",
+   "ipo_date": "September 1, 2026",
+   "offer_price": "HK$48.56",
+   "ipo_valuation": 26.5,
+   "sector": "Consumer",
+   "first_covered": null,
+   "coverage_slug": null
+  },
+  {
+   "name": "Cerebras",
+   "ticker": "CBRS",
+   "exchange": "Nasdaq",
+   "ipo_date": "May 14, 2026",
+   "offer_price": "$185",
+   "ipo_valuation": 56.4,
+   "sector": "AI",
+   "first_covered": null,
+   "coverage_slug": null
+  }
+ ],
+ "public_note": "Listing details checked December 23, 2026."
 }
