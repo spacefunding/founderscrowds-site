@@ -204,7 +204,7 @@ function page({ title, description, canonical, image, graph, body, type = 'websi
 <style>${CSS}</style>${ldScript(graph)}<script src="/track.js" defer></script></head><body>
 <nav class="top"><div class="in"><a class="logo" href="/">${LOGO}<span>Founders<span class="o">crowd</span></span></a><ul>${navLinks.map(([h, l]) => `<li><a href="${h}"${nav === h ? ' class="on" aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul><a class="btn" href="#subscribe">Subscribe free</a></div></nav>
 <main>${body}</main>
-<footer class="ft"><div class="wrap"><div class="row"><a class="logo" href="/" style="color:#fff">${LOGO}<span>Founders<span class="o">crowd</span></span></a><nav>${TOPIC_LINKS.map(([p, l]) => `<a href="${p}">${l}</a>`).join('')}<a href="/premium">Premium</a><a href="/advertise">Advertise</a><a href="/m&amp;a">Sell your company</a><a href="/articles/rss.xml">RSS</a></nav></div>
+<footer class="ft"><div class="wrap"><div class="row"><a class="logo" href="/" style="color:#fff">${LOGO}<span>Founders<span class="o">crowd</span></span></a><nav>${TOPIC_LINKS.map(([p, l]) => `<a href="${p}">${l}</a>`).join('')}<a href="/premium">Premium</a><a href="/advertise">Advertise</a><a href="/m&amp;a">Sell your company</a><a href="/articles/rss.xml">RSS</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav></div>
 <p class="legal">Founderscrowds is a media company. We publish a newsletter and website for informational and educational purposes only. We are not a broker-dealer, funding portal or investment adviser, and nothing we publish is an offer, recommendation or solicitation to buy or sell any security. © ${new Date().getFullYear()} Founderscrowd LLC.</p></div></footer>
 <script>${SUB_JS}</script></body></html>`;
 }
@@ -304,7 +304,7 @@ async function rss() {
 
 const STATIC_PAGES = [['/', '1.0', 'daily'], ['/valuations', '0.9', 'daily'], ['/articles', '0.9', 'daily'], ['/premium', '0.8', 'weekly'],
   ['/pre-ipo-investing', '0.9', 'monthly'], ['/buy-private-company-shares', '0.9', 'monthly'], ['/private-markets-newsletter', '0.8', 'monthly'],
-  ['/investor-database', '0.7', 'weekly'], ['/advertise', '0.6', 'monthly'], ['/media-kit', '0.5', 'monthly'], ['/m&a', '0.7', 'monthly']];
+  ['/investor-database', '0.7', 'weekly'], ['/advertise', '0.6', 'monthly'], ['/media-kit', '0.5', 'monthly'], ['/m&a', '0.7', 'monthly'], ['/terms', '0.3', 'yearly'], ['/privacy', '0.3', 'yearly']];
 
 async function sitemap() {
   const posts = await allPosts();

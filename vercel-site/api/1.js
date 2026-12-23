@@ -168,7 +168,7 @@ function planHTML(){
   <div class="co-trust"><span>✓ Cancel anytime</span><span>✓ 14-day money-back</span><span>✓ Founding rate for life</span></div>
   <div class="ob-pay" id="obPay"><div class="fcp-load">Loading secure checkout…</div></div>
  </div>
- <p class="co-legal">Founderscrowds is a media company, not a broker-dealer or investment adviser. Premium is information and education, not investment advice.</p></div>
+ <p class="co-legal">By joining you agree to our <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>. Founderscrowds is a media company, not a broker-dealer or investment adviser. Premium is information and education, not investment advice.</p></div>
  </div>`;
 }
 let cdT=null,coSent=false,R=null,PAGE=false;

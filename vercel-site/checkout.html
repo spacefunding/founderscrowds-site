@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="onboarding.css?v=20261222e">
+<link rel="stylesheet" href="onboarding.css?v=20261223a">
 <script src="/track.js"></script>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -37,7 +37,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1d1d1f;background:#
  <a class="cp-back" href="/">← Back<span class="cp-bk"> to Founderscrowds</span></a>
 </header>
 <main class="cp" id="cp"></main>
-<footer class="cp-foot">© 2026 Founderscrowd LLC · <a href="mailto:hello@founderscrowds.com" style="color:inherit">hello@founderscrowds.com</a></footer>
+<footer class="cp-foot">© 2026 Founderscrowd LLC · <a href="mailto:hello@founderscrowds.com" style="color:inherit">hello@founderscrowds.com</a> · <a href="/terms" style="color:inherit">Terms</a> · <a href="/privacy" style="color:inherit">Privacy</a></footer>
 <script src="https://js.stripe.com/v3/"></script>
 <script>
 /* ---- Founding membership: real numbers only (see /api/order?stats=founding) ---- */
@@ -61,7 +61,7 @@ window.fcPay=async function(plan,mountSel){
 };
 
 </script>
-<script src="onboarding.js?v=20261222e"></script>
+<script src="onboarding.js?v=20261223a"></script>
 <script>
 (function(){var box=document.getElementById('cp');function go(){window.fcCheckoutPage(box);}
  // wait briefly for the founding-spots count so the pill shows the real number
