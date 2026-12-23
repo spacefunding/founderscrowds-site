@@ -120,6 +120,10 @@
   ],
   "rewrites": [
     {
+      "source": "/valuations/:slug",
+      "destination": "/api/seo?r=company&slug=:slug"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/seo?r=sitemap"
     },

@@ -312,6 +312,7 @@ async function sitemap() {
   const latest = posts[0]?.publish_date ? iso(posts[0].publish_date) : today;
   const x = s => String(s).replace(/&/g, '&amp;');
   const urls = STATIC_PAGES.map(([u, pr, f]) => `<url><loc>${x(SITE + u)}</loc><lastmod>${u === '/articles' || u === '/' ? latest : today}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`);
+  (await valuations()).companies.forEach(c => urls.push(`<url><loc>${SITE}/valuations/${c.slug}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`));
   posts.forEach(p => urls.push(`<url><loc>${SITE}/articles/${p.slug}</loc>${p.publish_date ? `<lastmod>${isoAny(p.updated_at) || iso(p.publish_date)}</lastmod>` : ''}${p.thumbnail_url ? `<image:image><image:loc>${x(p.thumbnail_url)}</image:loc></image:image>` : ''}</url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls.join('')}</urlset>`;
 }
@@ -442,6 +443,68 @@ ${explore('/' + key)}${DISCLAIMER}</div>`
   });
 }
 
+
+// ---------------------------------------------------------------- company valuation pages (/valuations/:slug)
+const slugify = n => String(n).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let VAL_CACHE = null;
+async function valuations() {
+  if (VAL_CACHE && Date.now() - VAL_CACHE.t < 600000) return VAL_CACHE.d;
+  try {
+    const r = await fetch(SITE + '/data/valuations.json');
+    if (!r.ok) throw new Error('status ' + r.status);
+    const d = await r.json();
+    const companies = d.companies.slice().sort((a, b) => b.val - a.val).map((c, i) => ({ ...c, rank: i + 1, slug: slugify(c.name) }));
+    VAL_CACHE = { t: Date.now(), d: { updated: d.updated, source: d.source, companies } };
+    return VAL_CACHE.d;
+  } catch (e) { console.error('valuations load failed', e); return { updated: '', source: '', companies: [] }; }
+}
+const money = b => b == null ? null : (b >= 1000 ? '$' + (b / 1000).toFixed(b % 1000 === 0 ? 0 : 2).replace(/\.?0+$/, '') + ' trillion' : '$' + (Number.isInteger(b) ? b : b.toFixed(1)) + ' billion');
+const moneyShort = b => b == null ? '—' : (b >= 1000 ? '$' + (b / 1000).toFixed(2).replace(/\.?0+$/, '') + 'T' : '$' + (Number.isInteger(b) ? b : b.toFixed(1)) + 'B');
+
+async function company(req, res) {
+  const slug = String(req.query.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const { updated, source, companies } = await valuations();
+  const c = companies.find(x => x.slug === slug);
+  if (!c) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: SITE + '/valuations', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Company not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
+  const url = SITE + '/valuations/' + c.slug;
+  const n = esc(c.name), v = money(c.val), asOf = updated || 'the latest update';
+  const mult = c.rev ? (c.val / c.rev) : null;
+  const peers = companies.filter(x => x.sector === c.sector && x.slug !== c.slug).slice(0, 6);
+  const near = companies.filter(x => Math.abs(x.rank - c.rank) <= 3 && x.slug !== c.slug).slice(0, 6);
+  const others = [...new Map([...peers, ...near].map(x => [x.slug, x])).values()].slice(0, 8);
+  const title = `${c.name} Valuation (${moneyShort(c.val)}) and How to Invest Before the IPO · Founderscrowds`;
+  const description = `${c.name} is valued at about ${v}${c.rev ? `, on roughly ${money(c.rev)} in annual revenue` : ''}, ranking #${c.rank} among the most valuable private companies. How ${c.name} stock is bought and sold before an IPO, and the risks.`;
+  const faqs = [
+    [`How much is ${c.name} worth?`, `${c.name} was valued at about ${v} as of ${asOf}, based on its latest funding round, tender offer or secondary-market pricing. That ranks #${c.rank} in the Founderscrowds Private Markets Index of the 100 most valuable private companies.`],
+    [`Can I buy ${c.name} stock?`, `${c.name} is a private company, so its shares are not listed on a public stock exchange. Shares sometimes change hands on secondary marketplaces run by registered broker-dealers, usually only for accredited investors and with the company's approval. Some funds and SPVs also hold private-company shares.`],
+    [`Is ${c.name} going public?`, `Companies of this size often consider an IPO, but timing is never guaranteed. Founderscrowds covers IPO filings and the pre-IPO pipeline in its free daily newsletter.`],
+    ...(c.rev ? [[`What is ${c.name}'s revenue?`, `${c.name}'s latest reported or estimated annual revenue is about ${money(c.rev)}, which puts its valuation at roughly ${mult.toFixed(1)} times revenue.`]] : []),
+    [`Does Founderscrowds sell ${c.name} shares?`, 'No. Founderscrowds is a media company. We report on private markets and do not sell securities, give personal investment advice or handle investor money.']
+  ];
+  const graph = [
+    { '@type': 'Article', '@id': url + '#article', headline: `${c.name} valuation and how to invest before the IPO`, description, url, mainEntityOfPage: url, image: [DEFAULT_IMAGE], inLanguage: 'en-US', dateModified: new Date().toISOString().slice(0, 10) + 'T09:00:00Z', author: PEOPLE['Jose Ruiz'], publisher: { '@id': ORG['@id'] }, about: { '@type': 'Organization', name: c.name } },
+    ORG,
+    { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Private Markets Index', item: SITE + '/valuations' }, { '@type': 'ListItem', position: 3, name: c.name, item: url }] }
+  ];
+  const facts = [[moneyShort(c.val), 'Valuation'], ['#' + c.rank, 'of the 100 most valuable private companies'], [c.rev ? moneyShort(c.rev) : 'n/a', 'Annual revenue (reported or estimated)'], [esc(c.sector || '—') + ' · ' + esc(c.country || '—'), 'Sector · headquarters']];
+  return page({
+    canonical: url, graph, type: 'article', title, description,
+    body: `<section class="hero" id="subscribe"><div class="wrap"><span class="lbl">Private Markets Index · ${esc(c.sector || 'Private company')}</span><h1>${n} valuation: ${esc(moneyShort(c.val))}</h1><p class="lede">${n} is one of the most valuable companies you can't buy on the stock market. Here is what it's worth, how its shares trade before an IPO, and how to follow it.</p>${subForm('company-' + c.slug)}<p class="fine">Free daily newsletter. 60,000+ investors. Unsubscribe anytime.</p></div></section>
+<div class="narrow"><div class="facts">${facts.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+<div class="body">
+<h2>What is ${n} worth?</h2><p>${n} was valued at about <strong>${esc(v)}</strong> as of ${esc(asOf)}, based on its latest funding round, tender offer or secondary-market pricing${c.rev ? `. With roughly ${esc(money(c.rev))} in annual revenue, that is about ${mult.toFixed(1)} times revenue` : ''}. It ranks <strong>#${c.rank}</strong> in the <a href="/valuations">Founderscrowds Private Markets Index</a>.${c.chg != null ? ` Its valuation moved ${c.chg > 0 ? 'up' : 'down'} ${Math.abs(c.chg).toFixed(1)}% over the month to that date.` : ''}</p>
+<h2>Can you buy ${n} stock?</h2><p>Not on a public exchange: ${n} is a private company. Investors usually get exposure in one of three ways:</p><ul><li><strong>Secondary marketplaces.</strong> Broker-dealer platforms match buyers with existing shareholders such as employees. These are usually limited to accredited investors, and the company can block or restrict transfers.</li><li><strong>Funds and SPVs.</strong> Vehicles that pool investors to buy private shares, usually with fees and minimums.</li><li><strong>The IPO.</strong> If ${n} lists, its shares become available through any brokerage. Until then, any offer to sell you shares directly deserves extra scrutiny.</li></ul><p>Read the full guide: <a href="/buy-private-company-shares">how to buy shares of private companies</a>.</p>
+<h2>The risks</h2><p>Private shares are illiquid, prices can sit well above or below the last funding round, and information is limited. A high valuation is not a guarantee of a successful IPO. Only invest money you can afford to lose and lock up for years.</p>
+${others.length ? `<h2>Similar private companies</h2><ul>${others.map(x => `<li><a href="/valuations/${x.slug}">${esc(x.name)}</a>: ${esc(moneyShort(x.val))} (#${x.rank})</li>`).join('')}</ul>` : ''}
+<p class="fine" style="margin-top:24px">Data as of ${esc(asOf)}${source ? ', compiled from ' + esc(source) + ' and public reports' : ''}. Valuations are estimates and change often.</p>
+</div>
+<section class="faq" style="margin-top:40px"><h2 class="h" style="font-size:28px;color:#0f0e09;margin-bottom:6px">Frequently asked questions</h2>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="box"><span class="lbl">Founderscrowds</span><h2>Follow ${n} and every pre-IPO company</h2><p>New funding rounds, valuations and the IPO pipeline, free in your inbox every morning.</p>${subForm('company-' + c.slug + '-bottom')}</section>
+${explore('/valuations')}${DISCLAIMER}</div>`
+  });
+}
+
 // ---------------------------------------------------------------- handler
 export default async function handler(req, res) {
   const r = String(req.query.r || '');
@@ -453,6 +516,7 @@ export default async function handler(req, res) {
     if (r === 'blog') html = await blog(req);
     else if (r === 'article') html = await article(req, res);
     else if (r === 'topic') html = await topic(req, res);
+    else if (r === 'company') html = await company(req, res);
     else { res.statusCode = 404; html = 'Not found'; }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', res.statusCode === 404 ? 'public, s-maxage=60' : 'public, s-maxage=900, stale-while-revalidate=86400');
