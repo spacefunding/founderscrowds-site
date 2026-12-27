@@ -120,6 +120,14 @@
   ],
   "rewrites": [
     {
+      "source": "/compare/:pair",
+      "destination": "/api/seo?r=compare&pair=:pair"
+    },
+    {
+      "source": "/sector/:slug",
+      "destination": "/api/seo?r=sector&slug=:slug"
+    },
+    {
       "source": "/upcoming-ipos",
       "destination": "/api/seo?r=ipos"
     },

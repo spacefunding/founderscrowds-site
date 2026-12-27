@@ -22,9 +22,10 @@
    "name": "Databricks",
    "sector": "Software",
    "country": "US",
-   "val": 190,
+   "val": 236,
    "rev": 7,
-   "chg": 13.56
+   "chg": null,
+   "asof": "December 22, 2026"
   },
   {
    "name": "Stripe",
@@ -38,9 +39,10 @@
    "name": "Blue Origin",
    "sector": "Aerospace & Defense",
    "country": "US",
-   "val": 130,
+   "val": 140,
    "rev": null,
-   "chg": 8.98
+   "chg": null,
+   "asof": "December 7, 2026"
   },
   {
    "name": "Waymo",
@@ -65,6 +67,15 @@
    "val": 78.54,
    "rev": null,
    "chg": -9.09
+  },
+  {
+   "name": "Ramp",
+   "sector": "Fintech",
+   "country": "US",
+   "val": 78,
+   "rev": 1,
+   "chg": null,
+   "asof": "December 17, 2026"
   },
   {
    "name": "Anduril",
@@ -123,14 +134,6 @@
    "chg": 6.8
   },
   {
-   "name": "Ramp",
-   "sector": "Fintech",
-   "country": "US",
-   "val": 44,
-   "rev": 1,
-   "chg": -7.58
-  },
-  {
    "name": "Canva",
    "sector": "Software",
    "country": "Australia",
@@ -179,6 +182,15 @@
    "chg": -19.95
   },
   {
+   "name": "Perplexity",
+   "sector": "AI",
+   "country": "US",
+   "val": 35,
+   "rev": 0.5,
+   "chg": null,
+   "asof": "December 16, 2026"
+  },
+  {
    "name": "Safe Superintelligence",
    "sector": "AI",
    "country": "US",
@@ -225,6 +237,15 @@
    "val": 29,
    "rev": 0.87,
    "chg": -3.33
+  },
+  {
+   "name": "Shield AI",
+   "sector": "Aerospace & Defense",
+   "country": "US",
+   "val": 28.8,
+   "rev": 0.3,
+   "chg": null,
+   "asof": "November 12, 2026"
   },
   {
    "name": "Reflection AI",
@@ -291,14 +312,6 @@
    "chg": 9.49
   },
   {
-   "name": "Perplexity",
-   "sector": "AI",
-   "country": "US",
-   "val": 20.39,
-   "rev": 0.5,
-   "chg": 24.23
-  },
-  {
    "name": "Chobani",
    "sector": "Consumer",
    "country": "US",
@@ -321,6 +334,15 @@
    "val": 20,
    "rev": null,
    "chg": 1.17
+  },
+  {
+   "name": "Cyera",
+   "sector": "Software",
+   "country": "US",
+   "val": 20,
+   "rev": 0.15,
+   "chg": null,
+   "asof": "December 17, 2026"
   },
   {
    "name": "Fluidstack",
@@ -515,14 +537,6 @@
    "chg": 28.75
   },
   {
-   "name": "Shield AI",
-   "sector": "Aerospace & Defense",
-   "country": "US",
-   "val": 12.7,
-   "rev": 0.3,
-   "chg": 13.98
-  },
-  {
    "name": "Temporal",
    "sector": "Software",
    "country": "US",
@@ -537,14 +551,6 @@
    "val": 12.3,
    "rev": 0.6,
    "chg": 0
-  },
-  {
-   "name": "Cyera",
-   "sector": "Software",
-   "country": "US",
-   "val": 12,
-   "rev": 0.15,
-   "chg": -0.93
   },
   {
    "name": "ICEYE",
