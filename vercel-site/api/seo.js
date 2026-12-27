@@ -184,6 +184,10 @@ const subForm = src => `<form class="sub" data-src="${src}"><input type="email" 
 const TOPIC_LINKS = [
   ['/pre-ipo-investing', 'How to invest in pre-IPO companies'],
   ['/buy-private-company-shares', 'How to buy private company shares'],
+  ['/invest-in-startups', 'How to invest in startups'],
+  ['/accredited-investor', 'Accredited investor requirements'],
+  ['/reg-cf-vs-reg-a-vs-reg-d', 'Reg CF vs. Reg A+ vs. Reg D'],
+  ['/upcoming-ipos', 'Upcoming IPOs'],
   ['/private-markets-newsletter', 'The private markets newsletter'],
   ['/valuations', 'Most valuable private companies'],
   ['/articles', 'All articles']
@@ -303,7 +307,7 @@ async function rss() {
 }
 
 const STATIC_PAGES = [['/', '1.0', 'daily'], ['/valuations', '0.9', 'daily'], ['/articles', '0.9', 'daily'], ['/premium', '0.8', 'weekly'],
-  ['/pre-ipo-investing', '0.9', 'monthly'], ['/buy-private-company-shares', '0.9', 'monthly'], ['/private-markets-newsletter', '0.8', 'monthly'],
+  ['/pre-ipo-investing', '0.9', 'monthly'], ['/buy-private-company-shares', '0.9', 'monthly'], ['/private-markets-newsletter', '0.8', 'monthly'], ['/upcoming-ipos', '0.9', 'weekly'], ['/invest-in-startups', '0.9', 'monthly'], ['/accredited-investor', '0.9', 'monthly'], ['/reg-cf-vs-reg-a-vs-reg-d', '0.8', 'monthly'],
   ['/investor-database', '0.7', 'weekly'], ['/advertise', '0.6', 'monthly'], ['/media-kit', '0.5', 'monthly'], ['/m&a', '0.7', 'monthly'], ['/terms', '0.3', 'yearly'], ['/privacy', '0.3', 'yearly']];
 
 async function sitemap() {
@@ -338,6 +342,11 @@ async function llms() {
 - [Private Markets Index: most valuable private companies](${SITE}/valuations)
 - [How to invest in pre-IPO companies](${SITE}/pre-ipo-investing): access routes, who can invest, risks
 - [How to buy shares of private companies](${SITE}/buy-private-company-shares): secondary markets, pricing, transfer rules
+- [Upcoming IPOs](${SITE}/upcoming-ipos): the biggest private companies that could go public, plus recent mega-IPOs
+- [How to invest in startups](${SITE}/invest-in-startups): crowdfunding, angel investing, funds, limits and risks
+- [Accredited investor requirements](${SITE}/accredited-investor): income, net worth and license tests, verification, proposed exam
+- [Reg CF vs. Reg A+ vs. Reg D](${SITE}/reg-cf-vs-reg-a-vs-reg-d): who can invest in which private offerings
+- [Company valuation pages](${SITE}/valuations): one page per company, e.g. ${SITE}/valuations/openai
 - [The private markets newsletter](${SITE}/private-markets-newsletter): what each issue covers
 - [All articles](${SITE}/articles) (RSS: ${SITE}/articles/rss.xml)
 - [Premium](${SITE}/premium)
@@ -420,6 +429,82 @@ const TOPICS = {
   }
 };
 
+// ---------------------------------------------------------------- more investor guides (added Dec 27, 2026)
+Object.assign(TOPICS, {
+  'accredited-investor': {
+    title: 'Accredited Investor Requirements (2027): Who Qualifies and Why It Matters · Founderscrowds',
+    description: 'The SEC accredited investor tests in plain English: the $200,000 income and $1 million net worth rules, the Series 7, 65 and 82 licenses, how verification works, the proposed new exam, and what non-accredited investors can still invest in.',
+    kicker: 'Guide · Accredited investors', h1: 'Accredited investor requirements, explained',
+    lede: 'Most private deals, from startup rounds to pre-IPO secondaries and venture funds, are only open to accredited investors. Here is exactly who qualifies under SEC rules today, how you prove it, what may change, and what you can invest in if you do not qualify.',
+    facts: [['$200K', 'Income in each of the last 2 years ($300K with a spouse or partner)'], ['$1M', 'Net worth, not counting your primary home'], ['Series 7, 65, 82', 'Licenses that qualify on their own'], ['Proposed', 'An SEC exam route is out for comment, not yet in force']],
+    sections: [
+      ['What is an accredited investor?', `<p>An accredited investor is a person or entity that the SEC allows to invest in private securities offerings that are not registered with the SEC, mainly offerings under <strong>Regulation D</strong> (Rule 506(b) and Rule 506(c)). The idea is that these investors can bear the risk of private deals, which come with less disclosure and are hard to sell. The definition sits in SEC Rule 501(a).</p><p>Being accredited does not mean anyone has checked your judgment. It simply opens the door to deals such as startup rounds raised under Regulation D, most <a href="/buy-private-company-shares">secondary-market purchases of private company shares</a>, and most venture and private equity funds.</p>`],
+      ['The financial tests', `<p>An individual qualifies by meeting <strong>either</strong> test:</p><ul><li><strong>Income:</strong> more than $200,000 in each of the two most recent years, or more than $300,000 together with a spouse or spousal equivalent, with a reasonable expectation of reaching the same level this year.</li><li><strong>Net worth:</strong> more than $1 million, alone or with a spouse or spousal equivalent, <strong>not counting your primary residence</strong>. Debt secured by your home generally does not count against you either, unless it exceeds the home's value or was taken on in the last 60 days.</li></ul><p>These thresholds were set decades ago and are not adjusted for inflation, so far more households qualify today than when they were introduced.</p>`],
+      ['Qualifying through credentials, not wealth', `<p>Since 2020, you can also qualify based on knowledge:</p><ul><li>Holding an active <strong>Series 7, Series 65 or Series 82</strong> license.</li><li>Being a <strong>"knowledgeable employee"</strong> of the private fund you are investing in, such as certain executives and investment staff.</li><li>Directors, executive officers and general partners of the company selling the securities.</li></ul><p>Entities can qualify too, for example companies, LLCs and trusts with more than $5 million in assets, entities owned entirely by accredited investors, and family offices with more than $5 million under management.</p>`],
+      ['What may change: the proposed accredited investor exam', `<p>On September 30, 2026, the SEC asked for public comment on new ways for individuals to qualify, including passing a new accredited investor exam to be developed by FINRA and holding credentials such as a CPA license, the CFA charter or the CFP certification. <strong>None of these are in force yet.</strong> Until the SEC issues a final order, only the income, net worth and existing license tests count. Founderscrowds covers any change in the daily newsletter.</p>`],
+      ['How verification works', `<p>It depends on the offering:</p><ul><li><strong>Rule 506(b)</strong> deals cannot be advertised, and investors often self-certify that they are accredited, usually by ticking a box and signing a questionnaire.</li><li><strong>Rule 506(c)</strong> deals can be advertised publicly, but the company must take reasonable steps to <strong>verify</strong> your status, for example by reviewing tax returns or bank statements, or by getting a letter from your CPA, attorney or registered investment adviser. Many platforms use third-party verification services.</li></ul><p>Never send personal financial documents to someone who contacted you unsolicited about a "pre-IPO" deal. Legitimate verification happens through the platform or a licensed professional.</p>`],
+      ['Not accredited? What you can still invest in', `<ul><li><strong>Equity crowdfunding (Regulation Crowdfunding):</strong> open to anyone 18 or older, within annual limits. See <a href="/invest-in-startups">how to invest in startups</a>.</li><li><strong>Regulation A+ offerings:</strong> often called mini-IPOs, open to the public, with a limit for non-accredited investors in Tier 2 offerings of 10% of the greater of annual income or net worth.</li><li><strong>Listed vehicles:</strong> public funds and companies that hold private-company stakes.</li><li><strong>The IPO itself:</strong> once a company lists, anyone with a brokerage account can buy its shares.</li></ul><p>Compare every route in <a href="/reg-cf-vs-reg-a-vs-reg-d">Reg CF vs. Reg A+ vs. Reg D</a>.</p>`]
+    ],
+    faqs: [
+      ['What income do you need to be an accredited investor?', 'More than $200,000 in each of the last two years, or more than $300,000 combined with a spouse or spousal equivalent, with a reasonable expectation of the same this year.'],
+      ['Does my house count toward the $1 million net worth test?', 'No. Your primary residence is excluded from the net worth calculation, and mortgage debt on it generally is too, unless the debt exceeds the home\u2019s value or was added in the last 60 days.'],
+      ['Can I become accredited by passing an exam?', 'Holding an active Series 7, 65 or 82 license already qualifies you. A separate accredited investor exam developed by FINRA was proposed by the SEC in September 2026 but is not in force yet.'],
+      ['Can non-accredited investors invest in startups?', 'Yes. Regulation Crowdfunding and Regulation A+ offerings are open to non-accredited investors, within annual investment limits.'],
+      ['Does Founderscrowds verify accredited investors or sell deals?', 'No. Founderscrowds is a media company. We report on private markets and do not sell securities, verify investors or handle investor money.']
+    ]
+  },
+
+  'invest-in-startups': {
+    title: 'How to Invest in Startups: Crowdfunding, Angel Investing and Funds (2027 Guide) · Founderscrowds',
+    description: 'How individuals invest in startups: equity crowdfunding from $100, Regulation A+ offerings, angel investing and syndicates, and venture funds. Investment limits, what to check in a Form C, fees and the real risks.',
+    kicker: 'Guide · Startup investing', h1: 'How to invest in startups',
+    lede: 'You no longer need to be a venture capitalist to own a piece of an early-stage company. Here are the ways individuals invest in startups today, how much you can put in, what to read before you commit, and why most of these bets fail.',
+    facts: [['$100', 'Typical minimum on crowdfunding portals'], ['$5M', 'Most a startup can raise per year under Reg CF'], ['5\u201310 yrs', 'Typical wait before any exit'], ['Most fail', 'Diversify and size bets to lose them']],
+    sections: [
+      ['Four ways to invest in startups', `<p><strong>1. Equity crowdfunding (Regulation Crowdfunding).</strong> Startups raise up to $5 million a year from the public through SEC-registered funding portals such as Wefunder, StartEngine and Republic. Anyone 18 or older can invest, often from about $100.</p><p><strong>2. Regulation A+ offerings.</strong> More mature private companies raise up to $75 million a year from the public under Tier 2, with more disclosure, including audited financial statements.</p><p><strong>3. Angel investing and syndicates.</strong> Accredited investors invest directly in startup rounds, alone, through angel groups or through online syndicates that pool money into a single deal through an SPV. Checks are usually larger, from a few thousand dollars up.</p><p><strong>4. Venture funds.</strong> A fund invests across many startups for you. Most are open only to accredited investors or qualified purchasers, and charge management fees plus a share of profits.</p>`],
+      ['How much can you invest?', `<p>If you are not an accredited investor, Regulation Crowdfunding caps what you can invest across all crowdfunding offerings in any 12 months:</p><ul><li>If your annual income <strong>or</strong> net worth is below $124,000, the limit is the greater of $2,500 or 5% of the greater of your annual income or net worth.</li><li>If both are $124,000 or more, the limit is 10% of the greater of the two, up to $124,000.</li></ul><p>Accredited investors have no crowdfunding limit. In Tier 2 Regulation A+ offerings, non-accredited investors can invest up to 10% of the greater of annual income or net worth per offering, unless the shares will be listed on an exchange. See <a href="/accredited-investor">who counts as accredited</a>.</p>`],
+      ['What to read before you invest', `<ul><li><strong>The offering document.</strong> Crowdfunding companies file a Form C and Regulation A+ companies file a Form 1-A with the SEC. Both are free on SEC EDGAR. Read the risks, the use of funds and the financial statements.</li><li><strong>The security you are buying.</strong> Common stock, preferred stock, a SAFE or a convertible note. SAFEs and notes are not shares yet and only convert under certain conditions.</li><li><strong>The valuation or valuation cap.</strong> Compare it with revenue and with similar companies. A high price leaves less room for a good outcome.</li><li><strong>The team and traction.</strong> Real customers, revenue growth and a founder track record matter more than a slick video.</li><li><strong>Who else is investing.</strong> A credible lead investor or venture fund on the same terms is a useful signal, not a guarantee.</li></ul>`],
+      ['The risks, honestly', `<p>Most startups fail, and you should expect to lose some or all of the money in any single investment. Shares usually cannot be sold for years: there is no stock exchange for them, and resale of crowdfunding securities is restricted for a year after purchase. Later funding rounds can dilute your stake. Returns in startup investing come from a few big winners, which is why spreading small amounts across many companies matters more than picking one.</p>`],
+      ['Startups vs. pre-IPO companies', `<p>Early-stage startups are cheaper and riskier. Late-stage, <a href="/pre-ipo-investing">pre-IPO companies</a> such as OpenAI, Databricks or Stripe are far more established, but their shares are usually only available on secondary markets to accredited investors, at high minimums. The <a href="/valuations">Private Markets Index</a> tracks the largest of them.</p>`]
+    ],
+    faqs: [
+      ['How much money do I need to invest in a startup?', 'Equity crowdfunding minimums often start around $100. Angel and syndicate deals usually start in the thousands, and venture funds much higher.'],
+      ['Can anyone invest in startups?', 'Anyone 18 or older can invest through Regulation Crowdfunding portals and in many Regulation A+ offerings, within annual limits. Most angel deals and venture funds require accredited investor status.'],
+      ['How do startup investors make money?', 'Mainly when the company is acquired or goes public and investors can sell their shares. Some offerings pay dividends or revenue shares, but most returns come from a few large exits.'],
+      ['Where can I find a startup\u2019s financials?', 'In its Form C (crowdfunding) or Form 1-A (Regulation A+) filing, free on SEC EDGAR and usually linked on the funding portal\u2019s offering page.'],
+      ['Does Founderscrowds sell startup shares?', 'No. Founderscrowds is a media company. We report on private markets and do not sell securities, give personal investment advice or handle investor money.']
+    ]
+  },
+
+  'reg-cf-vs-reg-a-vs-reg-d': {
+    title: 'Reg CF vs. Reg A+ vs. Reg D: Which Private Deals Can You Invest In? · Founderscrowds',
+    description: 'A side-by-side comparison of Regulation Crowdfunding, Regulation A+ (Tier 1 and Tier 2) and Regulation D 506(b) and 506(c): who can invest, how much companies can raise, investment limits, disclosure and resale rules.',
+    kicker: 'Guide · Private offering rules', h1: 'Reg CF vs. Reg A+ vs. Reg D',
+    lede: 'Almost every private investment you will see falls under one of three SEC exemptions. Each decides who can invest, how much, and what the company has to tell you. Here is the difference in plain English.',
+    facts: [['Reg CF', 'Up to $5M a year, open to everyone'], ['Reg A+', 'Up to $75M a year, open to everyone'], ['Reg D', 'No cap, mostly accredited investors only'], ['Same risk', 'All are illiquid and speculative']],
+    sections: [
+      ['The short version', `<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px;word-break:normal;overflow-wrap:normal;hyphens:none"><thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid #e5e1d8"></th><th style="text-align:left;padding:8px;border-bottom:2px solid #e5e1d8">Reg CF</th><th style="text-align:left;padding:8px;border-bottom:2px solid #e5e1d8">Reg A+ (Tier 2)</th><th style="text-align:left;padding:8px;border-bottom:2px solid #e5e1d8">Reg D 506(c)</th></tr></thead><tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #eee"><b>Max raise</b></td><td style="padding:8px;border-bottom:1px solid #eee">$5M per 12 months</td><td style="padding:8px;border-bottom:1px solid #eee">$75M per 12 months</td><td style="padding:8px;border-bottom:1px solid #eee">No limit</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee"><b>Who can invest</b></td><td style="padding:8px;border-bottom:1px solid #eee">Anyone 18+</td><td style="padding:8px;border-bottom:1px solid #eee">Anyone</td><td style="padding:8px;border-bottom:1px solid #eee">Verified accredited investors only</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee"><b>Limits for non-accredited</b></td><td style="padding:8px;border-bottom:1px solid #eee">Annual cap across all Reg CF deals</td><td style="padding:8px;border-bottom:1px solid #eee">10% of the greater of income or net worth, per offering</td><td style="padding:8px;border-bottom:1px solid #eee">Not allowed</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee"><b>Where it is sold</b></td><td style="padding:8px;border-bottom:1px solid #eee">SEC-registered funding portal or broker-dealer</td><td style="padding:8px;border-bottom:1px solid #eee">Company, platform or broker-dealer</td><td style="padding:8px;border-bottom:1px solid #eee">Company, platform or broker-dealer</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee"><b>SEC filing</b></td><td style="padding:8px;border-bottom:1px solid #eee">Form C</td><td style="padding:8px;border-bottom:1px solid #eee">Form 1-A, qualified by the SEC, audited financials</td><td style="padding:8px;border-bottom:1px solid #eee">Form D notice only</td></tr>
+<tr><td style="padding:8px"><b>Resale</b></td><td style="padding:8px">Restricted for 1 year</td><td style="padding:8px">Not restricted, but there may be no market</td><td style="padding:8px">Restricted securities</td></tr></tbody></table></div>`],
+      ['Regulation Crowdfunding (Reg CF)', `<p>Built for startups and small businesses raising up to $5 million a year from the public. Offerings must run on an SEC-registered funding portal or through a broker-dealer, and the company files a Form C with financial statements whose level of review depends on the amount raised. Non-accredited investors face an annual limit across all crowdfunding investments: the greater of $2,500 or 5% of the greater of income or net worth if either is below $124,000, or 10% (capped at $124,000) if both are above. Accredited investors have no limit. Learn more in <a href="/invest-in-startups">how to invest in startups</a>.</p>`],
+      ['Regulation A+ (Reg A)', `<p>Often called a mini-IPO. <strong>Tier 1</strong> allows up to $20 million a year and is reviewed by state regulators as well as the SEC. <strong>Tier 2</strong> allows up to $75 million a year, requires audited financial statements and ongoing reports, and limits non-accredited investors to 10% of the greater of their annual income or net worth per offering, unless the shares will list on an exchange. The SEC "qualifies" the offering statement, which is not an endorsement of the investment.</p>`],
+      ['Regulation D (Rule 506(b) and 506(c))', `<p>The most common route for venture rounds, private funds and SPVs. There is no cap on how much a company can raise. Under <strong>506(b)</strong> the deal cannot be advertised, and up to 35 non-accredited but financially sophisticated investors may join, although most deals accept accredited investors only. Under <strong>506(c)</strong> the company can advertise publicly, but every investor must be a <a href="/accredited-investor">verified accredited investor</a>. The company only files a short Form D notice, so disclosure is whatever the company chooses to provide.</p>`],
+      ['Which one fits you?', `<ul><li><strong>Not accredited:</strong> Reg CF and Reg A+ are your main routes into private companies.</li><li><strong>Accredited:</strong> all three, plus most <a href="/buy-private-company-shares">secondary-market purchases</a> of late-stage companies.</li><li><strong>Want the most disclosure:</strong> Reg A+ Tier 2 requires audited financials and ongoing reports.</li></ul><p>Whatever the label, read the offering document, check who is selling it and assume you may not be able to sell for years.</p>`]
+    ],
+    faqs: [
+      ['What is the difference between Reg CF and Reg A+?', 'Reg CF lets companies raise up to $5 million a year through funding portals, with lighter disclosure. Reg A+ Tier 2 allows up to $75 million a year, with SEC-qualified offering statements, audited financials and ongoing reporting. Both are open to non-accredited investors within limits.'],
+      ['Can non-accredited investors invest in Reg D offerings?', 'Not in Rule 506(c) offerings, which are limited to verified accredited investors. Rule 506(b) allows up to 35 sophisticated non-accredited investors, but most issuers only accept accredited investors.'],
+      ['Is a Reg A+ offering approved by the SEC?', 'No. The SEC qualifies the offering statement, meaning the required disclosure was filed, but it does not approve or endorse the investment.'],
+      ['Can I sell shares I bought in a crowdfunding offering?', 'Generally not for one year after purchase, except to the company, an accredited investor, family members or in a registered offering. Even after that, there may be no buyer.'],
+      ['Does Founderscrowds run offerings?', 'No. Founderscrowds is a media company. We report on private markets and do not sell securities, operate a funding portal or handle investor money.']
+    ]
+  }
+});
+
 async function topic(req, res) {
   const key = String(req.query.p || '');
   const t = TOPICS[key];
@@ -501,6 +586,46 @@ ${explore('/valuations')}${DISCLAIMER}</div>`
   });
 }
 
+// ---------------------------------------------------------------- /upcoming-ipos (built from data/valuations.json)
+async function ipos() {
+  const { updated, companies, public: listed = [] } = await valuations();
+  const url = SITE + '/upcoming-ipos';
+  const top = companies.slice(0, 20);
+  const asOf = updated || 'the latest update';
+  const title = 'Upcoming IPOs 2027: The Biggest Private Companies That Could Go Public · Founderscrowds';
+  const description = `The largest private companies that could go public next, including ${top.slice(0, 4).map(c => c.name).join(', ')}, with their latest valuations, plus the biggest recent IPOs such as ${listed.slice(0, 2).map(p => p.name).join(' and ')}.`;
+  const faqs = [
+    ['What are the biggest upcoming IPOs?', `The most valuable companies that have not gone public yet include ${top.slice(0, 5).map(c => `${c.name} (${moneyShort(c.val)})`).join(', ')}. Being large does not mean an IPO is scheduled: timing depends on each company, market conditions and regulators.`],
+    ['How can I invest in a company before its IPO?', 'Usually through secondary marketplaces run by registered broker-dealers or through funds and SPVs, which are mostly limited to accredited investors. Once a company lists, anyone with a brokerage account can buy its shares.'],
+    ['How do I know when a company files for an IPO?', 'US companies file a registration statement (Form S-1, or F-1 for foreign companies) with the SEC, which becomes public before the listing. Founderscrowds covers new filings in its free daily newsletter.'],
+    ['Which big companies went public recently?', listed.length ? listed.map(p => `${p.name} (${p.ticker}, ${p.ipo_date})`).join('; ') + '.' : 'See the recent IPOs section on this page.'],
+    ['Does Founderscrowds sell pre-IPO shares?', 'No. Founderscrowds is a media company. We report on private markets and do not sell securities, give personal investment advice or handle investor money.']
+  ];
+  const graph = [
+    { '@type': 'Article', '@id': url + '#article', headline: 'Upcoming IPOs: the biggest private companies that could go public', description, url, mainEntityOfPage: url, image: [DEFAULT_IMAGE], inLanguage: 'en-US', datePublished: '2026-12-27T09:00:00Z', dateModified: new Date().toISOString().slice(0, 10) + 'T09:00:00Z', author: PEOPLE['Jose Ruiz'], publisher: { '@id': ORG['@id'] } },
+    ORG,
+    { '@type': 'ItemList', name: 'Largest private companies that could go public', itemListElement: top.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/valuations/' + c.slug, name: c.name })) },
+    { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Upcoming IPOs', item: url }] }
+  ];
+  const th = 'style="text-align:left;padding:8px;border-bottom:2px solid #e5e1d8"', td = 'style="padding:8px;border-bottom:1px solid #eee"';
+  return page({
+    canonical: url, graph, type: 'article', title, description,
+    body: `<section class="hero" id="subscribe"><div class="wrap"><span class="lbl">IPO pipeline</span><h1>Upcoming IPOs: the biggest companies that could go public next</h1><p class="lede">The most valuable private companies in the world, ranked, plus the giants that just listed. Get every IPO filing in your inbox before the shares start trading.</p>${subForm('upcoming-ipos')}<p class="fine">Free daily newsletter. 60,000+ investors. Unsubscribe anytime.</p></div></section>
+<div class="narrow"><div class="body">
+${listed.length ? `<h2>Recent mega-IPOs</h2><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px;word-break:normal;overflow-wrap:normal;hyphens:none"><thead><tr><th ${th}>Company</th><th ${th}>Listed</th><th ${th}>Ticker</th><th ${th}>Offer price</th></tr></thead><tbody>${listed.map(p => `<tr><td ${td}><a href="/valuations/${p.slug}">${esc(p.name)}</a></td><td ${td}>${esc(p.ipo_date)}</td><td ${td}>${esc(p.ticker)} · ${esc(p.exchange)}</td><td ${td}>${esc(p.offer_price)}</td></tr>`).join('')}</tbody></table></div><p>Founderscrowds covered SpaceX and Anthropic in the newsletter months before they listed.</p>` : ''}
+<h2>The biggest private companies that could go public</h2><p>Ranked by latest reported valuation as of ${esc(asOf)}. A large valuation does not mean an IPO is planned or imminent.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px;word-break:normal;overflow-wrap:normal;hyphens:none"><thead><tr><th ${th}>#</th><th ${th}>Company</th><th ${th}>Sector</th><th ${th}>Valuation</th></tr></thead><tbody>${top.map(c => `<tr><td ${td}>${c.rank}</td><td ${td}><a href="/valuations/${c.slug}">${esc(c.name)}</a></td><td ${td}>${esc(c.sector || '')}</td><td ${td}>${esc(moneyShort(c.val))}</td></tr>`).join('')}</tbody></table></div>
+<p>See all of them in the <a href="/valuations">Private Markets Index</a>.</p>
+<h2>How an IPO happens</h2><p>A company preparing to list files a registration statement with the SEC (Form S-1, or F-1 for foreign issuers). After SEC review it sets a price range, meets investors on a roadshow, prices the shares the night before trading and lists on an exchange such as the Nasdaq or NYSE. Some companies instead do a direct listing, selling no new shares. Existing shareholders are often locked up for months after the IPO.</p>
+<h2>Can you invest before the IPO?</h2><p>Sometimes. Late-stage private shares trade on <a href="/buy-private-company-shares">secondary marketplaces</a>, usually only for <a href="/accredited-investor">accredited investors</a>, and companies can restrict transfers. Read <a href="/pre-ipo-investing">how to invest in pre-IPO companies</a> for every route and its risks. Be wary of anyone contacting you with "pre-IPO shares" of a famous company.</p>
+</div>
+<section class="faq" style="margin-top:40px"><h2 class="h" style="font-size:28px;color:#0f0e09;margin-bottom:6px">Frequently asked questions</h2>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="box"><span class="lbl">Founderscrowds</span><h2>Know about the next IPO before it lists</h2><p>New filings, private valuations and the IPO pipeline, free in your inbox every morning.</p>${subForm('upcoming-ipos-bottom')}</section>
+${explore('/upcoming-ipos')}${DISCLAIMER}</div>`
+  });
+}
+
 async function company(req, res) {
   const slug = String(req.query.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const { updated, source, companies, public: listed = [] } = await valuations();
@@ -559,6 +684,7 @@ export default async function handler(req, res) {
     else if (r === 'article') html = await article(req, res);
     else if (r === 'topic') html = await topic(req, res);
     else if (r === 'company') html = await company(req, res);
+    else if (r === 'ipos') html = await ipos();
     else { res.statusCode = 404; html = 'Not found'; }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', res.statusCode === 404 ? 'public, s-maxage=60' : 'public, s-maxage=900, stale-while-revalidate=86400');

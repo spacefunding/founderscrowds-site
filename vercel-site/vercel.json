@@ -120,6 +120,22 @@
   ],
   "rewrites": [
     {
+      "source": "/upcoming-ipos",
+      "destination": "/api/seo?r=ipos"
+    },
+    {
+      "source": "/reg-cf-vs-reg-a-vs-reg-d",
+      "destination": "/api/seo?r=topic&p=reg-cf-vs-reg-a-vs-reg-d"
+    },
+    {
+      "source": "/invest-in-startups",
+      "destination": "/api/seo?r=topic&p=invest-in-startups"
+    },
+    {
+      "source": "/accredited-investor",
+      "destination": "/api/seo?r=topic&p=accredited-investor"
+    },
+    {
       "source": "/valuations/:slug",
       "destination": "/api/seo?r=company&slug=:slug"
     },
