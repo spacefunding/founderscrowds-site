@@ -96,6 +96,71 @@
       "source": "/p/:slug",
       "destination": "/articles/:slug",
       "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/status",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sports",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/merger-acquisition",
+      "destination": "/m&a",
+      "permanent": true
+    },
+    {
+      "source": "/our-story",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/why-founderscrowd",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/our-tech",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/terms#premium",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms",
+      "permanent": true
     }
   ],
   "headers": [

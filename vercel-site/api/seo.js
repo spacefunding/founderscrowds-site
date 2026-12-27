@@ -216,15 +216,15 @@ function page({ title, description, canonical, image, graph, body, type = 'websi
   const img = image || DEFAULT_IMAGE;
   const navLinks = [['/', 'Newsletter'], ['/valuations', 'Valuations'], ['/premium', 'Premium'], ['/articles', 'Articles'], ['/investor-database', 'Investor List'], ['/advertise', 'Advertise']];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta name="robots" content="${robots}">
-<meta property="og:type" content="${type}"><meta property="og:site_name" content="Founderscrowds"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(img)}">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}<meta name="robots" content="${robots}">
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="Founderscrowds"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">${canonical ? `<meta property="og:url" content="${esc(canonical)}">` : ''}<meta property="og:image" content="${esc(img)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Founderscrowd"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(img)}">
 <link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Founderscrowds" href="${SITE}/articles/rss.xml">${extraHead}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>${CSS}</style>${ldScript(graph)}<script src="/track.js" defer></script></head><body>
 <nav class="top"><div class="in"><a class="logo" href="/">${LOGO}<span>Founders<span class="o">crowd</span></span></a><ul>${navLinks.map(([h, l]) => `<li><a href="${h}"${nav === h ? ' class="on" aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul><a class="btn" href="#subscribe">Subscribe free</a></div></nav>
 <main>${body}</main>
-<footer class="ft"><div class="wrap"><div class="row"><a class="logo" href="/" style="color:#fff">${LOGO}<span>Founders<span class="o">crowd</span></span></a><nav>${TOPIC_LINKS.map(([p, l]) => `<a href="${p}">${l}</a>`).join('')}<a href="/premium">Premium</a><a href="/advertise">Advertise</a><a href="/m&amp;a">Sell your company</a><a href="/articles/rss.xml">RSS</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav></div>
+<footer class="ft"><div class="wrap"><div class="row"><a class="logo" href="/" style="color:#fff">${LOGO}<span>Founders<span class="o">crowd</span></span></a><nav>${TOPIC_LINKS.map(([p, l]) => `<a href="${p}">${l}</a>`).join('')}<a href="/premium">Premium</a><a href="/advertise">Advertise</a><a href="/m&amp;a">Sell your company</a><a href="/articles/rss.xml">RSS</a><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></nav></div>
 <p class="legal">Founderscrowds is a media company. We publish a newsletter and website for informational and educational purposes only. We are not a broker-dealer, funding portal or investment adviser, and nothing we publish is an offer, recommendation or solicitation to buy or sell any security. © ${new Date().getFullYear()} Founderscrowd LLC.</p></div></footer>
 <script>${SUB_JS}</script></body></html>`;
 }
@@ -298,8 +298,10 @@ async function article(req, res) {
   const post = slug ? await getPost(slug) : null;
   if (!post) {
     if (!(await allPosts()).length) { res.statusCode = 503; res.setHeader('Retry-After', '120'); return page({ title: 'Temporarily unavailable · Founderscrowds', description: 'Please try again shortly.', canonical: SITE + '/articles', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>This article is temporarily unavailable.</h1><p class="dek">Please try again in a minute.</p></article></div>' }); }
+    const base = slug.replace(/-(?:[0-9a-f]{4}|\d{1,2})$/, '');
+    if (base !== slug && (await allPosts()).some(x => x.slug === base && isPublic(x))) { res.statusCode = 301; res.setHeader('Location', SITE + '/articles/' + base); return ''; }
     res.statusCode = 404;
-    return page({ title: 'Article not found · Founderscrowds', description: 'This article could not be found.', canonical: SITE + '/articles', robots: 'noindex,follow',
+    return page({ title: 'Article not found · Founderscrowds', description: 'This article could not be found.', canonical: '', robots: 'noindex,follow',
       body: `<div class="narrow"><article><h1>We couldn't find that article.</h1><p class="dek"><a href="/articles">Browse every issue →</a></p></article></div>` });
   }
   const url = SITE + '/articles/' + post.slug;
@@ -352,7 +354,7 @@ async function rss() {
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Founderscrowds</title><link>${SITE}/articles</link><atom:link href="${SITE}/articles/rss.xml" rel="self" type="application/rss+xml"/><description>Private markets news and analysis: pre-IPO companies, venture rounds, private valuations and IPOs.</description><language>en-us</language><image><url>${SITE}/logo.svg</url><title>Founderscrowds</title><link>${SITE}/</link></image>${items}</channel></rss>`;
 }
 
-const STATIC_PAGES = [['/', '1.0', 'daily'], ['/valuations', '0.9', 'daily'], ['/articles', '0.9', 'daily'], ['/premium', '0.8', 'weekly'],
+const STATIC_PAGES = [['/', '1.0', 'daily'], ['/about', '0.6', 'monthly'], ['/disclaimer', '0.3', 'yearly'], ['/valuations', '0.9', 'daily'], ['/articles', '0.9', 'daily'], ['/premium', '0.8', 'weekly'],
   ['/pre-ipo-investing', '0.9', 'monthly'], ['/buy-private-company-shares', '0.9', 'monthly'], ['/private-markets-newsletter', '0.8', 'monthly'], ['/upcoming-ipos', '0.9', 'weekly'], ['/invest-in-startups', '0.9', 'monthly'], ['/accredited-investor', '0.9', 'monthly'], ['/reg-cf-vs-reg-a-vs-reg-d', '0.8', 'monthly'],
   ['/investor-database', '0.7', 'weekly'], ['/advertise', '0.6', 'monthly'], ['/media-kit', '0.5', 'monthly'], ['/m&a', '0.7', 'monthly'], ['/terms', '0.3', 'yearly'], ['/privacy', '0.3', 'yearly']];
 
@@ -556,7 +558,7 @@ Object.assign(TOPICS, {
 async function topic(req, res) {
   const key = String(req.query.p || '');
   const t = TOPICS[key];
-  if (!t) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: SITE + '/', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Page not found.</h1><p class="dek"><a href="/">Go to Founderscrowds →</a></p></article></div>' }); }
+  if (!t) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: '', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Page not found.</h1><p class="dek"><a href="/">Go to Founderscrowds →</a></p></article></div>' }); }
   const url = SITE + '/' + key;
   const latest = (await allPosts()).slice(0, 3);
   const graph = [
@@ -694,7 +696,7 @@ async function sector(req, res) {
   const slug = String(req.query.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const { updated, companies } = await valuations();
   const sec = sectorList(companies).find(s => s.slug === slug);
-  if (!sec) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: SITE + '/valuations', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Sector not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
+  if (!sec) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: '', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Sector not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
   const list = companies.filter(c => c.sector === sec.name);
   const [label, desc] = SECTOR_COPY[sec.name] || [sec.name.toLowerCase(), sec.name.toLowerCase() + ' companies'];
   const total = list.reduce((a, c) => a + c.val, 0);
@@ -744,7 +746,7 @@ async function compare(req, res) {
   const key = String(req.query.pair || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const { updated, companies } = await valuations();
   const pair = comparePairs(companies).get(key);
-  if (!pair) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: SITE + '/valuations', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Comparison not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
+  if (!pair) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: '', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Comparison not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
   const [a, b] = pair;
   const url = SITE + '/compare/' + key;
   const ratio = (a.val / b.val);
@@ -789,7 +791,7 @@ async function company(req, res) {
   const p = listed.find(x => x.slug === slug);
   if (p) return publicCompany(p, companies);
   const c = companies.find(x => x.slug === slug);
-  if (!c) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: SITE + '/valuations', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Company not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
+  if (!c) { res.statusCode = 404; return page({ title: 'Not found · Founderscrowds', description: 'Page not found.', canonical: '', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>Company not found.</h1><p class="dek"><a href="/valuations">See the Private Markets Index</a></p></article></div>' }); }
   const url = SITE + '/valuations/' + c.slug;
   const n = esc(c.name), v = money(c.val), asOf = c.asof || updated || 'the latest update';
   const mult = c.rev ? (c.val / c.rev) : null;
