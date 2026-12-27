@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "founderscrowds-site.vercel.app"
+        }
+      ],
+      "destination": "https://www.founderscrowds.com/:path",
+      "permanent": true
+    },
+    {
       "source": "/ma",
       "destination": "/m&a",
       "permanent": true
