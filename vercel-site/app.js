@@ -1,13 +1,13 @@
 (function(){
 const CO=[
- ['SpaceX','SX','#1b2a4a',1770,'IPO · Jun 2026',180],
- ['Anthropic','A','#cc785c',965,'Series H',1480],
  ['OpenAI','AI','#0a8a6f',852,'Primary round',184],
+ ['ByteDance','BD','#1f2a44',600,'Buyback',60],
+ ['Databricks','db','#ee3d2b',236,'Dec 2026',116],
  ['Stripe','S','#635bff',159,'Tender offer',75],
- ['Databricks','db','#ee3d2b',134,'Series K',116],
- ['Anduril','AL','#3a3b40',60,'Series G',157],
- ['Ramp','R','#d9c11f',32,'Series F',100],
- ['Perplexity','P','#20808d',20,'Growth',122]
+ ['Blue Origin','BO','#1b2a4a',140,'Dec 2026',40],
+ ['Ramp','R','#d9c11f',78,'Dec 2026',100],
+ ['Anduril','AL','#3a3b40',61,'Series G',157],
+ ['Perplexity','P','#20808d',35,'Dec 2026',122]
 ];
 const fmtV=v=>v>=1000?'$'+(v/1000).toFixed(2)+'T':'$'+v+'B';
 const ico=(m,c,n)=>{const s=n&&window.fcLogoSrc&&window.fcLogoSrc(n);return s?`<i class="lr"><img src="${s}" alt=""></i>`:`<i style="background:${c}">${m}</i>`;};
@@ -58,8 +58,8 @@ function growBars(){bars.querySelectorAll('.fl').forEach(f=>{f.style.width='0';r
 
 /* AI */
 const ANS=[
- '<b>Anthropic</b> has grown from a reported ~$4B valuation in 2022 to <b>$965B</b> after its Series H, one of the fastest climbs of any private company. Growth was driven by enterprise demand for its Claude models.',
- '<b>SpaceX</b> ($1.77T) is the largest company in the index, driven by Starlink and launch revenue. <b>Anduril</b> ($60B) is smaller but grew faster this year (+157%), backed by defense contracts. Both depend heavily on government customers.',
+ '<b>Anthropic</b> is no longer private: it listed on Nasdaq as <b>ANT</b> on Nov 19, 2026, with shares priced at $83. Founderscrowds first covered its path to an IPO in December 2025.',
+ '<b>SpaceX</b> went public on Nasdaq in June 2026 at a $1.77T valuation, so it now sits with the public companies. <b>Anduril</b> ($61B) is still private and grew faster this year, backed by defense contracts. Both depend heavily on government customers.',
  'This month, <b>6 of 9</b> new unicorns were AI companies. The largest AI raises were OpenAI ($40B), Anthropic ($30B) and Perplexity ($1B).'
 ];
 const chat=document.getElementById('chat'),form=document.getElementById('askForm'),inp=document.getElementById('askIn');
@@ -73,15 +73,15 @@ document.querySelectorAll('.sugg button').forEach(b=>b.onclick=()=>ask(b.textCon
 form.onsubmit=e=>{e.preventDefault();const q=inp.value.trim();if(!q)return;inp.value='';ask(q,-1);};
 
 /* watchlist */
-const WL=[['SpaceX','Alert: secondary price change'],['Anthropic','Alert: new funding round'],['Anduril','Alert: IPO filing']];
+const WL=[['OpenAI','Alert: new funding round'],['Databricks','Alert: secondary price change'],['Anduril','Alert: IPO filing']];
 const wl=document.getElementById('wl');
 wl.innerHTML=WL.map((w,i)=>{const c=coBy(w[0]);return `<div class="wc"><div class="top"><div class="co">${ico(c[1],c[2],c[0])}${c[0]}</div><span class="up">+${c[5]}%</span></div><div class="val">${fmtV(c[3])}</div><svg viewBox="0 0 200 46" preserveAspectRatio="none" id="sp${i}"></svg><div class="al">${w[1]}</div></div>`;}).join('');
 function drawSpark(){WL.forEach((w,i)=>{let v=1,a=[];for(let k=0;k<24;k++){v*=1+Math.sin(k*(i+1)*.5)*.03+.02;a.push(v);}line(document.getElementById('sp'+i),a,200,46,3,false);});}
 
 /* opportunities */
-const OP=[['SpaceX','Secondary','$10,000','$1.77T',72],['Anthropic','Pre-IPO','$10,000','$965B',88],['OpenAI','Secondary','$10,000','$852B',64],['Anduril','Series G','$5,000','$60B',41]];
+const OP=[['OpenAI','Deep dive','AI','$852B'],['Databricks','Deep dive','Data & AI','$236B'],['Stripe','Deep dive','Payments','$159B'],['Anduril','Deep dive','Defense','$61B']];
 const opps=document.getElementById('opps');
-if(opps)opps.innerHTML=OP.map(o=>{const c=coBy(o[0]);return `<div class="opp"><div class="top"><div class="co">${ico(c[1],c[2],c[0])}${o[0]}</div><span class="chip o">${o[1]}</span></div><div class="st"><div><small>Valuation</small><b>${o[3]}</b></div><div><small>Minimum</small><b>${o[2]}</b></div><div><small>1Y</small><b class="up">+${c[5]}%</b></div></div><div class="prog"><i data-w="${o[4]}"></i></div><div class="ft"><span>${o[4]}% allocated</span><a>Read memo →</a></div></div>`;}).join('');
+if(opps)opps.innerHTML=OP.map(o=>{const c=coBy(o[0]);return `<div class="opp"><div class="top"><div class="co">${ico(c[1],c[2],c[0])}${o[0]}</div><span class="chip o">${o[1]}</span></div><div class="st"><div><small>Valuation</small><b>${o[3]}</b></div><div><small>Sector</small><b>${o[2]}</b></div><div><small>1Y</small><b class="up">+${c[5]}%</b></div></div><div class="ft"><span>Weekly memo</span><a>Read memo →</a></div></div>`;}).join('');
 function growOpps(){if(!opps)return;opps.querySelectorAll('.prog i').forEach(f=>{f.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.width=f.dataset.w+'%'));});}
 
 /* tabs */
