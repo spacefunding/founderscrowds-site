@@ -42,7 +42,7 @@ function countUp(){document.querySelectorAll('[data-count]').forEach(el=>{
 
 /* transactions */
 const TX=[
- ['Anthropic','Series H',30,'$965B',1],['SpaceX','Secondary trade',2.1,'$1.77T',1],['Databricks','Series K',5,'$134B',1],
+ ['Databricks','Series K',5,'$134B',1],
  ['Ramp','Series F',0.5,'$32B',1],['Perplexity','Growth round',1,'$20B',1],['Anduril','Series G',2.5,'$60B',1],
  ['Stripe','Tender offer',1.2,'$159B',0],['OpenAI','Primary round',40,'$852B',1]
 ];
