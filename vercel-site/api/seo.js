@@ -30,18 +30,34 @@ async function beehiiv(path) {
   const KEY = (process.env.BEEHIIV_API_KEY || '').trim();
   if (!PUB || !KEY) return null;
   const pub = PUB.startsWith('pub_') ? PUB : 'pub_' + PUB;
-  try {
-    const r = await fetch(`${API}/publications/${pub}${path}`, { headers: { Authorization: `Bearer ${KEY}` } });
-    if (!r.ok) { console.error('beehiiv', r.status, (await r.text()).slice(0, 300)); return null; }
-    return r.json();
-  } catch (e) { console.error('beehiiv fetch failed', e.message); return null; }
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const r = await fetch(`${API}/publications/${pub}${path}`, { headers: { Authorization: `Bearer ${KEY}` } });
+      if (r.ok) return r.json();
+      const retryable = r.status === 429 || r.status >= 500;
+      console.error('beehiiv', r.status, 'attempt', attempt + 1, (await r.text()).slice(0, 200));
+      if (!retryable || attempt === 3) return null;
+      const ra = Number(r.headers.get('retry-after'));
+      await new Promise(ok => setTimeout(ok, ra > 0 && ra < 10 ? ra * 1000 : 800 * (attempt + 1) + Math.random() * 400));
+    } catch (e) { console.error('beehiiv fetch failed', e.message); if (attempt === 3) return null; await new Promise(ok => setTimeout(ok, 600 * (attempt + 1))); }
+  }
+  return null;
 }
 
 const isPublic = p => p && p.slug && !p.hidden_from_feed && !/^\s*🔒/.test(p.title || '') && (!p.publish_date || p.publish_date <= Date.now() / 1000 + 60);
 
 // Warm functions reuse the list for 10 minutes so related-reading and sitemaps stay fast.
 let CACHE = { at: 0, posts: null };
+// Cold functions read the post list from a CDN-cached index first, so a crawl burst does not hit beehiiv's rate limit.
 async function allPosts() {
+  if (CACHE.posts && Date.now() - CACHE.at < 600000) return CACHE.posts;
+  try {
+    const r = await fetch(SITE + '/api/seo?r=postsidx', { headers: { 'x-fc-internal': '1' } });
+    if (r.ok) { const j = await r.json(); if (Array.isArray(j.posts) && j.posts.length) { CACHE = { at: Date.now(), posts: j.posts }; return j.posts; } }
+  } catch (e) { console.error('posts index fetch failed', e.message); }
+  return allPostsDirect();
+}
+async function allPostsDirect() {
   if (CACHE.posts && Date.now() - CACHE.at < 600000) return CACHE.posts;
   const out = [];
   for (let page = 1; page <= 15; page++) {
@@ -281,6 +297,7 @@ async function article(req, res) {
   const slug = String(req.query.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 200);
   const post = slug ? await getPost(slug) : null;
   if (!post) {
+    if (!(await allPosts()).length) { res.statusCode = 503; res.setHeader('Retry-After', '120'); return page({ title: 'Temporarily unavailable · Founderscrowds', description: 'Please try again shortly.', canonical: SITE + '/articles', robots: 'noindex,follow', body: '<div class="narrow"><article><h1>This article is temporarily unavailable.</h1><p class="dek">Please try again in a minute.</p></article></div>' }); }
     res.statusCode = 404;
     return page({ title: 'Article not found · Founderscrowds', description: 'This article could not be found.', canonical: SITE + '/articles', robots: 'noindex,follow',
       body: `<div class="narrow"><article><h1>We couldn't find that article.</h1><p class="dek"><a href="/articles">Browse every issue →</a></p></article></div>` });
@@ -816,7 +833,8 @@ ${explore('/valuations')}${DISCLAIMER}</div>`
 export default async function handler(req, res) {
   const r = String(req.query.r || '');
   try {
-    if (r === 'sitemap') { const x = await sitemap(); res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400'); return res.status(200).send(x); }
+    if (r === 'postsidx') { const posts = await allPostsDirect(); res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', posts.length ? 'public, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store'); return res.status(posts.length ? 200 : 503).send(JSON.stringify({ posts })); }
+    if (r === 'sitemap') { const x = await sitemap(); res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400, stale-if-error=86400'); return res.status(200).send(x); }
     if (r === 'rss') { const x = await rss(); res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400'); return res.status(200).send(x); }
     if (r === 'llms') { const x = await llms(); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400'); return res.status(200).send(x); }
     let html;
@@ -829,7 +847,7 @@ export default async function handler(req, res) {
     else if (r === 'compare') html = await compare(req, res);
     else { res.statusCode = 404; html = 'Not found'; }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', res.statusCode === 404 ? 'public, s-maxage=60' : 'public, s-maxage=900, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', res.statusCode >= 500 ? 'no-store' : res.statusCode === 404 ? 'public, s-maxage=60' : 'public, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400');
     return res.status(res.statusCode || 200).send(html);
   } catch (e) {
     console.error('seo route failed', r, e);
