@@ -166,7 +166,7 @@ main{padding-top:62px}
 .lock-badge{display:inline-flex;align-items:center;gap:5px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;margin-top:9px;letter-spacing:.3px}
 
 /* ====================== DEAL GRID ====================== */
-.deal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.deal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}@media(max-width:1100px){.deal-grid{grid-template-columns:repeat(2,1fr)}}
 .deal{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s}
 .deal:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:var(--line2)}
 .deal-bar{height:3px;background:var(--line)}
@@ -875,7 +875,7 @@ setTimeout(done,1600);el.addEventListener('click',done);
   <!-- LATEST ARTICLES (SEO) -->
   <section class="hl-sec" aria-labelledby="hlTitle">
     <div class="wrap">
-      <div class="hl-head"><h2 id="hlTitle">Latest from Founderscrowd</h2><a href="/articles" class="hl-all">See all articles →</a></div>
+      <div class="hl-head"><h2 id="hlTitle">Latest from Founderscrowds</h2><a href="/articles" class="hl-all">See all articles →</a></div>
       <div class="hl-grid" id="homeLatest"></div>
     </div>
   </section>
@@ -1676,8 +1676,6 @@ const DEALS=[
   {n:'SpaceX',badge:['Public · SPCX','badge-live'],hot:1,href:'/articles/spacex-eyes-1-5t-ipo-and-why-space-is-the-next-big-bet',d:'We first covered the SpaceX IPO on Dec 16, 2025. It listed on the Nasdaq six months later at $135 a share, the largest IPO ever at the time.',s:[['First covered','Dec 2025','hi'],['IPO','Jun 12, 2026'],['IPO valuation','$1.77T'],['Ticker','SPCX']]},
   {n:'Anthropic',badge:['Public · ANT','badge-live'],hot:1,href:'/articles/anthropic-vs-openai-the-race-to-ipo-is-officially-on',d:'We covered Anthropic\'s race to IPO on Dec 4, 2025. It listed on the Nasdaq almost a year later, pricing at $83 a share, above its range.',s:[['First covered','Dec 2025','hi'],['IPO','Nov 19, 2026'],['Offer price','$83'],['Ticker','ANT']]},
   {n:'OpenAI',badge:['Watchlist','badge-hot'],hot:0,href:'/valuations/openai',d:'The biggest private company left. What its valuation, revenue and IPO timing look like, and how shares change hands before a listing.',s:[['Last valuation','$852B','hi'],['Status','Private'],['Sector','AI'],['Index rank','#1 of 98']]},
-  {n:'Databricks',badge:['Watchlist','badge-hot'],hot:0,href:'/valuations/databricks',d:'The data and AI platform is one of the most likely next mega-IPOs. Its rounds, revenue and what to watch.',s:[['Last valuation','$236B','hi'],['Status','Private'],['Sector','Data'],['Index rank','#3 of 98']]},
-  {n:'Stripe',badge:['Watchlist','badge-soon'],hot:0,href:'/valuations/stripe',d:'Profitable and still private, with employees cashing out through tender offers. What that says about IPO timing.',s:[['Last valuation','$159B','hi'],['Status','Private'],['Sector','Fintech'],['Index rank','#4 of 98']]},
   {n:'Anduril',badge:['Watchlist','badge-soon'],hot:0,href:'/valuations/anduril',d:'Defense tech with big government contracts. The case for and against the valuation, and what an IPO would need.',s:[['Last valuation','$61B','hi'],['Status','Private'],['Sector','Defense'],['Index rank','#9 of 98']]},
 ];
 (function(){
@@ -1956,8 +1954,19 @@ const ARCH=[
 ];
 ARCH.forEach((x,i)=>x.i=i);
 (function(){var g=document.getElementById('homeLatest');if(!g)return;
-var items=ARCH.filter(function(x){return x.t==='Newsletter'||x.t==='News';}).slice(0,4);
-g.innerHTML=items.map(function(x,k){return '<article class="hl-card" onclick="openArt('+x.i+')"><div class="hl-thumb" style="'+thumbBg(k)+'">'+thumbFor(x,k,64)+'</div><div class="hl-body"><span class="hl-tag">'+x.t+'</span><h3>'+x.h+'</h3><div class="hl-meta">'+(x.by?x.by+' · ':'')+x.date+'</div></div></article>';}).join('');})();
+function e(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fallback(){var items=ARCH.filter(function(x){return x.t==='Newsletter'||x.t==='News';}).slice(0,4);
+g.innerHTML=items.map(function(x,k){return '<article class="hl-card" onclick="openArt('+x.i+')"><div class="hl-thumb" style="'+thumbBg(k)+'">'+thumbFor(x,k,64)+'</div><div class="hl-body"><span class="hl-tag">'+x.t+'</span><h3>'+x.h+'</h3><div class="hl-meta">'+(x.by?x.by+' · ':'')+x.date+'</div></div></article>';}).join('');}
+var FOC=[['spacex','SpaceX','Covered 178 days before its IPO'],['anthropic','Anthropic','Covered 350 days before its IPO'],['openai','OpenAI','On our Pre-IPO Watch'],['anduril','Anduril','On our Pre-IPO Watch']];
+fetch('/api/seo?r=latest').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+var used={},cards=[];
+FOC.forEach(function(f){var p=j.focus&&j.focus[f[0]];if(p&&!used[p.slug]){used[p.slug]=1;cards.push([p,f]);}});
+(j.latest||[]).forEach(function(p){if(cards.length<4&&!used[p.slug]){used[p.slug]=1;cards.push([p,null]);}});
+if(!cards.length)throw 0;
+g.innerHTML=cards.slice(0,4).map(function(c,k){var p=c[0],f=c[1];
+var th=p.img?'<img src="'+e(p.img)+'" alt="'+e(p.title)+'" loading="lazy" width="400" height="250" style="width:100%;height:100%;object-fit:cover">':thumbFor({co:f?f[1]:'',h:p.title},k,64);
+return '<a class="hl-card" href="/articles/'+e(p.slug)+'" style="color:inherit;text-decoration:none"><div class="hl-thumb" style="'+(p.img?'background:#f3f1ec;overflow:hidden':thumbBg(k))+'">'+th+'</div><div class="hl-body"><span class="hl-tag">'+(f?e(f[1])+' · '+e(f[2]):'Newsletter')+'</span><h3>'+e(p.title)+'</h3><div class="hl-meta">'+e(p.by)+' · '+e(p.date)+'</div></div></a>';}).join('');
+}).catch(fallback);})();
 
 function meta(x){return x.by?x.by+' · '+x.min+' minutes':(x.min?x.min+' min read':x.date);}
 (function(){

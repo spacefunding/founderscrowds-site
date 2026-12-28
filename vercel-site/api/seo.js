@@ -836,6 +836,16 @@ export default async function handler(req, res) {
   const r = String(req.query.r || '');
   try {
     if (r === 'postsidx') { const posts = await allPostsDirect(); res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', posts.length ? 'public, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store'); return res.status(posts.length ? 200 : 503).send(JSON.stringify({ posts })); }
+    if (r === 'latest') {
+      const posts = await allPosts();
+      const lite = x => ({ title: cleanTitle(x.title), slug: x.slug, sub: x.subtitle || '', date: fmtDate(x.publish_date), ts: x.publish_date || 0, img: x.thumbnail_url || '', by: authorOf(x) });
+      const FOCUS = [['spacex', /space\s?x|starship|starlink|\bspcx\b/i], ['anthropic', /anthropic|claude/i], ['openai', /open\s?ai|chatgpt|sam altman/i], ['anduril', /anduril|palmer luckey/i]];
+      const focus = {};
+      FOCUS.forEach(([k, re]) => { const hit = posts.find(x => re.test((x.title || '') + ' ' + (x.subtitle || ''))); if (hit) focus[k] = lite(hit); });
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', posts.length ? 'public, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+      return res.status(posts.length ? 200 : 503).send(JSON.stringify({ latest: posts.slice(0, 4).map(lite), focus }));
+    }
     if (r === 'sitemap') { const x = await sitemap(); res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400, stale-if-error=86400'); return res.status(200).send(x); }
     if (r === 'rss') { const x = await rss(); res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400'); return res.status(200).send(x); }
     if (r === 'llms') { const x = await llms(); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400'); return res.status(200).send(x); }
