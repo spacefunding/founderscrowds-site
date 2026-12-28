@@ -2011,5 +2011,42 @@ function getMediaKit(e,f){e.preventDefault();var em=f.querySelector('input').val
 </script>
 <script src="app.js?v=20261227b"></script>
 <script src="onboarding.js?v=20261223a"></script>
+<script>
+/* ===== Lead capture + Meta events for paid traffic (Dec 28) ===== */
+(function(){
+ var K='fc_attr_v1';
+ try{ if(!sessionStorage.getItem(K)){ var q=new URLSearchParams(location.search),a={landing:location.pathname+location.search,referrer:document.referrer||''};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(q.get(k))a[k]=q.get(k);});
+  sessionStorage.setItem(K,JSON.stringify(a)); } }catch(_){}
+ function attr(){try{return JSON.parse(sessionStorage.getItem(K)||'{}');}catch(_){return {};}}
+ function saveEmail(em){try{var p=JSON.parse(localStorage.getItem('fc_profile_v2')||'{}');p.email=em;localStorage.setItem('fc_profile_v2',JSON.stringify(p));}catch(_){}}
+ function sendLead(em,src,intent){
+  saveEmail(em);
+  var eid='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+  try{fbq('track','Lead',{content_name:src},{eventID:eid});fbq('track','CompleteRegistration',{content_name:'Founderscrowds newsletter',status:true},{eventID:eid+'-reg'});}catch(_){}
+  try{window.va&&window.va('event',{name:'Subscribe',data:{form:src}});}catch(_){}
+  try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:src,page:location.href,attribution:attr(),intent:intent||''})}).catch(function(){});}catch(_){}
+ }
+ window.subscribeEmail=function(em){sendLead(em,'premium-page');};
+ var origPay=window.fcPay;
+ window.fcPay=function(plan,mountSel){
+  plan=plan||'monthly';
+  var em=fcEmail();
+  if(em||mountSel){ try{fbq('track','InitiateCheckout',{value:plan==='annual'?1000:100,currency:'USD',content_ids:[plan]});}catch(_){} return origPay(plan,mountSel); }
+  document.getElementById('fcpTitle').textContent=(typeof FC_TITLES!=='undefined'&&FC_TITLES[plan])||'Checkout';
+  var m=document.getElementById('fcpMount');
+  m.innerHTML='<form id="fcEmailStep" style="padding:28px 24px;text-align:left;font-family:inherit"><div style="font-weight:700;font-size:20px;margin-bottom:6px">Where should we send your membership?</div><div style="opacity:.7;font-size:14px;margin-bottom:16px">Enter your email to continue to secure checkout.</div><input type="email" required placeholder="you@email.com" style="width:100%;padding:14px 16px;font-size:16px;border:1px solid #ddd;border-radius:12px;margin-bottom:12px"><button class="btn btn-brand btn-block" type="submit">Continue to checkout</button><div class="fc-err" style="color:#c0392b;font-size:13px;margin-top:8px"></div></form>';
+  document.getElementById('fcPay').classList.add('show');document.body.style.overflow='hidden';
+  var f=document.getElementById('fcEmailStep'),inp=f.querySelector('input');setTimeout(function(){inp.focus();},50);
+  f.addEventListener('submit',function(e){e.preventDefault();var v=(inp.value||'').trim().toLowerCase();
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){f.querySelector('.fc-err').textContent='Please enter a valid email address.';return;}
+   sendLead(v,'premium-checkout','checkout_'+(plan==='annual'?'annual':'monthly'));
+   m.innerHTML='<div class="fcp-load">Loading secure checkout…</div>';
+   try{fbq('track','InitiateCheckout',{value:plan==='annual'?1000:100,currency:'USD',content_ids:[plan]});}catch(_){}
+   origPay(plan,'#fcpMount');
+  });
+ };
+})();
+</script>
 </body>
 </html>
