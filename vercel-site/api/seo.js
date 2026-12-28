@@ -841,7 +841,7 @@ export default async function handler(req, res) {
       const lite = x => ({ title: cleanTitle(x.title), slug: x.slug, sub: x.subtitle || '', date: fmtDate(x.publish_date), ts: x.publish_date || 0, img: x.thumbnail_url || '', by: authorOf(x) });
       const FOCUS = [['spacex', /space\s?x|starship|starlink|\bspcx\b/i], ['anthropic', /anthropic|claude/i], ['openai', /open\s?ai|chatgpt|sam altman/i], ['anduril', /anduril|palmer luckey/i]];
       const focus = {};
-      FOCUS.forEach(([k, re]) => { const hit = posts.find(x => re.test((x.title || '') + ' ' + (x.subtitle || ''))); if (hit) focus[k] = lite(hit); });
+      FOCUS.forEach(([k, re]) => { const hit = posts.find(x => re.test(x.title || '')) || posts.find(x => re.test(x.subtitle || '')); if (hit) focus[k] = lite(hit); });
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.setHeader('Cache-Control', posts.length ? 'public, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
       return res.status(posts.length ? 200 : 503).send(JSON.stringify({ latest: posts.slice(0, 4).map(lite), focus }));
