@@ -22,10 +22,16 @@
     utm_campaign: q.get('utm_campaign') || '',
     utm_content: q.get('utm_content') || '',
     utm_term: q.get('utm_term') || '',
+    fbclid: q.get('fbclid') || '',
     referrer: ref,
     landing: location.pathname,
     ts: Date.now()
   };
+  // Meta ad clicks always carry fbclid, even when the in-app browser drops our UTM tags: count them as paid Meta.
+  if (!visit.utm_source && visit.fbclid) { visit.utm_source = 'meta'; visit.utm_medium = 'paid'; visit.utm_campaign = visit.utm_campaign || 'fbclid'; }
+  if (!visit.utm_source && /(^|\.)(facebook|instagram|fb)\.com$/.test(ref) && /^(l|lm|m)\./.test(document.referrer.replace(/^https?:\/\//,''))) { visit.utm_source = 'meta'; visit.utm_medium = 'paid_or_social'; }
+  // Also keep Meta's click id in the _fbc cookie so the Pixel can match the visit to the ad.
+  if (visit.fbclid) { try { document.cookie = '_fbc=fb.1.' + Date.now() + '.' + visit.fbclid + ';path=/;max-age=7776000;SameSite=Lax'; } catch (e) {} }
   // Keep the last visit that came from somewhere (a campaign link or another site); plain direct visits don't overwrite it.
   var saved = read();
   var attr = (!saved || visit.utm_source || visit.referrer) ? visit : saved;
