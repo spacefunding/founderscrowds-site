@@ -1,4 +1,6 @@
 // GET /api/health — checks the Beehiiv connection without adding anyone.
+import { studioStatus } from './_leads.js';
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const PUB = (process.env.BEEHIIV_PUBLICATION_ID || '').trim();
@@ -14,5 +16,6 @@ export default async function handler(req, res) {
       else out.detail = d?.errors?.[0]?.message || 'Check the key and publication ID.';
     } catch (e) { out.beehiiv = 'unreachable'; }
   }
+  out.contentStudio = await studioStatus(req);
   res.status(200).json(out);
 }

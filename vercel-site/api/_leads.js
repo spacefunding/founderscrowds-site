@@ -17,3 +17,13 @@ export async function reportSignup(req, { email, utm }) {
     if (!r.ok) console.error('signup not reported', r.status);
   } catch (e) { console.error('signup not reported', e.name); }
 }
+
+// For /api/health: an empty report is turned down with 400 once the studio has accepted who we are (401 when it has not), and counts nobody.
+export async function studioStatus(req) {
+  const identity = req.headers['x-vercel-oidc-token'];
+  if (!identity) return 'no identity token';
+  try {
+    const r = await fetch(STUDIO, { method: 'POST', headers: { Authorization: `Bearer ${identity}`, 'Content-Type': 'application/json' }, body: '{"leads":["check"]}', signal: AbortSignal.timeout(2500) });
+    return r.status === 400 ? 'connected' : 'error ' + r.status;
+  } catch { return 'unreachable'; }
+}
