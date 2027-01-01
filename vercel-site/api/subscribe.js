@@ -2,6 +2,7 @@
 // Adds the email to Beehiiv. The API key stays on the server (Vercel env vars).
 // track.js (loaded on every page) adds attribution + token automatically.
 import { checkToken, emailSpamReason, attributionToUtm } from './_guard.js';
+import { reportSignup } from './_leads.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -72,6 +73,7 @@ export default async function handler(req, res) {
         else console.log('checkout follow-up enrolled', body.intent);
       } catch (e) { console.error('checkout follow-up enroll error', e.message); }
     }
+    await reportSignup(req, { email, utm });
     console.log('subscribe ok', JSON.stringify({ source: utm.utm_source, medium: utm.utm_medium, campaign: utm.utm_campaign, form: source, page: tracking.signup_page }));
     return res.status(200).json({ ok: true, status: data?.data?.status || 'subscribed' });
   } catch (e) {
