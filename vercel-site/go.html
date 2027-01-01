@@ -137,7 +137,7 @@ function hero(){
  document.getElementById('topR').textContent='';
  var t=Object.keys(PROOF).map(function(k){var p=PROOF[k];return '<span>'+p.n+(p.kind==='cover'?'<b>covered '+p.big+' early</b>':'<b>'+p.big+'</b>')+'</span>'}).join('');
  app.innerHTML='<div class="step"><div class="hero-card"><div class="k">Behind our 2027 IPO watch</div>'+
- '<div class="row"><span class="ic">◎</span><span>We track <b>1,000+ private companies</b> and their valuations</span></div>'+
+ '<div class="row"><span class="ic">◎</span><span>We track <b>100+ top private companies</b> and their valuations</span></div>'+
  '<div class="row"><span class="ic">↗</span><span>We follow <b>funding rounds, secondaries and IPO filings</b></span></div>'+
  '<div class="row"><span class="ic">✓</span><span>We covered <b>SpaceX 178 days</b> before its IPO</span></div>'+
  '<div class="tick"><div>'+t+t+'</div></div>'+
@@ -176,7 +176,7 @@ function profile(){
  app.innerHTML='<div class="step"><div class="k">Your investor profile</div><h2>'+p[0]+'</h2><p class="sub">'+p[1]+'</p>'+
  '<div class="prof"><div class="thumb"></div><div><small>Built for 2027</small><b>Our #1 IPO to watch in 2027</b></div><span style="margin-left:auto">🔒</span></div>'+
  '<ul class="chk"><li><div>A track record you can check<span>We covered SpaceX 178 days and Anthropic 350 days before their IPOs.</span></div></li>'+
- '<li><div>The research, already done<span>1,000+ private companies tracked. One 5-minute email a day.</span></div></li>'+
+ '<li><div>The research, already done<span>100+ top private companies tracked. One 5-minute email a day.</span></div></li>'+
  '<li><div>Plain English, no hype<span>The business, the numbers and the risks. You make your own calls.</span></div></li></ul>'+
  '<button class="cta" id="nx">Continue <span>→</span></button></div>';
  document.getElementById('nx').onclick=gate;scrollTo(0,0);
