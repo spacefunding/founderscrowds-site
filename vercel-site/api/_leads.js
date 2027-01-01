@@ -1,7 +1,7 @@
 // Tells the Content Studio that somebody signed up and where they came from, so signups are counted per channel there too.
 // The studio keeps a hash of the email (one person counts once), never the address. No key to set up: Vercel signs who we are.
 // It never breaks or holds up a signup: at most 2.5 seconds, and a failure is only logged.
-const STUDIO = 'https://app.spacefunding.us/api/leads';
+const STUDIO = 'https://content-studio.spacefunding.us/api/leads';
 
 export async function reportSignup(req, { email, utm }) {
   if (process.env.VERCEL_ENV !== 'production') return;
