@@ -48,6 +48,7 @@ p.sub b{color:var(--ink);font-weight:600}
 .tick{overflow:hidden;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;white-space:nowrap}
 .tick div{display:inline-block;animation:tk 30s linear infinite}
 .tick span{display:inline-block;margin-right:26px;font-size:13px;color:#cfc9bd}.tick span b{color:#7fd3a2;font-weight:600;margin-left:6px}
+.tick .tl{display:inline-block;width:18px;height:18px;border-radius:5px;background:#2a2620;vertical-align:-4px;margin-right:7px;position:relative;overflow:hidden}.tick .tl img{padding:2px}
 @keyframes tk{to{transform:translateX(-50%)}}
 .lock{display:flex;align-items:center;gap:10px;margin-top:12px;background:#2a2219;border:1px solid #5b4630;border-radius:10px;padding:11px 12px;font-size:14px}
 .lock .blur{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#55483a,#6d5c48,#55483a);filter:blur(2px)}
@@ -112,6 +113,7 @@ var PROOF={
  airbnb:{d:'airbnb.com',n:'Airbnb',c:'#ff5a5f',l:'A',kind:'val',big:'670×',from:'$70M',to:'$47.3B',yr:'2010 → 2020 IPO'},
  coinbase:{d:'coinbase.com',n:'Coinbase',c:'#0052ff',l:'C',kind:'val',big:'4,300×',from:'$20M',to:'$85.8B',yr:'2013 → 2021 listing'}
 };
+window.__fcProof=function(k){return proofHTML(k)};window.__fcLogo=function(d){return logo(d)};
 function logo(d){return '<img src="https://www.google.com/s2/favicons?domain='+d+'&sz=128" alt="" loading="lazy" onerror="this.remove()">'}
 function proofHTML(key){var p=PROOF[key];
  if(p.kind==='cover')return '<div class="proof"><div class="co"><div class="lg" style="background:'+p.c+'">'+p.l+logo(p.d)+'</div><div><b>'+p.n+'</b><small>Founderscrowds coverage</small></div></div><div class="big">'+p.big+'<small>before its IPO</small></div><div class="vs">'+p.line+' Most people first heard about it on IPO day.</div><div class="disc">Founderscrowds is a media company. We report on private companies; we do not sell shares or give investment advice.</div><div class="tm">Logos belong to their owners and identify the companies we write about. No affiliation or endorsement.</div></div>';
@@ -140,7 +142,7 @@ function setBar(n){bar.style.width=Math.min(100,Math.round(n/TOTAL*100))+'%';}
 
 function hero(){
  document.getElementById('topR').textContent='';
- var t=Object.keys(PROOF).map(function(k){var p=PROOF[k];return '<span>'+p.n+(p.kind==='cover'?'<b>covered '+p.big+' early</b>':'<b>'+p.big+'</b>')+'</span>'}).join('');
+ var t=Object.keys(PROOF).map(function(k){var p=PROOF[k];return '<span><i class="tl">'+logo(p.d)+'</i>'+p.n+(p.kind==='cover'?'<b>covered '+p.big+' early</b>':'<b>'+p.big+'</b>')+'</span>'}).join('');
  app.innerHTML='<div class="step"><div class="hero-card"><div class="k">Behind our 2027 IPO watch</div>'+
  '<div class="row"><span class="ic">◎</span><span>We track <b>100+ top private companies</b> and their valuations</span></div>'+
  '<div class="row"><span class="ic">↗</span><span>We follow <b>funding rounds, secondaries and IPO filings</b></span></div>'+
