@@ -48,7 +48,7 @@ p.sub b{color:var(--ink);font-weight:600}
 .tick{overflow:hidden;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;white-space:nowrap}
 .tick div{display:inline-block;animation:tk 30s linear infinite}
 .tick span{display:inline-block;margin-right:26px;font-size:13px;color:#cfc9bd}.tick span b{color:#7fd3a2;font-weight:600;margin-left:6px}
-.tick .tl{display:inline-block;width:18px;height:18px;border-radius:5px;background:#2a2620;vertical-align:-4px;margin-right:7px;position:relative;overflow:hidden}.tick .tl img{padding:2px}
+.tick .tl{display:inline-block;width:18px;height:18px;border-radius:5px;background:#2a2620;vertical-align:-4px;margin-right:7px;position:relative;overflow:hidden}.tick .tl img{padding:2px;border-radius:5px}
 @keyframes tk{to{transform:translateX(-50%)}}
 .lock{display:flex;align-items:center;gap:10px;margin-top:12px;background:#2a2219;border:1px solid #5b4630;border-radius:10px;padding:11px 12px;font-size:14px}
 .lock .blur{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#55483a,#6d5c48,#55483a);filter:blur(2px)}
@@ -57,7 +57,7 @@ p.sub b{color:var(--ink);font-weight:600}
 .proof{background:var(--cream);color:#1a1712;border-radius:16px;padding:18px;margin-top:20px}
 .proof .co{display:flex;align-items:center;gap:10px}
 .proof .lg{width:34px;height:34px;border-radius:9px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;position:relative;overflow:hidden;flex:none}
-.lg img,.rlg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box}
+.lg img,.rlg img,.tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box}
 .rh{display:flex;align-items:center;gap:12px;margin:6px 0 10px}.rh h3{margin:0}
 .rlg{width:44px;height:44px;border-radius:11px;background:#10a37f;color:#fff;display:grid;place-items:center;font-weight:700;position:relative;overflow:hidden;flex:none;border:1px solid #e7e0d3}
 .tm{color:#8a8275;font-size:10.5px;margin-top:10px;line-height:1.4}
